@@ -938,6 +938,10 @@ section[id], aside[id] {
 }
 
 @media (max-width: 640px) {
+  .brand-sub,
+  #topTotal {
+    display: none;
+  }
   .trust-strip li + li {
     border-left: none;
     padding-left: 0;
