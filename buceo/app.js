@@ -279,9 +279,12 @@ const certNotice = document.getElementById("certNotice");
 
 function syncDepthMarker() {
   const activeBtn = document.querySelector(".station-btn.is-active");
+  const track = document.getElementById("depthTrack");
   const marker = document.getElementById("depthMarker");
-  if (!activeBtn || !marker) return;
-  const centerY = Math.round(activeBtn.offsetTop + activeBtn.offsetHeight / 2 - 7);
+  if (!activeBtn || !track || !marker) return;
+  const centerY = Math.round(
+    activeBtn.getBoundingClientRect().top - track.getBoundingClientRect().top + activeBtn.offsetHeight / 2 - 7
+  );
   marker.style.setProperty("--marker-y", `${centerY}px`);
 }
 
