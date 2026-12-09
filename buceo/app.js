@@ -1,3 +1,10 @@
+const WHATSAPP_PHONE = ""; // shortcut: demo mode without client number; set 52998... on client handoff
+const CERT_RANK = { none: 0, ow: 1, adv: 2 };
+const CERT_LABELS = {
+  es: { none: "Sin certificación", ow: "Open Water", adv: "Avanzado / Rescue" },
+  en: { none: "No certification", ow: "Open Water", adv: "Advanced / Rescue" },
+};
+
 const SITES = {
   musa: {
     id: "musa",
@@ -5,6 +12,7 @@ const SITES = {
     depthLabel: "-9m · 30 FT",
     depthShort: "-9M",
     priceUsd: 125,
+    minCert: "none",
     image: "img/musa-sculptures.jpg",
     title: { es: "MUSA Museo Subacuático", en: "MUSA Underwater Museum" },
     level: { es: "SIN CERTIFICACIÓN PREVIA · DISCOVER SCUBA", en: "NO CERTIFICATION NEEDED · DISCOVER SCUBA" },
@@ -23,6 +31,7 @@ const SITES = {
     depthLabel: "-14m · 46 FT",
     depthShort: "-14M",
     priceUsd: 215,
+    minCert: "ow",
     image: "img/cenote-dive.jpg",
     title: { es: "Cenote Dos Ojos (2 Tanques)", en: "Cenote Dos Ojos (2 Tanks)" },
     level: { es: "OPEN WATER · CAVERNAS RIVIERA MAYA", en: "OPEN WATER · RIVIERA MAYA CAVERNS" },
@@ -41,6 +50,7 @@ const SITES = {
     depthLabel: "-18m · 60 FT",
     depthShort: "-18M",
     priceUsd: 110,
+    minCert: "ow",
     image: "img/musa-reef.jpg",
     title: { es: "Arrecife Manchones (2 Tanques)", en: "Manchones Reef (2 Tanks)" },
     level: { es: "BUZOS CERTIFICADOS · CANCÚN", en: "CERTIFIED DIVERS · CANCUN" },
@@ -59,6 +69,7 @@ const SITES = {
     depthLabel: "-28m · 92 FT",
     depthShort: "-28M",
     priceUsd: 225,
+    minCert: "adv",
     image: "img/palancar-wall.jpg",
     title: { es: "Pared Palancar · Cozumel", en: "Palancar Wall · Cozumel" },
     level: { es: "AVANZADOS · DRIFT DIVE", en: "ADVANCED · DRIFT DIVE" },
@@ -253,7 +264,7 @@ const I18N = {
 let currentLang = "es";
 let activeSiteId = "musa";
 let divers = 2;
-let certLevel = "Sin certificación";
+let certLevel = "none";
 
 const passSiteSelect = document.getElementById("passSiteSelect");
 const passDate = document.getElementById("passDate");
@@ -264,6 +275,37 @@ const extGopro = document.getElementById("extGopro");
 const passName = document.getElementById("passName");
 const btnConfirmWa = document.getElementById("btnConfirmWa");
 const passFeedback = document.getElementById("passFeedback");
+const certNotice = document.getElementById("certNotice");
+
+function syncDepthMarker() {
+  const activeBtn = document.querySelector(".station-btn.is-active");
+  const marker = document.getElementById("depthMarker");
+  if (!activeBtn || !marker) return;
+  const centerY = Math.round(activeBtn.offsetTop + activeBtn.offsetHeight / 2 - 7);
+  marker.style.setProperty("--marker-y", `${centerY}px`);
+}
+
+function syncCertForSite(site, fromUserClick = false) {
+  const minCert = site.minCert || "none";
+  if (CERT_RANK[certLevel] < CERT_RANK[minCert]) {
+    certLevel = minCert;
+    document.querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.level === certLevel);
+    });
+    if (certNotice) {
+      const reqLabel = CERT_LABELS[currentLang][minCert];
+      certNotice.textContent = fromUserClick
+        ? (currentLang === "es"
+            ? `${site.title.es} requiere mínimo ${reqLabel}. Para bucear sin licencia elige MUSA (-9m).`
+            : `${site.title.en} requires at least ${reqLabel}. Choose MUSA (-9m) for beginners without a license.`)
+        : (currentLang === "es"
+            ? `Requisito mínimo para este sitio: ${reqLabel} (ajustado automáticamente).`
+            : `Minimum required for this site: ${reqLabel} (auto-adjusted).`);
+    }
+  } else if (certNotice) {
+    certNotice.textContent = "";
+  }
+}
 
 function renderActiveSite(siteId) {
   activeSiteId = siteId;
@@ -273,22 +315,8 @@ function renderActiveSite(siteId) {
     const active = btn.dataset.site === siteId;
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", active ? "true" : "false");
-    if (active) {
-      const y = Number(btn.dataset.y) || 62;
-      const needle = document.getElementById("depthNeedle");
-      const dot = document.getElementById("depthDot");
-      if (needle && dot) {
-        if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          gsap.to(needle, { attr: { y1: y, y2: y }, duration: 0.35, ease: "power2.out" });
-          gsap.to(dot, { attr: { cy: y }, duration: 0.35, ease: "power2.out" });
-        } else {
-          needle.setAttribute("y1", y);
-          needle.setAttribute("y2", y);
-          dot.setAttribute("cy", y);
-        }
-      }
-    }
   });
+  requestAnimationFrame(syncDepthMarker);
 
   const imgEl = document.getElementById("siteImg");
   imgEl.src = s.image;
@@ -307,6 +335,7 @@ function renderActiveSite(siteId) {
   if (passSiteSelect.value !== siteId) {
     passSiteSelect.value = siteId;
   }
+  syncCertForSite(s, false);
   updateBoardingPass();
 }
 
@@ -320,6 +349,7 @@ function populateSiteSelect() {
 function buildPassWhatsAppText(totalUsd) {
   const s = SITES[activeSiteId] || SITES.musa;
   const guest = passName.value.trim() || (currentLang === "es" ? "Visitante" : "Guest");
+  const certLabel = CERT_LABELS[currentLang][certLevel];
   const extras = [
     extGear.checked ? (currentLang === "es" ? "Equipo Scubapro" : "Scubapro gear") : null,
     extNitrox.checked ? "Nitrox 32%" : null,
@@ -329,13 +359,13 @@ function buildPassWhatsAppText(totalUsd) {
   if (currentLang === "es") {
     return (
       `Hola, soy ${guest} (Folio ${s.folio}). Quiero confirmar disponibilidad para "${s.title.es}" (${s.depthShort}) ` +
-      `el ${passDate.value} para ${divers} buzo(s) [${certLevel}].` +
+      `el ${passDate.value} para ${divers} buzo(s) [${certLabel}].` +
       `${extras.length ? ` Extras: ${extras.join(", ")}.` : ""} Total pase: $${totalUsd} USD.`
     );
   }
   return (
     `Hi! I'm ${guest} (Ref ${s.folio}). I'd like to confirm "${s.title.en}" (${s.depthShort}) ` +
-    `on ${passDate.value} for ${divers} diver(s) [${certLevel}].` +
+    `on ${passDate.value} for ${divers} diver(s) [${certLabel}].` +
     `${extras.length ? ` Add-ons: ${extras.join(", ")}.` : ""} Pass total: $${totalUsd} USD.`
   );
 }
@@ -355,7 +385,7 @@ function updateBoardingPass() {
   document.getElementById("bpSiteName").textContent = s.title[currentLang];
   document.getElementById("bpDate").textContent = passDate.value || "--";
   document.getElementById("bpDivers").textContent = String(divers);
-  document.getElementById("bpLevel").textContent = certLevel;
+  document.getElementById("bpLevel").textContent = CERT_LABELS[currentLang][certLevel];
   document.getElementById("bpGuest").textContent = passName.value.trim() || (currentLang === "es" ? "Visitante" : "Guest");
   document.getElementById("bpTotalUsd").textContent = `$${totalUsd} USD`;
   document.getElementById("bpTotalMxn").textContent = `≈ $${(totalUsd * 20).toLocaleString("es-MX")} MXN`;
@@ -366,7 +396,7 @@ function updateBoardingPass() {
   if (goproTotal) rows.push(`GoPro 4K: +$${goproTotal} USD`);
   document.getElementById("bpBreakdown").innerHTML = rows.map((r) => `<div>${r}</div>`).join("");
 
-  btnConfirmWa.href = `https://wa.me/?text=${encodeURIComponent(buildPassWhatsAppText(totalUsd))}`;
+  btnConfirmWa.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildPassWhatsAppText(totalUsd))}`;
 }
 
 function applyLanguage(lang) {
@@ -390,51 +420,19 @@ function applyLanguage(lang) {
     const nameEl = document.querySelector(`[data-site-name="${id}"]`);
     if (nameEl) nameEl.textContent = site.title[lang];
   });
+  if (certNotice) certNotice.textContent = "";
   populateSiteSelect();
   renderActiveSite(activeSiteId);
-}
-
-function initCausticsCanvas() {
-  const canvas = document.getElementById("causticsCanvas");
-  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  function resize() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  let t = 0;
-  function frame() {
-    t += 0.015;
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(120, 240, 224, 0.14)";
-    ctx.lineWidth = 1.4;
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      const baseY = h * (0.14 + i * 0.11);
-      for (let x = 0; x <= w; x += 36) {
-        const y = baseY + Math.sin(x * 0.006 + t + i) * 18 + Math.cos(x * 0.011 - t * 0.8) * 10;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   passDate.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   populateSiteSelect();
   renderActiveSite("musa");
-  initCausticsCanvas();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncDepthMarker);
+  }
+  window.addEventListener("resize", syncDepthMarker, { passive: true });
 
   window.addEventListener("scroll", () => {
     document.getElementById("topNav").classList.toggle("is-solid", window.scrollY > 40);
@@ -450,6 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btnChooseSite").addEventListener("click", () => {
     passSiteSelect.value = activeSiteId;
+    syncCertForSite(SITES[activeSiteId] || SITES.musa, false);
     updateBoardingPass();
     document.getElementById("pase").scrollIntoView({ behavior: "smooth" });
   });
@@ -462,6 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       certLevel = btn.dataset.level;
       document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      syncCertForSite(SITES[activeSiteId] || SITES.musa, true);
       updateBoardingPass();
     });
   });
@@ -501,27 +501,4 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("galNext").addEventListener("click", () => {
     galTrack.scrollBy({ left: 420, behavior: "smooth" });
   });
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion && window.Lenis) {
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
-    if (window.gsap && window.ScrollTrigger) {
-      lenis.on("scroll", ScrollTrigger.update);
-    }
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-  if (!reduceMotion && window.gsap) {
-    gsap.from(".hero-headline-col > *, .hero-telemetry", {
-      y: 18,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: "power2.out",
-      clearProps: "all",
-    });
-  }
 });

@@ -20,6 +20,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -233,16 +237,6 @@ section[id] {
   object-position: center 42%;
 }
 
-.hero-caustics {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.48;
-  mix-blend-mode: screen;
-}
-
 .hero-floor-scrim {
   position: absolute;
   inset: 0;
@@ -355,9 +349,9 @@ section[id] {
 .faq-split h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 1.3rem + 2.2vw, 3.1rem);
+  font-size: clamp(1.6rem, 1.15rem + 1.5vw, 2.3rem);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.08;
 }
 
 .intro-note {
@@ -382,15 +376,50 @@ section[id] {
 
 .depth-diagram {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 36px 1fr;
   gap: 12px;
   align-items: stretch;
 }
 
-.depth-svg {
-  width: 56px;
-  height: 100%;
-  min-height: 340px;
+.depth-track {
+  position: relative;
+  width: 36px;
+}
+
+.depth-rail {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 2px dashed rgba(44, 224, 200, 0.35);
+}
+
+.depth-marker {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 28px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  transform: translateY(var(--marker-y, 28px));
+  transition: transform 260ms ease;
+}
+
+.depth-marker::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--teal);
+  flex-shrink: 0;
+}
+
+.depth-marker::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--teal);
 }
 
 .station-list {
@@ -590,6 +619,7 @@ section[id] {
   gap: 16px;
   overflow-x: auto;
   padding-inline: clamp(20px, 3.4vw, 56px);
+  scroll-padding-inline: clamp(20px, 3.4vw, 56px);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -610,7 +640,7 @@ section[id] {
 
 .gal-frame img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: clamp(220px, 24vw, 330px);
   object-fit: cover;
 }
 
@@ -768,6 +798,7 @@ section[id] {
   border: 1px solid var(--rule-dark);
   background-color: rgba(3, 20, 31, 0.75);
   color: #FFFFFF;
+  color-scheme: dark;
   padding: 12px 14px;
   font: inherit;
 }
@@ -782,6 +813,18 @@ section[id] {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+}
+
+.cert-notice {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--teal);
+  min-height: 0;
+}
+
+.cert-notice:empty {
+  display: none;
 }
 
 .seg-btn {
@@ -874,7 +917,8 @@ section[id] {
 .boarding-pass {
   background-color: var(--sand);
   color: var(--abyss);
-  position: relative;
+  position: sticky;
+  top: 92px;
 }
 
 .bp-head {
@@ -907,24 +951,9 @@ section[id] {
 }
 
 .bp-notch-line {
-  position: relative;
   border-top: 2px dashed #BFB5A2;
-  margin: 0 14px;
+  margin: 0 24px;
 }
-
-.bp-notch-line::before,
-.bp-notch-line::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background-color: var(--surface);
-}
-
-.bp-notch-line::before { left: -23px; }
-.bp-notch-line::after { right: -23px; }
 
 .bp-body {
   padding: 20px 24px 24px;
@@ -1098,13 +1127,13 @@ section[id] {
   font-size: 0.9rem;
 }
 
-/* Discreet Floating WhatsApp Pill */
+/* Mobile Floating WhatsApp Pill */
 .floating-wa {
   position: fixed;
   right: 18px;
   bottom: 18px;
   z-index: 35;
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 8px;
   padding: 11px 16px;
@@ -1146,6 +1175,9 @@ section[id] {
   .marina-photo-col {
     min-height: 320px;
   }
+  .boarding-pass {
+    position: static;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1155,7 +1187,7 @@ section[id] {
   .depth-diagram {
     grid-template-columns: 1fr;
   }
-  .depth-svg {
+  .depth-track {
     display: none;
   }
   .guarantees-grid,
@@ -1170,12 +1202,18 @@ section[id] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .floating-wa {
-    display: none;
+    display: inline-flex;
+  }
+  .site-footer {
+    padding-bottom: 84px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .station-btn, .btn, .top-nav {
+  html {
+    scroll-behavior: auto;
+  }
+  .station-btn, .btn, .top-nav, .depth-marker {
     transition: none;
   }
 }

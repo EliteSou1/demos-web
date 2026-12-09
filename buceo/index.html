@@ -5,7 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arrecife Sur · Expediciones Submarinas Cancún &amp; Cozumel</title>
   <meta name="description" content="Centro de buceo PADI 5-Star en Cancún. Explora MUSA, Cenote Dos Ojos, Manchones y Pared Palancar con perfil de profundidad interactivo y pase de abordaje directo por WhatsApp.">
+  <link rel="canonical" href="https://elitesou1.github.io/demos-web/buceo/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Arrecife Sur · Expediciones Submarinas Cancún &amp; Cozumel">
+  <meta property="og:description" content="Centro de buceo PADI 5-Star en Cancún. Explora MUSA, Cenote Dos Ojos, Manchones y Pared Palancar con pase de abordaje directo por WhatsApp.">
+  <meta property="og:url" content="https://elitesou1.github.io/demos-web/buceo/">
+  <meta property="og:image" content="https://elitesou1.github.io/demos-web/buceo/img/hero-reef.jpg">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation",
+    "name": "Arrecife Sur · PADI 5-Star Dive Center",
+    "description": "Centro de buceo PADI 5-Star en Cancún. Expediciones a MUSA, Cenote Dos Ojos, Arrecife Manchones y Pared Palancar.",
+    "url": "https://elitesou1.github.io/demos-web/buceo/",
+    "image": "https://elitesou1.github.io/demos-web/buceo/img/hero-reef.jpg",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Marina Zona Hotelera Km 8.5",
+      "addressLocality": "Cancún",
+      "addressRegion": "Q.R.",
+      "addressCountry": "MX"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 21.132,
+      "longitude": -86.748
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      }
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "name": "MUSA Museo Subacuático", "price": "125", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Cenote Dos Ojos (2 Tanques)", "price": "215", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Arrecife Manchones (2 Tanques)", "price": "110", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pared Palancar · Cozumel", "price": "225", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,10 +88,9 @@
   </header>
 
   <main id="inicio">
-    <!-- 1. 100svh Full-Bleed Hero with 2D Canvas Caustics -->
+    <!-- 1. 100svh Full-Bleed Hero -->
     <section class="hero-bleed">
-      <img src="img/hero-reef.jpg" alt="Buzo certificado nadando junto a una tortuga marina sobre el arrecife turquesa de Cancún" class="hero-photo">
-      <canvas id="causticsCanvas" class="hero-caustics" aria-hidden="true"></canvas>
+      <img src="img/hero-reef.jpg" alt="Buzo certificado nadando junto a una tortuga marina sobre el arrecife turquesa de Cancún" class="hero-photo" width="1344" height="756" fetchpriority="high">
       <div class="hero-floor-scrim" aria-hidden="true"></div>
 
       <div class="hero-bottom">
@@ -99,15 +145,13 @@
       <div class="profile-split">
         <div class="depth-panel">
           <div class="depth-diagram">
-            <svg class="depth-svg" viewBox="0 0 120 360" fill="none" aria-hidden="true">
-              <line x1="36" y1="20" x2="36" y2="340" stroke="rgba(44,224,200,0.3)" stroke-width="2" stroke-dasharray="4 4"/>
-              <path d="M8 20 C 30 14, 52 26, 74 20 C 92 15, 106 23, 114 20" stroke="#2CE0C8" stroke-width="2"/>
-              <line id="depthNeedle" x1="16" y1="62" x2="108" y2="62" stroke="#2CE0C8" stroke-width="2.5"/>
-              <circle id="depthDot" cx="36" cy="62" r="6" fill="#2CE0C8"/>
-            </svg>
+            <div class="depth-track" id="depthTrack" aria-hidden="true">
+              <span class="depth-rail"></span>
+              <span id="depthMarker" class="depth-marker"></span>
+            </div>
 
             <div class="station-list" role="tablist" aria-label="Sitios de buceo por profundidad">
-              <button type="button" class="station-btn is-active" role="tab" aria-selected="true" data-site="musa" data-y="54">
+              <button type="button" class="station-btn is-active" role="tab" aria-selected="true" data-site="musa">
                 <span class="station-depth">-9m</span>
                 <span>
                   <strong data-site-name="musa">MUSA Museo Subacuático</strong>
@@ -116,7 +160,7 @@
                 <span class="station-price">$125 USD</span>
               </button>
 
-              <button type="button" class="station-btn" role="tab" aria-selected="false" data-site="cenote" data-y="136">
+              <button type="button" class="station-btn" role="tab" aria-selected="false" data-site="cenote">
                 <span class="station-depth">-14m</span>
                 <span>
                   <strong data-site-name="cenote">Cenote Dos Ojos</strong>
@@ -125,7 +169,7 @@
                 <span class="station-price">$215 USD</span>
               </button>
 
-              <button type="button" class="station-btn" role="tab" aria-selected="false" data-site="manchones" data-y="220">
+              <button type="button" class="station-btn" role="tab" aria-selected="false" data-site="manchones">
                 <span class="station-depth">-18m</span>
                 <span>
                   <strong data-site-name="manchones">Arrecife Manchones (2 Tanques)</strong>
@@ -134,7 +178,7 @@
                 <span class="station-price">$110 USD</span>
               </button>
 
-              <button type="button" class="station-btn" role="tab" aria-selected="false" data-site="palancar" data-y="304">
+              <button type="button" class="station-btn" role="tab" aria-selected="false" data-site="palancar">
                 <span class="station-depth">-28m</span>
                 <span>
                   <strong data-site-name="palancar">Pared Palancar · Cozumel</strong>
@@ -148,7 +192,7 @@
 
         <article class="site-stage" aria-live="polite">
           <div class="site-photo-wrap">
-            <img id="siteImg" src="img/musa-sculptures.jpg" alt="Esculturas del Museo Subacuático MUSA cubiertas de coral en Cancún">
+            <img id="siteImg" src="img/musa-sculptures.jpg" alt="Esculturas del Museo Subacuático MUSA cubiertas de coral en Cancún" width="1344" height="756" loading="lazy" decoding="async">
             <span id="siteDepthBadge" class="depth-badge">-9m · 30 FT</span>
           </div>
 
@@ -213,27 +257,27 @@
 
       <div id="galleryTrack" class="gallery-track">
         <figure class="gal-frame is-wide">
-          <img src="img/dive-boat-marina.jpg" alt="Lancha bimotor de buceo amarrada en muelle de Cancún con tanques preparados">
+          <img src="img/dive-boat-marina.jpg" alt="Lancha bimotor de buceo amarrada en muelle de Cancún con tanques preparados" width="1344" height="756" loading="lazy" decoding="async">
           <figcaption data-i18n="gal1">01 · LANCHA BIMOTOR Y TANQUES LISTOS EN MARINA</figcaption>
         </figure>
         <figure class="gal-frame">
-          <img src="img/musa-sculptures.jpg" alt="Esculturas submarinas de MUSA rodeadas de peces tropicales en Cancún">
+          <img src="img/musa-sculptures.jpg" alt="Esculturas submarinas de MUSA rodeadas de peces tropicales en Cancún" width="1344" height="756" loading="lazy" decoding="async">
           <figcaption data-i18n="gal2">02 · MUSA CANCÚN · ARRECIFE ARTIFICIAL (-9M)</figcaption>
         </figure>
         <figure class="gal-frame is-wide">
-          <img src="img/cenote-dive.jpg" alt="Buzo explorando caverna iluminada por rayos de sol en cenote de Riviera Maya">
+          <img src="img/cenote-dive.jpg" alt="Buzo explorando caverna iluminada por rayos de sol en cenote de Riviera Maya" width="1344" height="756" loading="lazy" decoding="async">
           <figcaption data-i18n="gal3">03 · CENOTE DOS OJOS · VISIBILIDAD 50M (-14M)</figcaption>
         </figure>
         <figure class="gal-frame">
-          <img src="img/palancar-wall.jpg" alt="Raya águila planeando junto a la pared de coral de Palancar en Cozumel">
+          <img src="img/palancar-wall.jpg" alt="Raya águila planeando junto a la pared de coral de Palancar en Cozumel" width="1344" height="756" loading="lazy" decoding="async">
           <figcaption data-i18n="gal4">04 · PARED PALANCAR COZUMEL · RAYA ÁGUILA (-28M)</figcaption>
         </figure>
         <figure class="gal-frame is-wide">
-          <img src="img/hero-reef.jpg" alt="Buzo nadando junto a tortuga verde sobre arrecife iluminado en Cancún">
+          <img src="img/hero-reef.jpg" alt="Buzo nadando junto a tortuga verde sobre arrecife iluminado en Cancún" width="1344" height="756" loading="lazy" decoding="async">
           <figcaption data-i18n="gal5">05 · TORTUGAS VERDES EN MANCHONES (-18M)</figcaption>
         </figure>
         <figure class="gal-frame">
-          <img src="img/musa-reef.jpg" alt="Pareja de buzos sobre arrecife somero lleno de peces de colores en Cancún">
+          <img src="img/musa-reef.jpg" alt="Pareja de buzos sobre arrecife somero lleno de peces de colores en Cancún" width="1344" height="756" loading="lazy" decoding="async">
           <figcaption data-i18n="gal6">06 · GRUPOS MÁXIMO 4 BUZOS POR INSTRUCTOR</figcaption>
         </figure>
       </div>
@@ -242,7 +286,7 @@
     <!-- 4. Sun-Baked Sand Marina & Safety Section (Full-Bleed 50/50) -->
     <section id="marina" class="marina-sand">
       <div class="marina-photo-col">
-        <img src="img/dive-boat-marina.jpg" alt="Muelle privado de Arrecife Sur en Zona Hotelera de Cancún">
+        <img src="img/dive-boat-marina.jpg" alt="Muelle privado de Arrecife Sur en Zona Hotelera de Cancún" width="1344" height="756" loading="lazy" decoding="async">
         <div class="marina-pin">
           <i class="ph ph-map-pin" aria-hidden="true"></i>
           <div>
@@ -313,10 +357,11 @@
             <div class="ctrl-row">
               <span class="ctrl-label" data-i18n="lblCert">Nivel de certificación</span>
               <div class="pill-segment" role="group" aria-label="Nivel de certificación">
-                <button type="button" class="seg-btn is-active" data-level="Sin certificación" data-i18n="lvlNone">Sin certificación</button>
-                <button type="button" class="seg-btn" data-level="Open Water">Open Water</button>
-                <button type="button" class="seg-btn" data-level="Avanzado / Rescue" data-i18n="lvlAdv">Avanzado</button>
+                <button type="button" class="seg-btn is-active" data-level="none" data-i18n="lvlNone">Sin certificación</button>
+                <button type="button" class="seg-btn" data-level="ow">Open Water</button>
+                <button type="button" class="seg-btn" data-level="adv" data-i18n="lvlAdv">Avanzado</button>
               </div>
+              <p id="certNotice" class="cert-notice" role="status" aria-live="polite"></p>
             </div>
 
             <div class="ctrl-split">
@@ -484,9 +529,6 @@
     <span data-i18n="floatWa">Reservar</span>
   </a>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
