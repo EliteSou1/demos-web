@@ -1,520 +1,314 @@
-// @ts-check
-
-/**
- * @typedef {Object} Course
- * @property {string} id
- * @property {string} name
- * @property {number} maxDepth
- * @property {number} days
- * @property {number} price
- * @property {string} ata
- * @property {string} dives
- * @property {string} ratio
- * @property {string} cert
- * @property {string} nextDeparture
- * @property {number} slotsAvailable
- */
-
-/** @type {Course[]} */
-const COURSES_DATA = [
+const PACKAGES = [
   {
-    id: "discover-scuba",
-    name: "Bautizo Discover Scuba (Inmersión de 1 día)",
-    maxDepth: 12,
-    days: 1,
-    price: 145,
-    ata: "2.2 ATA",
-    dives: "1 práctica de respiración en caleta protegida + 1 inmersión guiada en arrecife somero",
-    ratio: "Máximo 2 buzos por instructor",
-    cert: "Experiencia supervisada de iniciación; perfecta si estás de paso y tienes solo 24 h en la isla.",
-    nextDeparture: "Hoy 13:30 h o Mañana 08:00 h",
-    slotsAvailable: 3
+    id: "discover",
+    priceUsd: 125,
+    image: "img/musa-reef.jpg",
+    badge: { es: "Sin certificación", en: "No certification needed" },
+    name: { es: "Discover Scuba (Principiantes)", en: "Discover Scuba (Beginners)" },
+    meta: { es: "3.5 horas · Prof. máx. 12 m · MUSA o Arrecife", en: "3.5 hours · Max 40 ft · MUSA or Reef" },
+    desc: {
+      es: "Clase teórica breve, práctica en aguas tranquilas y 1 inmersión supervisada junto a tu instructor PADI.",
+      en: "Short theory briefing, shallow water practice, and 1 guided ocean dive with your PADI instructor.",
+    },
   },
   {
-    id: "open-water",
-    name: "Open Water Diver (Licencia Internacional Oficial)",
-    maxDepth: 18,
-    days: 3,
-    price: 460,
-    ata: "2.8 ATA",
-    dives: "2 sesiones de aguas confinadas + 4 inmersiones en arrecifes de barrera desde embarcación",
-    ratio: "Máximo 4 alumnos por instructor en agua",
-    cert: "Licencia PADI / SSI para bucear hasta 18 metros en cualquier océano del mundo sin supervisión profesional.",
-    nextDeparture: "Mañana 08:00 h",
-    slotsAvailable: 2
+    id: "certified2tank",
+    priceUsd: 110,
+    image: "img/hero-reef.jpg",
+    badge: { es: "Más reservado", en: "Most popular" },
+    name: { es: "Buceo Certificado 2 Tanques", en: "2-Tank Certified Reef & MUSA" },
+    meta: { es: "4 horas · 2 sitios distintos · Cancún / Manchones", en: "4 hours · 2 dive sites · Cancun / Manchones" },
+    desc: {
+      es: "Dos inmersiones de hasta 60 minutos en arrecifes de coral y Museo Subacuático en grupos de máximo 4 buzos.",
+      en: "Two relaxed 60-minute dives at Cancun reefs and the Underwater Museum in groups of max 4 divers.",
+    },
   },
   {
-    id: "advanced-adventurer",
-    name: "Advanced Open Water (Aventura y Profundidad)",
-    maxDepth: 30,
-    days: 2,
-    price: 390,
-    ata: "4.0 ATA",
-    dives: "5 inmersiones de especialidad: Profunda, Navegación subacuática, Buceo en corrientes, Barco hundido y Flotabilidad neutra",
-    ratio: "Máximo 4 buzos por instructor",
-    cert: "Habilitación internacional para descender a -30 metros y acceder a buceos nocturnos en cualquier país.",
-    nextDeparture: "Jueves 08:00 h",
-    slotsAvailable: 1
+    id: "cenote",
+    priceUsd: 215,
+    image: "img/cenote-dive.jpg",
+    badge: { es: "Riviera Maya", en: "Riviera Maya" },
+    name: { es: "Cenotes Cavern Dive (Dos Ojos)", en: "Cenotes Cavern Dive (Dos Ojos)" },
+    meta: { es: "Día completo · 2 tanques · Transporte incluido", en: "Full day · 2 tanks · Round-trip transport" },
+    desc: {
+      es: "Explora cavernas de agua dulce con visibilidad de 50 metros, estalactitas y haces de luz natural con guía certificado.",
+      en: "Dive crystal-clear freshwater caverns with 150 ft visibility, stalactites, and dramatic light beams.",
+    },
   },
   {
-    id: "deep-nitrox",
-    name: "Especialidad Buceo Profundo + Aire Enriquecido Nitrox",
-    maxDepth: 40,
-    days: 2,
-    price: 420,
-    ata: "5.0 ATA",
-    dives: "4 inmersiones en pared vertical con análisis de mezclas EANx (32% y 36%) y paradas profundas",
-    ratio: "Máximo 3 buzos por instructor técnico",
-    cert: "Límite absoluto del buceo recreativo (-40 m) y certificación Nitrox para estancias de fondo prolongadas.",
-    nextDeparture: "Sábado 07:30 h",
-    slotsAvailable: 2
-  }
+    id: "openwater",
+    priceUsd: 480,
+    image: "img/musa-reef.jpg",
+    badge: { es: "Certificación internacional", en: "Lifetime license" },
+    name: { es: "Curso PADI Open Water (3 días)", en: "PADI Open Water Course (3 days)" },
+    meta: { es: "3 días · 4 inmersiones en mar · Equipo completo", en: "3 days · 4 ocean dives · Full gear included" },
+    desc: {
+      es: "Obtén tu licencia internacional PADI hasta 18 metros con instrucción 100% privada y equipo completo incluido.",
+      en: "Earn your lifetime PADI certification to 60 ft with private instruction and full scuba gear included.",
+    },
+  },
 ];
 
-// Estado de la aplicación
-const state = {
-  selectedDepth: "all",
-  maxDays: 99,
-  isLoading: false,
-  hasError: false,
-  selectedCourseId: "open-water"
+const I18N = {
+  es: {
+    topLocation: "Marina Zona Hotelera Km 8.5 · Cancún, Q.R.",
+    topHours: "Salidas diarias · 07:30 – 18:00",
+    brandTag: "PADI 5-STAR DIVE CENTER",
+    navExperiences: "Experiencias",
+    navWhy: "Por qué elegirnos",
+    navReviews: "Reseñas",
+    navFaq: "FAQ",
+    navBook: "Reservar salida",
+    heroKicker: "PADI 5-STAR · GRUPOS MÁX. 4 BUZOS · 4.9★ EN RESEÑAS",
+    heroTitle: "Bucea los arrecifes de Cancún, MUSA y Cenotes con guías certificados",
+    heroLead: "Salidas directas desde nuestra marina en lanchas bimotor. Inmersiones sin prisas de hasta 60 minutos, equipo Scubapro y atención personalizada para principiantes y certificados.",
+    heroPrimaryCta: "Reservar por WhatsApp",
+    heroSecondaryCta: "Ver paquetes y precios",
+    stat1Label: "Máximo por guía",
+    stat1Val: "4 buzos",
+    stat2Label: "Tiempo de fondo",
+    stat2Val: "50–60 min",
+    expEyebrow: "PAQUETES Y SALIDAS DIARIAS",
+    expTitle: "Elige tu inmersión en el Caribe Mexicano",
+    expSub: "Tarifas transparentes en USD con tanques, lastre, agua purificada, fruta fresca y guía bilingüe incluidos.",
+    selectPkg: "Seleccionar este paquete",
+    bookEyebrow: "COTIZADOR Y RESERVA DIRECTA",
+    bookTitle: "Calcula tu salida y aparta cupo por WhatsApp",
+    bookLead: "Selecciona el tour, fecha y número de buzos. Confirmamos disponibilidad en el muelle en menos de 15 minutos, sin intermediarios ni comisiones ocultas.",
+    inc1: "Cancelación sin costo por mal clima o puerto cerrado",
+    inc2: "Servicio de valet: lavamos, armamos y subimos tu equipo a bordo",
+    inc3: "Fruta de temporada, hidratación, toallas y cortavientos en lancha",
+    demoNote: "Sitio de demostración comercial: al entregarse a tu escuela, el botón conecta directo con el WhatsApp oficial de tu marina.",
+    lblPackage: "Paquete o curso",
+    lblDate: "Fecha deseada",
+    lblDivers: "Buzos (1–6)",
+    lblExtras: "Extras opcionales (por buzo)",
+    optGear: "Renta de equipo completo Scubapro (+$15 USD)",
+    optNitrox: "Tanques Nitrox Enriched Air (+$12 USD)",
+    lblName: "Tu nombre",
+    lblTotal: "Total estimado",
+    lblPreview: "Mensaje listo para WhatsApp",
+    btnSendWa: "Enviar solicitud por WhatsApp",
+    btnCopy: "Copiar mensaje",
+    whyEyebrow: "ESTÁNDAR OPERATIVO",
+    whyTitle: "Por qué buzos certificados y principiantes repiten con nosotros",
+    std1T: "Máximo 4 buzos por instructor",
+    std1D: "Sin aglomeraciones bajo el agua. Los cursos de certificación son 100% privados para avanzar a tu ritmo.",
+    std2T: "Inmersiones largas y seguras",
+    std2D: "Aprovechamos hasta 60 minutos o 700 psi según consumo, con parada de seguridad supervisada.",
+    std3T: "Lanchas bimotor en marina privada",
+    std3D: "Traslados rápidos a MUSA, Manchones y arrecifes profundos sin largas caminatas con equipo pesado.",
+    std4T: "Equipo Scubapro & Valet",
+    std4D: "Reguladores revisados periódicamente, trajes limpios y servicio completo de enjuague y resguardo.",
+    std5T: "Confort real a bordo",
+    std5D: "Fruta fresca, agua purificada, isotónicos, toallas y sombra en cubierta entre cada inmersión.",
+    std6T: "100% AWARE & Miembro DAN",
+    std6D: "Protocolos de seguridad con oxígeno de emergencia a bordo y respeto estricto al Parque Marino.",
+    revEyebrow: "EXPERIENCIAS REALES",
+    revTitle: "Lo que dicen nuestros viajeros",
+    rev1Text: "“Mi pareja nunca había buceado y en Discover Scuba se sintió segura desde la práctica en alberca hasta ver tortugas en Manchones.”",
+    rev2Text: "“Excelente logística hacia Cenote Dos Ojos. Llegamos temprano antes de los grupos grandes y las fotos bajo los rayos de luz fueron increíbles.”",
+    rev3Text: "“Llevo años buceando en el Caribe y el servicio de valet con grupos de solo 3 personas marcó la diferencia. Cero prisas.”",
+    faqEyebrow: "PREGUNTAS FRECUENTES",
+    faqTitle: "Antes de subir al bote",
+    faq1Q: "¿Necesito certificación previa para hacer mi primer buceo?",
+    faq1A: "No. Con el programa Discover Scuba Diving recibes teoría breve, práctica en agua confinada y un buceo guiado en arrecife somero o MUSA hasta 12 metros (40 ft).",
+    faq2Q: "¿Qué debo llevar el día de la salida?",
+    faq2A: "Traje de baño, toalla adicional si gustas, bloqueador biodegradable (o camiseta UV) y tu tarjeta de certificación PADI/SSI si eres buzo certificado.",
+    faq3Q: "¿Qué pasa si Capitanía cierra el puerto por viento?",
+    faq3A: "Reprogramamos tu salida para el siguiente día disponible o reembolsamos el 100% de tu anticipo sin penalización. También podemos cambiar a buceo en Cenotes.",
+    footerAddr: "Marina Zona Hotelera Km 8.5, Cancún, Quintana Roo · Salidas 08:30 y 13:00 h",
+  },
+  en: {
+    topLocation: "Hotel Zone Marina Km 8.5 · Cancun, Mexico",
+    topHours: "Daily boat departures · 07:30 – 18:00",
+    brandTag: "PADI 5-STAR DIVE CENTER",
+    navExperiences: "Dive Packages",
+    navWhy: "Why Choose Us",
+    navReviews: "Reviews",
+    navFaq: "FAQ",
+    navBook: "Book a Dive",
+    heroKicker: "PADI 5-STAR · MAX 4 DIVERS PER GUIDE · 4.9★ RATED",
+    heroTitle: "Dive Cancun Reefs, MUSA & Cenotes with Certified PADI Pros",
+    heroLead: "Direct departures from our private marina on twin-engine dive boats. Relaxed 60-minute dives, full Scubapro rental valet, and small-group attention.",
+    heroPrimaryCta: "Book via WhatsApp",
+    heroSecondaryCta: "Explore packages & rates",
+    stat1Label: "Max per guide",
+    stat1Val: "4 divers",
+    stat2Label: "Bottom time",
+    stat2Val: "50–60 min",
+    expEyebrow: "PACKAGES & DAILY CHARTERS",
+    expTitle: "Choose your underwater experience in Cancun",
+    expSub: "Transparent USD rates including tanks, weights, purified water, fresh fruit, and bilingual PADI guide.",
+    selectPkg: "Select this package",
+    bookEyebrow: "LIVE QUOTE & DIRECT BOOKING",
+    bookTitle: "Estimate your trip and reserve via WhatsApp",
+    bookLead: "Choose your dive package, date, and number of divers. We confirm dock availability in under 15 minutes with zero middleman fees.",
+    inc1: "Free rescheduling or full refund if port closes due to weather",
+    inc2: "Full gear valet: we rinse, store, and set up your gear on board",
+    inc3: "Fresh seasonal fruit, hydration, towels, and boat jackets included",
+    demoNote: "Commercial showcase site: when delivered to your dive shop, the button connects directly to your official WhatsApp.",
+    lblPackage: "Package or course",
+    lblDate: "Preferred date",
+    lblDivers: "Divers (1–6)",
+    lblExtras: "Optional add-ons (per diver)",
+    optGear: "Full Scubapro gear rental (+$15 USD)",
+    optNitrox: "Nitrox Enriched Air tanks (+$12 USD)",
+    lblName: "Your name",
+    lblTotal: "Estimated total",
+    lblPreview: "Ready-to-send WhatsApp message",
+    btnSendWa: "Send booking request on WhatsApp",
+    btnCopy: "Copy message",
+    whyEyebrow: "OPERATING STANDARD",
+    whyTitle: "Why certified divers and first-timers come back to us",
+    std1T: "Max 4 divers per PADI pro",
+    std1D: "No crowded cattle boats. All PADI certification courses are 100% private at your own pace.",
+    std2T: "Longer, unhurried dives",
+    std2D: "Up to 60 minutes or 700 psi bottom time with supervised safety stops.",
+    std3T: "Twin-engine boats at private marina",
+    std3D: "Fast transfers to MUSA, Manchones, and outer reefs without hauling heavy gear.",
+    std4T: "Scubapro Gear & Valet",
+    std4D: "Regularly serviced regulators, clean wetsuits, and full rinse and storage service.",
+    std5T: "Onboard comfort included",
+    std5D: "Fresh fruit, purified water, sports drinks, towels, and shaded deck between dives.",
+    std6T: "100% AWARE & DAN Member",
+    std6D: "Emergency oxygen protocols onboard and strict marine park conservation standards.",
+    revEyebrow: "TRAVELER REVIEWS",
+    revTitle: "What our divers say",
+    rev1Text: "“My partner had never dived before and felt completely safe from the pool briefing to seeing sea turtles at Manchones Reef.”",
+    rev2Text: "“Seamless logistics to Cenote Dos Ojos. We arrived early ahead of big tour buses and the light beams were unforgettable.”",
+    rev3Text: "“After years diving the Caribbean, the gear valet service and small 3-diver group really set this shop apart.”",
+    faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
+    faqTitle: "Before stepping on the boat",
+    faq1Q: "Do I need a certification for my first ocean dive?",
+    faq1A: "No. Discover Scuba Diving includes a short briefing, shallow-water skills, and a guided ocean dive at MUSA or shallow reef up to 40 ft (12 m).",
+    faq2Q: "What should I bring on dive day?",
+    faq2A: "Swimwear, an extra towel if desired, reef-safe sunscreen or UV rashguard, and your PADI/SSI certification card if certified.",
+    faq3Q: "What happens if the Harbor Master closes the port?",
+    faq3A: "We reschedule for your next available morning or refund 100% of your deposit, or switch your trip to freshwater Cenote diving.",
+    footerAddr: "Hotel Zone Marina Km 8.5, Cancun, Mexico · Departures 08:30 & 13:00",
+  },
 };
 
-// Selectores del DOM
-const coursesContainer = document.getElementById("courses-container");
-const depthStops = document.querySelectorAll(".depth-stop");
-const travelDaysFilter = /** @type {HTMLSelectElement} */ (document.getElementById("travel-days-filter"));
-const btnSimLoading = document.getElementById("btn-sim-loading");
-const btnSimError = document.getElementById("btn-sim-error");
-const readoutAta = document.getElementById("readout-ata");
-const readoutBar = document.getElementById("readout-bar");
+let currentLang = "es";
+let selectedPkgId = "certified2tank";
 
-const bookingForm = /** @type {HTMLFormElement} */ (document.getElementById("booking-form"));
-const courseSelect = /** @type {HTMLSelectElement} */ (document.getElementById("course-select"));
-const startDateInput = /** @type {HTMLInputElement} */ (document.getElementById("start-date"));
-const flightDateInput = /** @type {HTMLInputElement} */ (document.getElementById("flight-date"));
-const formFeedback = document.getElementById("form-feedback");
-const submitBookingBtn = /** @type {HTMLButtonElement} */ (document.getElementById("submit-booking-btn"));
+const packagesGrid = document.getElementById("packagesGrid");
+const pkgSelect = document.getElementById("pkgSelect");
+const diveDate = document.getElementById("diveDate");
+const diversCount = document.getElementById("diversCount");
+const extraGear = document.getElementById("extraGear");
+const extraNitrox = document.getElementById("extraNitrox");
+const guestName = document.getElementById("guestName");
+const totalUsdEl = document.getElementById("totalUsd");
+const totalMxnEl = document.getElementById("totalMxn");
+const waPreview = document.getElementById("waPreview");
+const btnBookWa = document.getElementById("btnBookWa");
+const btnCopyWa = document.getElementById("btnCopyWa");
+const copyFeedback = document.getElementById("copyFeedback");
 
-const summaryCourseName = document.getElementById("summary-course-name");
-const summaryCourseSpecs = document.getElementById("summary-course-specs");
-const summaryCoursePrice = document.getElementById("summary-course-price");
-
-/**
- * Establece fechas iniciales predeterminadas razonables (mañana y 4 días después)
- */
-function initializeDefaultDates() {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const flightDate = new Date();
-  flightDate.setDate(flightDate.getDate() + 5);
-
-  const format = (/** @type {Date} */ d) => d.toISOString().split("T")[0];
-  if (startDateInput) {
-    startDateInput.value = format(tomorrow);
-    startDateInput.min = format(tomorrow);
-  }
-  if (flightDateInput) {
-    flightDateInput.value = format(flightDate);
-    flightDateInput.min = format(tomorrow);
-  }
+function initDefaultDate() {
+  const tomorrow = new Date(Date.now() + 86400000);
+  diveDate.value = tomorrow.toISOString().slice(0, 10);
 }
 
-/**
- * Renderiza el estado de carga (Skeletons)
- */
-function renderSkeletonState() {
-  if (!coursesContainer) return;
-  coursesContainer.setAttribute("aria-busy", "true");
-  coursesContainer.innerHTML = `
-    <div class="skeleton-entry" aria-label="Cargando disponibilidad de cursos...">
-      <div class="skeleton-bar skeleton-bar--title"></div>
-      <div class="skeleton-bar"></div>
-      <div class="skeleton-bar skeleton-bar--short"></div>
-    </div>
-    <div class="skeleton-entry" aria-hidden="true">
-      <div class="skeleton-bar skeleton-bar--title"></div>
-      <div class="skeleton-bar"></div>
-      <div class="skeleton-bar skeleton-bar--short"></div>
-    </div>
-  `;
-}
-
-/**
- * Renderiza el estado vacío (Empty State)
- */
-function renderEmptyState() {
-  if (!coursesContainer) return;
-  coursesContainer.setAttribute("aria-busy", "false");
-  coursesContainer.innerHTML = `
-    <div class="state-box" role="status">
-      <h3>No hay salidas compatibles con estos filtros</h3>
-      <p>Ningún programa de ${state.selectedDepth === "all" ? "ninguna cota" : `cota -${state.selectedDepth} m`} puede completarse en ${state.maxDays} día(s). El buceo seguro en cotas profundas requiere días adicionales de aclimatación y prácticas de descompresión.</p>
-      <button type="button" class="btn-ghost" id="btn-reset-filters">Restablecer filtros de bitácora</button>
-    </div>
-  `;
-
-  const resetBtn = document.getElementById("btn-reset-filters");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      state.selectedDepth = "all";
-      state.maxDays = 99;
-      if (travelDaysFilter) travelDaysFilter.value = "99";
-      updateDepthButtonsUI();
-      renderCourses();
-    });
-  }
-}
-
-/**
- * Renderiza el estado de error de conexión/radio
- */
-function renderErrorState() {
-  if (!coursesContainer) return;
-  coursesContainer.setAttribute("aria-busy", "false");
-  coursesContainer.innerHTML = `
-    <div class="state-box state-box--error" role="alert">
-      <h3>Fallo de telemetría de muelle</h3>
-      <p>No se pudo sincronizar el libro de registros de la embarcación por interferencia de radio marina VHF. Los cupos mostrados podrían no estar actualizados.</p>
-      <button type="button" class="btn-smb" id="btn-retry-radio">Reintentar enlace con el muelle</button>
-    </div>
-  `;
-
-  const retryBtn = document.getElementById("btn-retry-radio");
-  if (retryBtn) {
-    retryBtn.addEventListener("click", () => {
-      state.hasError = false;
-      renderSkeletonState();
-      setTimeout(() => {
-        renderCourses();
-      }, 600);
-    });
-  }
-}
-
-/**
- * Renderiza la lista activa de cursos
- */
-function renderCourses() {
-  if (!coursesContainer) return;
-
-  if (state.hasError) {
-    renderErrorState();
-    return;
-  }
-
-  // Filtrado de cursos
-  const filtered = COURSES_DATA.filter((c) => {
-    const matchesDepth = state.selectedDepth === "all" || c.maxDepth === Number(state.selectedDepth);
-    const matchesDays = c.days <= state.maxDays;
-    return matchesDepth && matchesDays;
-  });
-
-  if (filtered.length === 0) {
-    renderEmptyState();
-    return;
-  }
-
-  coursesContainer.setAttribute("aria-busy", "false");
-  coursesContainer.innerHTML = filtered.map((course) => {
-    return `
-      <article class="course-slate-entry" id="course-card-${course.id}" data-course-id="${course.id}">
-        <div class="course-slate-entry__header">
-          <div>
-            <span class="course-depth-tag">Cota máxima: -${course.maxDepth} m (${course.ata})</span>
-            <h3 class="course-title">${course.name}</h3>
+function renderPackages() {
+  packagesGrid.innerHTML = PACKAGES.map((pkg) => `
+    <article class="pkg-card">
+      <div class="pkg-media">
+        <img src="${pkg.image}" alt="${pkg.name[currentLang]}">
+        <span class="pkg-badge">${pkg.badge[currentLang]}</span>
+      </div>
+      <div class="pkg-body">
+        <div>
+          <div class="pkg-top">
+            <h3>${pkg.name[currentLang]}</h3>
+            <span class="pkg-price">$${pkg.priceUsd} USD</span>
           </div>
-          <div class="course-price-block">
-            <span class="course-price">$${course.price} USD</span>
-            <span class="course-price-note">Tarifa final · Equipo incluido</span>
-          </div>
+          <div class="pkg-meta">${pkg.meta[currentLang]}</div>
+          <p class="pkg-desc">${pkg.desc[currentLang]}</p>
         </div>
+        <button type="button" class="btn btn-navy select-pkg-btn" data-pkg="${pkg.id}">
+          ${I18N[currentLang].selectPkg}
+        </button>
+      </div>
+    </article>
+  `).join("");
 
-        <p class="course-description">${course.cert}</p>
-
-        <table class="course-specs-table" aria-label="Detalles operativos del curso ${course.name}">
-          <thead>
-            <tr>
-              <th scope="col">Duración en viaje</th>
-              <th scope="col">Inmersiones en mar</th>
-              <th scope="col">Ratio buzo/instructor</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>${course.days} ${course.days === 1 ? "día completo" : "días consecutivos"}</td>
-              <td>${course.dives}</td>
-              <td>${course.ratio}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="course-footer">
-          <div class="next-boat-departure">
-            <span>Próxima zarpada:</span> <strong>${course.nextDeparture}</strong>
-            <span class="field-hint">(${course.slotsAvailable} plazas disponibles)</span>
-          </div>
-          <button type="button" class="btn-smb btn-choose-course" data-course-id="${course.id}">
-            Anotar este curso en el manifiesto
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
-
-  // Conectar botones de selección de curso
-  const chooseButtons = coursesContainer.querySelectorAll(".btn-choose-course");
-  chooseButtons.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const target = /** @type {HTMLElement} */ (e.currentTarget);
-      const courseId = target.getAttribute("data-course-id");
-      if (courseId) {
-        selectCourse(courseId, true);
-      }
-    });
-  });
-}
-
-/**
- * Actualiza los botones de la columna batimétrica
- */
-function updateDepthButtonsUI() {
-  depthStops.forEach((btn) => {
-    const depth = btn.getAttribute("data-depth");
-    const isActive = depth === state.selectedDepth;
-    btn.classList.toggle("is-active", isActive);
-    btn.setAttribute("aria-selected", isActive ? "true" : "false");
-  });
-
-  // Actualizar telemetría de presión
-  if (readoutAta && readoutBar) {
-    switch (state.selectedDepth) {
-      case "12":
-        readoutAta.textContent = "2.2 ATA (-12 m)";
-        readoutBar.textContent = "50 bar reserva estándar";
-        break;
-      case "18":
-        readoutAta.textContent = "2.8 ATA (-18 m)";
-        readoutBar.textContent = "50 bar reserva obligatoria";
-        break;
-      case "30":
-        readoutAta.textContent = "4.0 ATA (-30 m)";
-        readoutBar.textContent = "70 bar cota profunda";
-        break;
-      case "40":
-        readoutAta.textContent = "5.0 ATA (-40 m)";
-        readoutBar.textContent = "80 bar parada obligatoria";
-        break;
-      default:
-        readoutAta.textContent = "1.0 – 5.0 ATA";
-        readoutBar.textContent = "50 bar en superficie";
-    }
-  }
-}
-
-/**
- * Selecciona un curso y sincroniza el formulario y resumen
- * @param {string} courseId 
- * @param {boolean} shouldScrollToForm 
- */
-function selectCourse(courseId, shouldScrollToForm = false) {
-  state.selectedCourseId = courseId;
-  const course = COURSES_DATA.find((c) => c.id === courseId);
-  if (!course) return;
-
-  if (courseSelect) {
-    courseSelect.value = courseId;
-  }
-
-  if (summaryCourseName) {
-    summaryCourseName.textContent = course.name;
-  }
-  if (summaryCourseSpecs) {
-    summaryCourseSpecs.textContent = `-${course.maxDepth} m máx · ${course.days} días (${course.dives})`;
-  }
-  if (summaryCoursePrice) {
-    summaryCoursePrice.textContent = `$${course.price} USD por buzo`;
-  }
-
-  if (shouldScrollToForm) {
-    const manifestSection = document.getElementById("manifiesto-reserva");
-    if (manifestSection) {
-      manifestSection.scrollIntoView({ behavior: "smooth" });
-    }
-    const nameInput = document.getElementById("traveler-name");
-    if (nameInput) {
-      setTimeout(() => nameInput.focus(), 400);
-    }
-  }
-}
-
-/**
- * Configura oyentes de eventos
- */
-function setupEventListeners() {
-  // Botones de cota de profundidad
-  depthStops.forEach((btn) => {
+  packagesGrid.querySelectorAll(".select-pkg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const depth = btn.getAttribute("data-depth");
-      if (depth) {
-        state.selectedDepth = depth;
-        updateDepthButtonsUI();
-        renderCourses();
-      }
+      selectedPkgId = btn.dataset.pkg;
+      pkgSelect.value = selectedPkgId;
+      updateBookingQuote();
+      document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
     });
   });
-
-  // Selector de días libres
-  if (travelDaysFilter) {
-    travelDaysFilter.addEventListener("change", () => {
-      state.maxDays = Number(travelDaysFilter.value);
-      renderCourses();
-    });
-  }
-
-  // Simuladores de estados
-  if (btnSimLoading) {
-    btnSimLoading.addEventListener("click", () => {
-      state.hasError = false;
-      renderSkeletonState();
-      setTimeout(() => {
-        renderCourses();
-      }, 1000);
-    });
-  }
-
-  if (btnSimError) {
-    btnSimError.addEventListener("click", () => {
-      state.hasError = true;
-      renderErrorState();
-    });
-  }
-
-  // Cambio manual del select en el formulario
-  if (courseSelect) {
-    courseSelect.addEventListener("change", () => {
-      selectCourse(courseSelect.value, false);
-    });
-  }
-
-  // Envío del formulario de reserva con validación médica y descompresión aérea
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", handleBookingSubmit);
-  }
 }
 
-/**
- * Maneja el envío y validación del formulario
- * @param {Event} e 
- */
-function handleBookingSubmit(e) {
-  e.preventDefault();
-
-  if (!formFeedback || !submitBookingBtn) return;
-
-  const formData = new FormData(bookingForm);
-  const courseId = /** @type {string} */ (formData.get("courseId"));
-  const startDateStr = /** @type {string} */ (formData.get("startDate"));
-  const flightDateStr = /** @type {string} */ (formData.get("flightDate"));
-  const diversCount = formData.get("diversCount");
-  const travelerName = (formData.get("travelerName") || "").toString().trim();
-  const travelerContact = (formData.get("travelerContact") || "").toString().trim();
-
-  // Ocultar feedback previo
-  formFeedback.hidden = true;
-  formFeedback.className = "form-feedback";
-  formFeedback.innerHTML = "";
-
-  // Validación de campos vacíos
-  if (!travelerName || !travelerContact || !startDateStr || !flightDateStr) {
-    showFormMessage(
-      "Por favor completa tu nombre, medio de contacto y fechas para asentar la reserva en el libro de zarpada.",
-      "error"
-    );
-    return;
-  }
-
-  const course = COURSES_DATA.find((c) => c.id === courseId) || COURSES_DATA[1];
-  const startDate = new Date(startDateStr);
-  const flightDate = new Date(flightDateStr);
-
-  // Fecha fin del curso
-  const courseEndDate = new Date(startDate);
-  courseEndDate.setDate(courseEndDate.getDate() + (course.days - 1));
-
-  // Regla médica DAN: Al menos 24 h completas después de la última inmersión
-  const hoursUntilFlight = (flightDate.getTime() - courseEndDate.getTime()) / (1000 * 60 * 60);
-
-  if (flightDate <= startDate) {
-    showFormMessage(
-      "La fecha de tu vuelo de regreso no puede ser anterior ni igual al inicio de tu curso.",
-      "error"
-    );
-    return;
-  }
-
-  if (hoursUntilFlight < 24) {
-    showFormMessage(
-      `<strong>Alerta de Seguridad Médica Subacuática (Regla DAN):</strong> Tu vuelo está programado demasiado cerca del fin de tus inmersiones. Terminarás el curso el día ${courseEndDate.toLocaleDateString("es-ES")}. La normativa internacional de buceo exige un intervalo de descompresión en superficie de mínimo 24 horas antes de abordar una cabina de avión presurizada. Te sugerimos retrasar tu vuelo o iniciar el curso un día antes.`,
-      "error"
-    );
-    return;
-  }
-
-  // Simulación de envío a sistema de muelle
-  submitBookingBtn.disabled = true;
-  submitBookingBtn.textContent = "Transmitiendo datos a la capitana de muelle...";
-
-  setTimeout(() => {
-    submitBookingBtn.disabled = false;
-    submitBookingBtn.textContent = "Confirmar cupo en el manifiesto de bote";
-
-    const locator = `ARRECIFE-${Math.floor(1000 + Math.random() * 9000)}`;
-    const totalPrice = course.price * Number(diversCount);
-
-    showFormMessage(
-      `<strong>¡Plaza bloqueada en la embarcación Calipso IV!</strong><br>
-      <strong>Código de Manifiesto:</strong> ${locator}<br>
-      <strong>Buzo principal:</strong> ${escapeHtml(travelerName)} (${diversCount} persona(s))<br>
-      <strong>Curso:</strong> ${course.name} · Total: $${totalPrice} USD.<br>
-      <strong>Cita de abordaje:</strong> ${startDate.toLocaleDateString("es-ES")} a las 07:30 h en Muelle Fiscal Sur para prueba de neopreno y máscara.<br>
-      <em>Hemos enviado el voucher y cuestionario médico PADI previo a: <strong>${escapeHtml(travelerContact)}</strong>. No se cobra nada hasta probar tu equipo en el muelle.</em>`,
-      "success"
-    );
-
-    bookingForm.reset();
-    initializeDefaultDates();
-    if (courseSelect) courseSelect.value = courseId;
-  }, 900);
+function populateSelect() {
+  pkgSelect.innerHTML = PACKAGES.map(
+    (pkg) => `<option value="${pkg.id}">${pkg.name[currentLang]} — $${pkg.priceUsd} USD</option>`
+  ).join("");
+  pkgSelect.value = selectedPkgId;
 }
 
-/**
- * Muestra mensaje de retroalimentación accesible en el formulario
- * @param {string} html 
- * @param {"error" | "success"} type 
- */
-function showFormMessage(html, type) {
-  if (!formFeedback) return;
-  formFeedback.className = `form-feedback form-feedback--${type}`;
-  formFeedback.innerHTML = html;
-  formFeedback.hidden = false;
-  formFeedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+function updateBookingQuote() {
+  selectedPkgId = pkgSelect.value || "certified2tank";
+  const pkg = PACKAGES.find((p) => p.id === selectedPkgId) || PACKAGES[1];
+  const divers = Math.min(6, Math.max(1, Number(diversCount.value) || 1));
+  const addPerDiver = (extraGear.checked ? 15 : 0) + (extraNitrox.checked ? 12 : 0);
+  const totalUsd = (pkg.priceUsd + addPerDiver) * divers;
+  const totalMxn = totalUsd * 20;
+
+  totalUsdEl.textContent = `$${totalUsd} USD`;
+  totalMxnEl.textContent = `≈ $${totalMxn.toLocaleString("es-MX")} MXN`;
+
+  const name = guestName.value.trim() || (currentLang === "es" ? "Visitante" : "Guest");
+  const dateStr = diveDate.value || "Por confirmar";
+  const extras = [
+    extraGear.checked ? (currentLang === "es" ? "Renta de equipo Scubapro" : "Full Scubapro gear rental") : null,
+    extraNitrox.checked ? "Nitrox" : null,
+  ].filter(Boolean);
+
+  const msg =
+    currentLang === "es"
+      ? `Hola, soy ${name}. Me interesa reservar "${pkg.name.es}" para ${divers} buzo(s) el ${dateStr}.${extras.length ? ` Extras: ${extras.join(", ")}.` : ""} Total estimado en sitio: $${totalUsd} USD.`
+      : `Hi! I'm ${name}. I'd like to book "${pkg.name.en}" for ${divers} diver(s) on ${dateStr}.${extras.length ? ` Add-ons: ${extras.join(", ")}.` : ""} Website estimate: $${totalUsd} USD.`;
+
+  waPreview.value = msg;
+  btnBookWa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
 }
 
-/**
- * Sanitiza texto simple para prevenir inyecciones HTML en el mensaje de éxito
- * @param {string} str 
- */
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById("langLabel").textContent = lang === "es" ? "ES / EN" : "EN / ES";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (I18N[lang][key]) el.textContent = I18N[lang][key];
+  });
+  renderPackages();
+  populateSelect();
+  updateBookingQuote();
 }
 
-// Inicialización al cargar el documento
-document.addEventListener("DOMContentLoaded", () => {
-  initializeDefaultDates();
-  setupEventListeners();
-  renderCourses();
-  selectCourse("open-water", false);
+document.getElementById("langToggle").addEventListener("click", () => {
+  applyLanguage(currentLang === "es" ? "en" : "es");
 });
+
+[pkgSelect, diveDate, diversCount, extraGear, extraNitrox, guestName].forEach((el) => {
+  el.addEventListener("input", updateBookingQuote);
+  el.addEventListener("change", updateBookingQuote);
+});
+
+btnCopyWa.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(waPreview.value);
+    copyFeedback.textContent = currentLang === "es" ? "Mensaje copiado al portapapeles." : "Message copied to clipboard.";
+  } catch {
+    copyFeedback.textContent = currentLang === "es" ? "Selecciona el texto y usa Ctrl+C." : "Select the text and press Ctrl+C.";
+  }
+});
+
+initDefaultDate();
+applyLanguage("es");

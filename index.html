@@ -3,124 +3,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muestras Web para Negocios Locales</title>
+  <title>Muestras Web Comerciales · Páginas Listas para Negocios Locales</title>
+  <meta name="description" content="Catálogo de páginas web reales diseñadas por giro comercial: centros de buceo, taquerías y talleres especializados con cotizador y pedido directo a WhatsApp.">
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1715;
-      --panel: #172421;
-      --panel-alt: #1f302c;
-      --ink: #ecf5f2;
-      --muted: #a6bfb8;
-      --accent: #3ad6b2;
-      --accent-ink: #081412;
+      --bg: #F5F7F9;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #0B5D4B;
+      --accent-hover: #084739;
+      --border: #DCE3EA;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.55;
     }
-    main {
-      max-width: 960px;
+    .container {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 44px 20px 64px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #E2F1EC;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
     }
     .lead {
-      margin: 0 0 28px;
+      margin: 0 0 32px;
       color: var(--muted);
-      max-width: 60ch;
+      max-width: 64ch;
+      font-size: 1.02rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
-    .demo-block {
-      background: var(--panel);
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 210px 1fr;
+    }
+    .demo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .demo-body {
       padding: 20px;
-      border-radius: 3px;
       display: grid;
       gap: 10px;
-      align-content: start;
+      align-content: space-between;
     }
-    .demo-tag {
-      font-family: ui-monospace, monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .demo-block h2 {
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: #F1F5F9;
+      color: #1E293B;
+    }
+    .demo-body h2 {
       margin: 0;
-      font-size: 1.25rem;
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-size: 1.2rem;
     }
-    .demo-block p {
+    .demo-body p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
-    .demo-link {
-      display: inline-block;
-      margin-top: 6px;
-      width: fit-content;
-      padding: 9px 14px;
-      border-radius: 3px;
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: 5px;
       background: var(--accent);
-      color: var(--accent-ink);
+      color: #FFFFFF;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
     }
-    .demo-link:hover { opacity: 0.92; }
-    footer {
+    .demo-btn:hover { background: var(--accent-hover); }
+    .footer-note {
       margin-top: 32px;
-      padding: 16px 20px;
-      background: var(--panel-alt);
-      border-radius: 3px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Muestras de Páginas Web para Negocios</h1>
-    <p class="lead">Ejemplos interactivos rápidos, adaptados a celular y listos para conectar pedidos o citas directo a WhatsApp.</p>
+  <main class="container">
+    <span class="kicker">PORTAFOLIO COMERCIAL POR GIRO</span>
+    <h1>Páginas web reales listas para adaptar a tu negocio</h1>
+    <p class="lead">
+      Cada muestra está diseñada según cómo compran tus clientes en ese giro: rápida en celular, con precios o servicios claros y conexión directa a tu WhatsApp.
+    </p>
 
-    <section class="grid" aria-label="Catálogo de demos">
-      <article class="demo-block">
-        <span class="demo-tag">Turismo y Servicios</span>
-        <h2>Escuela de Buceo &amp; Tours</h2>
-        <p>Selector de inmersiones, experiencia móvil clara y reserva directa por WhatsApp.</p>
-        <a class="demo-link" href="./buceo/">Ver muestra</a>
+    <section class="grid" aria-label="Demos por industria">
+      <article class="demo-card">
+        <img src="./buceo/img/hero-reef.jpg" alt="Vista previa de sitio web para escuela de buceo en Cancún">
+        <div class="demo-body">
+          <div>
+            <div class="tags">
+              <span class="tag">Bilingüe ES / EN</span>
+              <span class="tag">Cotizador WhatsApp</span>
+            </div>
+            <h2>Centro de Buceo &amp; Tours</h2>
+            <p>Paquetes en USD/MXN, calculadora de buzos y extras, estándares PADI y FAQ interactivo.</p>
+          </div>
+          <a class="demo-btn" href="./buceo/">Abrir demo de buceo</a>
+        </div>
       </article>
 
-      <article class="demo-block">
-        <span class="demo-tag">Alimentos y Menú</span>
-        <h2>Taquería &amp; Comanda Digital</h2>
-        <p>Menú interactivo con armado de pedido y envío de comanda directo a WhatsApp.</p>
-        <a class="demo-link" href="./taqueria/">Ver muestra</a>
+      <article class="demo-card">
+        <img src="./taqueria/img/hero-tacos.jpg" alt="Vista previa de sitio web para taquería con menú y comanda">
+        <div class="demo-body">
+          <div>
+            <div class="tags">
+              <span class="tag">Menú por pestañas</span>
+              <span class="tag">Comanda WhatsApp</span>
+            </div>
+            <h2>Taquería &amp; Comanda Digital</h2>
+            <p>Carta con precios MXN, selector de salsas y entrega, y envío directo de pedido sin comisiones.</p>
+          </div>
+          <a class="demo-btn" href="./taqueria/">Abrir demo de taquería</a>
+        </div>
       </article>
 
-      <article class="demo-block">
-        <span class="demo-tag">Taller Especializado</span>
-        <h2>Taller de Relojería y Oficios</h2>
-        <p>Presentación de servicios técnicos, catálogo de trabajos y solicitud de diagnóstico.</p>
-        <a class="demo-link" href="./taller-relojes/">Ver muestra</a>
+      <article class="demo-card">
+        <img src="./taller-relojes/img/hero-watch.jpg" alt="Vista previa de sitio web para taller de relojería y servicio técnico">
+        <div class="demo-body">
+          <div>
+            <div class="tags">
+              <span class="tag">Servicio Técnico</span>
+              <span class="tag">Cotizador de diagnóstico</span>
+            </div>
+            <h2>Taller de Relojería y Oficios</h2>
+            <p>Catálogo de servicios con garantía, marcas atendidas, protocolo de 4 pasos y solicitud por WhatsApp.</p>
+          </div>
+          <a class="demo-btn" href="./taller-relojes/">Abrir demo de taller</a>
+        </div>
       </article>
     </section>
 
-    <footer>
-      Cada sitio se entrega personalizado con el nombre, logotipo, catálogo, ubicación en Google Maps y WhatsApp de tu negocio.
-    </footer>
+    <div class="footer-note">
+      Todas las muestras se personalizan con tu logotipo, fotografías reales, ubicación en Google Maps, dominio propio y botón conectado a tu WhatsApp.
+    </div>
   </main>
 </body>
 </html>

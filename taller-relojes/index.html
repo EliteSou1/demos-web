@@ -3,122 +3,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VMF Horología — Taller de Restauración y Peritaje de Relojes Mecánicos Antiguos</title>
+  <title>Atelier Horológico · Servicio Técnico y Restauración de Relojes</title>
+  <meta name="description" content="Taller especializado en mantenimiento, hermeticidad y restauración de relojes mecánicos, automáticos y de cuarzo con garantía escrita de 12 a 24 meses.">
   <link rel="icon" href="data:,">
-  <meta name="description" content="Taller artesanal de restauración, ajuste y conservación de calibres mecánicos antiguos de bolsillo y pulsera. Peritaje de piezas históricas y de herencia familiar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-Cz-ebnMa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DtF5PaP8.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Barra de Telemetría y Calibración Técnica -->
-  <header class="barra-calibracion" role="region" aria-label="Estado operativo del taller">
-    <div class="barra-calibracion-contenido">
-      <div class="metrica-grupo">
-        <div class="metrica-item">
-          <span class="indicador-estado-taller" aria-hidden="true"></span>
-          <span>BANCO ACTIVO: 4 CALIBRES EN CURSO</span>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Servicio Técnico Multimarca · Diagnóstico en banco certificado</span>
+      <span>Garantía escrita de 12 a 24 meses · Atención con cita previa</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-monogram" aria-hidden="true">AH</span>
+        <div>
+          <strong class="brand-name">ATELIER HOROLÓGICO</strong>
+          <span class="brand-sub">SERVICIO TÉCNICO Y RESTAURACIÓN</span>
         </div>
-        <div class="metrica-item">
-          <span>AMPLITUD OBJETIVO: 280° - 315°</span>
-        </div>
-        <div class="metrica-item">
-          <span>DESVIACIÓN MÁX: ±3s/d</span>
-        </div>
-      </div>
-      <div id="frecuencia-escape" title="Frecuencia patrón del escape en banco">
-        <span class="palanqueta-oscilacion" aria-hidden="true"></span>
-        <span>PATRÓN: 18,000 VPH (2.5 HZ)</span>
-      </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación">
+        <a href="#servicios">Servicios</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+
+      <a href="#cotizar" class="btn btn-navy">Agendar diagnóstico</a>
     </div>
   </header>
 
-  <!-- Cabecera Institucional del Taller -->
-  <header class="header-taller">
-    <div class="header-top">
-      <div class="taller-emblema">
-        <span class="taller-subtitulo">Conservación de Mecánica Histórica</span>
-        <h1 class="taller-titulo">VMF Horología & Restauración</h1>
-        <p class="taller-especialidad">
-          Diagnóstico, desmontaje integral, fabricación de piezas al torno y ajuste de cronometría para relojería mecánica de colección y piezas familiares heredadas.
+  <main id="inicio">
+    <section class="hero">
+      <img src="img/hero-watch.jpg" alt="Calibre mecánico suizo abierto en banco de relojería con pinzas de precisión" class="hero-img">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="hero-kicker">RELOJERÍA MECÁNICA, AUTOMÁTICA Y DE ALTA PRECISIÓN</span>
+        <h1>Mantenimiento, hermeticidad y restauración con rigor técnico</h1>
+        <p class="hero-lead">
+          Evaluación en cronocomparador, lavado por ultrasonido, reemplazo de juntas y ajuste de marcha sin intervención invasiva. Presupuesto detallado antes de tocar una sola pieza.
         </p>
-      </div>
-      <div class="taller-credencial" aria-label="Certificación y registro">
-        <div>REGISTRO DE BANCO: N° 402-CH</div>
-        <div>TRAZABILIDAD: INDIVIDUAL POR CALIBRE</div>
-        <div>CRITERIO: PRESERVACIÓN DE PÁTINA</div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Área Principal: Doble Folio de Trabajo -->
-  <main class="contenedor-principal">
-    <div class="rejilla-taller">
-      
-      <!-- Columna Izquierda: Protocolo y Filosofía de Intervención -->
-      <aside class="hoja-protocolo" aria-label="Protocolo de intervención">
-        <section class="seccion-nota-taller">
-          <h3>Criterios de Intervención</h3>
-          <p>
-            Un reloj heredado o de colección contiene memoria material. Nuestro compromiso es la preservación histórica y la restitución funcional estricta:
-          </p>
-          <ul class="criterios-lista">
-            <li class="criterio-item">
-              <span class="criterio-titulo">Respeto a la Pátina Original</span>
-              <p class="criterio-desc">
-                Las esferas envejecidas por el tiempo no se repintan. Se desoxidan y fijan sin borrar la firma ni la tipografía original.
-              </p>
-            </li>
-            <li class="criterio-item">
-              <span class="criterio-titulo">Fornitura y Fabricación al Torno</span>
-              <p class="criterio-desc">
-                Buscamos piezas de época originales (NOS). De no existir, torneamos ejes de volante y pivotes en acero templado suizo.
-              </p>
-            </li>
-            <li class="criterio-item">
-              <span class="criterio-titulo">Lubricación Sintética Específica</span>
-              <p class="criterio-desc">
-                Aplicamos aceites de viscosidad diferenciada (Moebius 9010, HP1300 y grasa 9415 para áncora) evitando el secado prematuro.
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <div class="aviso-patina" role="note">
-          <strong>NOTA PARA HEREDEROS DE RELOJES</strong>
-          Si ha recibido un reloj que lleva décadas detenido, no lo fuerce dando cuerda rápida. Los lubricantes secos pueden fracturar los rubíes de contrapivote o mellas en los dientes del cubo.
+        <div class="hero-actions">
+          <a href="#cotizar" class="btn btn-brass btn-lg">Solicitar diagnóstico</a>
+          <a href="#servicios" class="btn btn-outline-light btn-lg">Ver servicios técnicos</a>
         </div>
-      </aside>
+      </div>
+    </section>
 
-      <!-- Columna Derecha: Orden Técnica de Evaluación (Componente Protagonista) -->
-      <section class="hoja-evaluacion" id="contenedor-evaluacion-dinamica" aria-live="polite">
-        <!-- Renderizado dinámico desde main.ts según estado (?estado=...) -->
-      </section>
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ALCANCE DE TALLER</span>
+          <h2>Servicios técnicos especializados</h2>
+          <p>Cada intervención incluye ficha de recepción fotográfica, registro de marcha y respaldo por escrito.</p>
+        </div>
 
-    </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">SRV-01</span>
+              <span class="service-warranty">Garantía 24 meses</span>
+            </div>
+            <h3>Servicio Completo (Overhaul)</h3>
+            <p>Desmontaje integral del calibre, limpieza ultrasónica, reemplazo de piezas desgastadas, aceitado con lubricantes sintéticos suizos y ajuste en 5 posiciones.</p>
+            <div class="service-meta">Tiempo estimado: 10–15 días hábiles</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">SRV-02</span>
+              <span class="service-warranty">Garantía 12 meses</span>
+            </div>
+            <h3>Batería y Prueba de Hermeticidad</h3>
+            <p>Reemplazo con pila de óxido de plata libre de mercurio, verificación de consumo electrónico, cambio de empaques y prueba de presión en cámara.</p>
+            <div class="service-meta">Tiempo estimado: 24–48 horas</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">SRV-03</span>
+              <span class="service-warranty">Acabado de fábrica</span>
+            </div>
+            <h3>Pulido y Satinado de Caja y Brazalete</h3>
+            <p>Restauración estética de acero u oro respetando aristas, biseles y cepillados originales, acompañada de lavado ultrasónico de eslabones.</p>
+            <div class="service-meta">Tiempo estimado: 4–6 días hábiles</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">SRV-04</span>
+              <span class="service-warranty">Preservación de pátina</span>
+            </div>
+            <h3>Restauración de Relojes Vintage</h3>
+            <p>Recuperación de calibres de cuerda manual, cronógrafos históricos y piezas familiares heredadas conservando esfera y manecillas originales.</p>
+            <div class="service-meta">Tiempo estimado: según evaluación</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="marcas" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">EXPERIENCIA MULTIMARCA</span>
+          <h2>Marcas y calibres que recibimos en banco</h2>
+          <p>Atendemos relojería suiza, japonesa y piezas de colección con herramientas dedicadas.</p>
+        </div>
+
+        <ul class="brands-grid">
+          <li>Rolex</li>
+          <li>Omega</li>
+          <li>Cartier</li>
+          <li>TAG Heuer</li>
+          <li>Longines</li>
+          <li>Tissot</li>
+          <li>Breitling</li>
+          <li>Tudor</li>
+          <li>Oris</li>
+          <li>Seiko</li>
+          <li>Citizen</li>
+          <li>Relojería Vintage</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="proceso" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">PROTOCOLO TRANSPARENTE</span>
+          <h2>Cómo cuidamos tu pieza en 4 pasos</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Recepción y registro</h3>
+            <p>Levantamos ficha técnica con estado exterior, número de serie y fotografías de ingreso.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Diagnóstico y presupuesto</h3>
+            <p>Revisamos amplitud en cronocomparador y te enviamos cotización formal antes de intervenir.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Servicio en banco</h3>
+            <p>Limpieza ultrasónica, lubricación y ajuste con herramientas suizas y refacciones compatibles.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Control 72 h y garantía</h3>
+            <p>Monitoreo continuo de marcha y hermeticidad antes de entregar con póliza escrita.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cotizar" class="section section-navy">
+      <div class="container quote-layout">
+        <div class="quote-copy">
+          <span class="eyebrow eyebrow-light">COTIZACIÓN DIRECTA</span>
+          <h2>Solicita tu diagnóstico sin compromiso</h2>
+          <p>
+            Indica la marca, tipo de movimiento y síntoma o mantenimiento requerido. Preparamos tu solicitud estructurada para enviarla en un clic por WhatsApp.
+          </p>
+          <ul class="standards-list">
+            <li>Cronocomparador digital para medición de amplitud y desvío diario</li>
+            <li>Prueba de hermeticidad en seco sin exponer calibres abiertos</li>
+            <li>Entrega con reporte de resultados de marcha</li>
+          </ul>
+          <p class="demo-note">
+            Muestra comercial para talleres de relojería: al entregarse al negocio, el botón enlaza directo con su WhatsApp de recepción.
+          </p>
+        </div>
+
+        <form id="watchForm" class="quote-card">
+          <div class="form-split">
+            <div class="form-row">
+              <label for="watchBrand">Marca y modelo</label>
+              <input id="watchBrand" type="text" placeholder="Ej. Omega Seamaster" value="Omega Seamaster" maxlength="80">
+            </div>
+            <div class="form-row">
+              <label for="watchMovement">Tipo de calibre</label>
+              <select id="watchMovement">
+                <option value="Automático">Automático</option>
+                <option value="Cuarzo">Cuarzo</option>
+                <option value="Cronógrafo">Cronógrafo</option>
+                <option value="Cuerda manual / Vintage">Cuerda manual / Vintage</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="watchService">Servicio requerido</label>
+            <select id="watchService">
+              <option value="Servicio Completo (Overhaul)">Servicio Completo (Overhaul)</option>
+              <option value="Batería y Prueba de Hermeticidad">Batería y Prueba de Hermeticidad</option>
+              <option value="Pulido y Satinado">Pulido y Satinado de Caja/Brazalete</option>
+              <option value="Restauración Vintage">Restauración de Pieza Vintage</option>
+              <option value="Diagnóstico por falla o atraso">Diagnóstico por falla o atraso</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="watchNotes">Detalle o síntoma (opcional)</label>
+            <textarea id="watchNotes" rows="2" placeholder="Ej. Se atrasa ~2 minutos al día o le entró humedad..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="watchClient">Tu nombre</label>
+            <input id="watchClient" type="text" placeholder="Ej. Roberto Díaz" maxlength="80">
+          </div>
+
+          <div class="form-row">
+            <label for="watchPreview">Solicitud generada</label>
+            <textarea id="watchPreview" rows="4" readonly></textarea>
+          </div>
+
+          <div class="quote-actions">
+            <a id="btnSendWatch" href="#cotizar" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-full">
+              Enviar solicitud por WhatsApp
+            </a>
+            <button type="button" id="btnCopyWatch" class="btn btn-navy">Copiar texto</button>
+          </div>
+          <p id="watchFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow">DUDAS FRECUENTES</span>
+          <h2>Preguntas antes de traer tu reloj</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>¿Tiene costo la revisión inicial en banco?</summary>
+            <p>La valoración visual y lectura básica en cronocomparador no tiene costo al autorizar el servicio. Si requiere desmontaje profundo para presupuesto, se informa previamente.</p>
+          </details>
+          <details>
+            <summary>¿Cada cuánto tiempo conviene hacer servicio a un reloj automático?</summary>
+            <p>La mayoría de manufacturas suizas recomiendan mantenimiento preventivo cada 4 a 6 años para renovar lubricantes y empaques de hermeticidad antes de que haya desgaste.</p>
+          </details>
+          <details>
+            <summary>¿Puedo elegir no pulir la caja en una pieza vintage?</summary>
+            <p>Sí. Siempre consultamos por escrito antes de tocar el acabado exterior para conservar la pátina o biseles originales si es pieza de colección.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Pie de Página con Controles de Inspección de Estados y Metadatos -->
-  <footer class="footer-taller">
-    <div class="footer-contenido">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>
-        <p>© 2026 VMF Horología Técnica — Banco de Restauración Mecánica. Ginebra & Taller Central.</p>
-        <p>Ajuste de marcha según normas NIHS 91-10. Taller libre e independiente.</p>
+        <strong>ATELIER HOROLÓGICO · SERVICIO TÉCNICO</strong>
+        <p>Atención con cita previa · Lunes a Viernes 10:00 – 18:30 · Sábados 10:00 – 14:00</p>
       </div>
-
-      <!-- Conmutador de estados para verificación técnica rápida -->
-      <nav class="simulador-estados" aria-label="Selector de estados de prueba">
-        <span>ESTADO INSPECCIÓN:</span>
-        <button type="button" class="btn-estado-tag" data-estado="normal">Normal</button>
-        <button type="button" class="btn-estado-tag" data-estado="loading">Carga</button>
-        <button type="button" class="btn-estado-tag" data-estado="empty">Vacío</button>
-        <button type="button" class="btn-estado-tag" data-estado="error">Error</button>
-        <button type="button" class="btn-estado-tag" data-estado="success">Éxito</button>
-      </nav>
+      <a href="../">Volver al catálogo de demos</a>
     </div>
   </footer>
 
+  <script src="app.js"></script>
 </body>
 </html>

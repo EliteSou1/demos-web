@@ -3,252 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estación Submarina Arrecife Sur | Certificaciones de Buceo para Viajeros</title>
+  <title>Arrecife Sur · PADI 5-Star Dive Center Cancún &amp; Cozumel</title>
+  <meta name="description" content="Centro de buceo PADI 5-Star en Cancún. Salidas diarias a arrecifes, MUSA, Cozumel y cenotes en grupos reducidos de máximo 4 buzos.">
   <link rel="icon" href="data:,">
-  <meta name="description" content="Escuela de buceo y estación de certificación PADI/SSI en Cozumel. Elige tu cota de profundidad y reserva tu curso con salida desde nuestro muelle.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#selector-profundidad" class="skip-link">Saltar al selector de cursos y reserva</a>
-
-  <header class="deck-header">
-    <div class="deck-header__inner">
-      <div class="station-brand">
-        <span class="station-coord">20°29'N 86°57'W · Muelle Fiscal Sur</span>
-        <strong class="station-name">Estación Submarina Arrecife Sur</strong>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-info">
+        <span data-i18n="topLocation">Marina Zona Hotelera Km 8.5 · Cancún, Q.R.</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span data-i18n="topHours">Salidas diarias · 07:30 – 18:00</span>
       </div>
-      <dl class="water-telemetry" aria-label="Condiciones del mar hoy">
-        <div class="telemetry-item">
-          <dt>Visibilidad en pared</dt>
-          <dd>28 metros</dd>
+      <div class="utility-actions">
+        <button type="button" id="langToggle" class="lang-btn" aria-label="Cambiar idioma / Switch language">
+          <span class="lang-active" id="langLabel">ES / EN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Arrecife Sur Inicio">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="6" fill="#072B44"/>
+          <path d="M6 22C10 19 14 25 18 22C22 19 26 25 30 22" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M18 8L24 17H12L18 8Z" fill="#C94324"/>
+          <circle cx="18" cy="14" r="1.8" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <strong class="brand-name">ARRECIFE SUR</strong>
+          <span class="brand-tag" data-i18n="brandTag">PADI 5-STAR DIVE CENTER</span>
         </div>
-        <div class="telemetry-item">
-          <dt>Temperatura a -18 m</dt>
-          <dd>27 °C</dd>
-        </div>
-        <div class="telemetry-item">
-          <dt>Corriente actual</dt>
-          <dd>1.2 nudos NNE</dd>
-        </div>
-      </dl>
-      <a href="#manifiesto-reserva" class="btn-smb">Reservar salida en bote</a>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#experiencias" data-i18n="navExperiences">Experiencias</a>
+        <a href="#estandar" data-i18n="navWhy">Por qué elegirnos</a>
+        <a href="#resenas" data-i18n="navReviews">Reseñas</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <a href="#reservar" class="btn btn-coral header-cta" data-i18n="navBook">Reservar salida</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero-slate" aria-labelledby="hero-title">
-      <div class="hero-slate__content">
-        <p class="slate-stamp">Certificación internacional oficial durante tu viaje</p>
-        <h1 id="hero-title">Aprende a respirar bajo el agua sin perder toda tu semana de vacaciones</h1>
-        <p class="hero-lead">
-          Entrenamos directamente en el arrecife desde el primer día, en grupos de máximo cuatro buzos por instructor. Terminas con tu licencia internacional activa y registrada antes de tomar tu vuelo de regreso.
+  <main id="inicio">
+    <section class="hero">
+      <img src="img/hero-reef.jpg" alt="Buzo certificado explorando arrecife turquesa con tortuga marina en Cancún" class="hero-bg">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="hero-kicker" data-i18n="heroKicker">PADI 5-STAR · GRUPOS MÁX. 4 BUZOS · 4.9★ EN RESEÑAS</span>
+        <h1 data-i18n="heroTitle">Bucea los arrecifes de Cancún, MUSA y Cenotes con guías certificados</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Salidas directas desde nuestra marina en lanchas bimotor. Inmersiones sin prisas de hasta 60 minutos, equipo Scubapro y atención personalizada para principiantes y certificados.
         </p>
-        <div class="hero-flight-rule" role="note">
-          <strong>Regla de vuelo segura (DAN):</strong> Dejamos un margen obligatorio de 18 a 24 horas en superficie entre tu última inmersión y tu avión de regreso.
+        <div class="hero-ctas">
+          <a href="#reservar" class="btn btn-coral btn-lg" data-i18n="heroPrimaryCta">Reservar por WhatsApp</a>
+          <a href="#experiencias" class="btn btn-outline-light btn-lg" data-i18n="heroSecondaryCta">Ver paquetes y precios</a>
         </div>
+        <dl class="hero-stats">
+          <div>
+            <dt data-i18n="stat1Label">Máximo por guía</dt>
+            <dd data-i18n="stat1Val">4 buzos</dd>
+          </div>
+          <div>
+            <dt data-i18n="stat2Label">Tiempo de fondo</dt>
+            <dd data-i18n="stat2Val">50–60 min</dd>
+          </div>
+          <div>
+            <dt data-i18n="stat3Label">Certificación</dt>
+            <dd>PADI &amp; DAN</dd>
+          </div>
+        </dl>
       </div>
-
-      <aside class="hero-logbook-note" aria-label="Resumen operativo de embarque">
-        <h2 class="logbook-note__title">Bitácora de muelle</h2>
-        <ul class="logbook-checklist">
-          <li><strong>Salida diaria:</strong> 08:00 h desde nuestra rampa propia (sin traslados en ferri).</li>
-          <li><strong>Equipo incluido:</strong> Regulador compensado, chaleco, computadora de muñeca, neopreno de 3 mm y tanques de aluminio de 80 pies³.</li>
-          <li><strong>Teoría previa:</strong> Puedes completarla en el móvil antes de aterrizar o en nuestra terraza frente al mar.</li>
-        </ul>
-      </aside>
     </section>
 
-    <section id="selector-profundidad" class="bathymetry-workspace" aria-labelledby="workspace-title">
-      <div class="workspace-header">
-        <div>
-          <h2 id="workspace-title">Explora los cursos por cota de profundidad</h2>
-          <p class="workspace-sub">Selecciona hasta qué profundidad quieres bajar en este viaje para filtrar el curso, la presión hidrostática y los cupos reales de la semana.</p>
+    <section id="experiencias" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="expEyebrow">PAQUETES Y SALIDAS DIARIAS</span>
+          <h2 data-i18n="expTitle">Elige tu inmersión en el Caribe Mexicano</h2>
+          <p data-i18n="expSub">Tarifas transparentes en USD con tanques, lastre, agua purificada, fruta fresca y guía bilingüe incluidos.</p>
         </div>
 
-        <div class="state-toolbar" role="group" aria-label="Controles de vista y estados de disponibilidad">
-          <label for="travel-days-filter" class="filter-label">Días libres en tu viaje:</label>
-          <select id="travel-days-filter" class="slate-select">
-            <option value="99">Cualquier duración (1 a 5+ días)</option>
-            <option value="1">Solo tengo 1 día</option>
-            <option value="2">Máximo 2 días</option>
-            <option value="3">Hasta 3 días</option>
-          </select>
-          <div class="sim-controls" aria-label="Simulador de estado de red">
-            <button type="button" class="btn-ghost" id="btn-sim-loading">Simular carga</button>
-            <button type="button" class="btn-ghost" id="btn-sim-error">Simular fallo de radio</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bathymetry-grid">
-        <!-- Elemento Protagonista: Columna Batimétrica Interactiva (0m a -40m) -->
-        <nav class="depth-column" aria-label="Cotas de profundidad operativa">
-          <div class="depth-surface-line">
-            <span>0 m · Superficie (1.0 ATA)</span>
-          </div>
-          <ul class="depth-stops" id="depth-stops-list" role="listbox" aria-label="Selecciona una profundidad máxima">
-            <li>
-              <button type="button" class="depth-stop is-active" role="option" aria-selected="true" data-depth="all">
-                <span class="depth-meters">Todas las cotas</span>
-                <span class="depth-meta">0 m a -40 m · 4 programas</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="depth-stop" role="option" aria-selected="false" data-depth="12">
-                <span class="depth-meters">-12 metros</span>
-                <span class="depth-meta">2.2 ATA · Primer contacto sin experiencia</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="depth-stop" role="option" aria-selected="false" data-depth="18">
-                <span class="depth-meters">-18 metros</span>
-                <span class="depth-meta">2.8 ATA · Licencia autónoma mundial</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="depth-stop" role="option" aria-selected="false" data-depth="30">
-                <span class="depth-meters">-30 metros</span>
-                <span class="depth-meta">4.0 ATA · Paredes profundas y navegación</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="depth-stop" role="option" aria-selected="false" data-depth="40">
-                <span class="depth-meters">-40 metros</span>
-                <span class="depth-meta">5.0 ATA · Límite recreativo + Aire enriquecido</span>
-              </button>
-            </li>
-          </ul>
-          <div class="depth-telemetry-readout" id="depth-readout" aria-live="polite">
-            <div class="readout-row">
-              <span>Presión ambiente</span>
-              <strong id="readout-ata">1.0 – 5.0 ATA</strong>
-            </div>
-            <div class="readout-row">
-              <span>Reserva mínima de gas</span>
-              <strong id="readout-bar">50 bar en superficie</strong>
-            </div>
-          </div>
-        </nav>
-
-        <!-- Catálogo de cursos en formato tablilla / manifiesto -->
-        <div class="courses-slate-panel">
-          <div id="courses-container" class="courses-list" aria-live="polite" aria-busy="false">
-            <!-- Renderizado dinámico por app.js con soporte para skeleton, empty, error y lista -->
-          </div>
+        <div class="packages-grid" id="packagesGrid">
+          <!-- Rendered by app.js so ES/EN switches cleanly -->
         </div>
       </div>
     </section>
 
-    <!-- Soporte Estructural: Manifiesto de Reserva de Bote -->
-    <section id="manifiesto-reserva" class="manifest-section" aria-labelledby="manifest-title">
-      <div class="manifest-grid">
-        <div class="manifest-info">
-          <h2 id="manifest-title">Manifiesto de inscripción y reserva de tanque</h2>
-          <p class="manifest-desc">
-            Anota tus datos para bloquear tu plaza en la embarcación <em>Calipso IV</em>. No cobramos recargo por alquiler de computadora ni equipo completo; abonas en el muelle tras revisar tu talla de visor y chaleco.
+    <section id="reservar" class="section section-foam">
+      <div class="container booking-layout">
+        <div class="booking-copy">
+          <span class="eyebrow" data-i18n="bookEyebrow">COTIZADOR Y RESERVA DIRECTA</span>
+          <h2 data-i18n="bookTitle">Calcula tu salida y aparta cupo por WhatsApp</h2>
+          <p data-i18n="bookLead">
+            Selecciona el tour, fecha y número de buzos. Confirmamos disponibilidad en el muelle en menos de 15 minutos, sin intermediarios ni comisiones ocultas.
           </p>
-
-          <div class="selected-course-banner" id="selected-course-summary" aria-live="polite">
-            <div class="banner-row">
-              <span>Curso seleccionado en bitácora:</span>
-              <strong id="summary-course-name">Open Water Diver (Licencia -18 m)</strong>
-            </div>
-            <div class="banner-row">
-              <span>Cota y duración:</span>
-              <span id="summary-course-specs">-18 m máx · 3 días (4 inmersiones en mar)</span>
-            </div>
-            <div class="banner-row">
-              <span>Tarifa todo incluido:</span>
-              <strong id="summary-course-price">$460 USD por buzo</strong>
-            </div>
-          </div>
-
-          <dl class="safety-rules">
-            <div>
-              <dt>Grupos reducidos reales</dt>
-              <dd>Máximo 4 alumnos por instructor certificado en agua.</dd>
-            </div>
-            <div>
-              <dt>Cambio de fecha sin penalización</dt>
-              <dd>Si el puerto cierra por viento del norte o necesitas mover tu salida 24 h antes, reprogramamos sin costo.</dd>
-            </div>
-          </dl>
+          <ul class="included-list">
+            <li data-i18n="inc1">Cancelación sin costo por mal clima o puerto cerrado</li>
+            <li data-i18n="inc2">Servicio de valet: lavamos, armamos y subimos tu equipo a bordo</li>
+            <li data-i18n="inc3">Fruta de temporada, hidratación, toallas y cortavientos en lancha</li>
+          </ul>
+          <p class="demo-note" data-i18n="demoNote">
+            Sitio de demostración comercial: al entregarse a tu escuela, el botón conecta directo con el WhatsApp oficial de tu marina.
+          </p>
         </div>
 
-        <form id="booking-form" class="manifest-form" novalidate>
-          <div class="form-field">
-            <label for="course-select">Certificación a cursar</label>
-            <select id="course-select" name="courseId" required>
-              <option value="open-water">Open Water Diver (-18 m · 3 días · $460 USD)</option>
-              <option value="discover-scuba">Bautizo Discover Scuba (-12 m · 1 día · $145 USD)</option>
-              <option value="advanced-adventurer">Advanced Open Water (-30 m · 2 días · $390 USD)</option>
-              <option value="deep-nitrox">Especialidad Profundo + Nitrox (-40 m · 2 días · $420 USD)</option>
-            </select>
+        <form id="bookingForm" class="booking-card">
+          <div class="form-row">
+            <label for="pkgSelect" data-i18n="lblPackage">Paquete o curso</label>
+            <select id="pkgSelect"></select>
           </div>
 
-          <div class="form-row-two">
-            <div class="form-field">
-              <label for="start-date">Fecha de primera inmersión</label>
-              <input type="date" id="start-date" name="startDate" required>
-              <span class="field-hint">Salidas todos los días a las 08:00 h</span>
+          <div class="form-split">
+            <div class="form-row">
+              <label for="diveDate" data-i18n="lblDate">Fecha deseada</label>
+              <input id="diveDate" type="date" required>
             </div>
-
-            <div class="form-field">
-              <label for="flight-date">Fecha de tu vuelo de regreso</label>
-              <input type="date" id="flight-date" name="flightDate" required>
-              <span class="field-hint">Verificamos las 24 h de descompresión aérea</span>
+            <div class="form-row">
+              <label for="diversCount" data-i18n="lblDivers">Buzos (1–6)</label>
+              <input id="diversCount" type="number" min="1" max="6" value="2" required>
             </div>
           </div>
 
-          <div class="form-row-two">
-            <div class="form-field">
-              <label for="divers-count">Número de viajeros</label>
-              <select id="divers-count" name="diversCount" required>
-                <option value="1">1 buzo</option>
-                <option value="2">2 buzos (pareja)</option>
-                <option value="3">3 buzos</option>
-                <option value="4">4 buzos (bote privado con instructor)</option>
-              </select>
+          <div class="extras-group">
+            <span class="extras-title" data-i18n="lblExtras">Extras opcionales (por buzo)</span>
+            <label class="check-option">
+              <input id="extraGear" type="checkbox">
+              <span data-i18n="optGear">Renta de equipo completo Scubapro (+$15 USD)</span>
+            </label>
+            <label class="check-option">
+              <input id="extraNitrox" type="checkbox">
+              <span data-i18n="optNitrox">Tanques Nitrox Enriched Air (+$12 USD)</span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label for="guestName" data-i18n="lblName">Tu nombre</label>
+            <input id="guestName" type="text" placeholder="Ej. Carlos Mendoza" maxlength="80">
+          </div>
+
+          <div class="total-banner" aria-live="polite">
+            <div>
+              <span class="total-label" data-i18n="lblTotal">Total estimado</span>
+              <strong id="totalUsd" class="total-usd">$220 USD</strong>
             </div>
-
-            <div class="form-field">
-              <label for="experience-level">Experiencia previa en agua</label>
-              <select id="experience-level" name="experienceLevel" required>
-                <option value="ninguna">Primera vez respirando con tanque</option>
-                <option value="bautizo">Ya hice un bautizo antes</option>
-                <option value="open-water">Soy Open Water certificado</option>
-                <option value="avanzado">Tengo más de 20 inmersiones registradas</option>
-              </select>
-            </div>
+            <span id="totalMxn" class="total-mxn">≈ $4,400 MXN</span>
           </div>
 
-          <div class="form-field">
-            <label for="traveler-name">Nombre completo (como aparecerá en tu credencial)</label>
-            <input type="text" id="traveler-name" name="travelerName" autocomplete="name" placeholder="Ej. Valeria Montes" required>
+          <label for="waPreview" class="preview-label" data-i18n="lblPreview">Mensaje listo para WhatsApp</label>
+          <textarea id="waPreview" rows="4" readonly></textarea>
+
+          <div class="booking-actions">
+            <a id="btnBookWa" href="#reservar" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-full" data-i18n="btnSendWa">
+              Enviar solicitud por WhatsApp
+            </a>
+            <button type="button" id="btnCopyWa" class="btn btn-navy" data-i18n="btnCopy">Copiar mensaje</button>
           </div>
-
-          <div class="form-field">
-            <label for="traveler-contact">Correo electrónico o WhatsApp con prefijo de país</label>
-            <input type="text" id="traveler-contact" name="travelerContact" autocomplete="email" placeholder="valeria@ejemplo.com o +52 987 112 3400" required>
-          </div>
-
-          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
-
-          <button type="submit" class="btn-smb btn-smb--full" id="submit-booking-btn">
-            Confirmar cupo en el manifiesto de bote
-          </button>
+          <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
         </form>
+      </div>
+    </section>
+
+    <section id="estandar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="whyEyebrow">ESTÁNDAR OPERATIVO</span>
+          <h2 data-i18n="whyTitle">Por qué buzos certificados y principiantes repiten con nosotros</h2>
+        </div>
+
+        <div class="standards-grid">
+          <article class="standard-item">
+            <span class="std-num">01</span>
+            <h3 data-i18n="std1T">Máximo 4 buzos por instructor</h3>
+            <p data-i18n="std1D">Sin aglomeraciones bajo el agua. Los cursos de certificación son 100% privados para avanzar a tu ritmo.</p>
+          </article>
+          <article class="standard-item">
+            <span class="std-num">02</span>
+            <h3 data-i18n="std2T">Inmersiones largas y seguras</h3>
+            <p data-i18n="std2D">Aprovechamos hasta 60 minutos o 700 psi según consumo, con parada de seguridad supervisada.</p>
+          </article>
+          <article class="standard-item">
+            <span class="std-num">03</span>
+            <h3 data-i18n="std3T">Lanchas bimotor en marina privada</h3>
+            <p data-i18n="std3D">Traslados rápidos a MUSA, Manchones y arrecifes profundos sin largas caminatas con equipo pesado.</p>
+          </article>
+          <article class="standard-item">
+            <span class="std-num">04</span>
+            <h3 data-i18n="std4T">Equipo Scubapro &amp; Valet</h3>
+            <p data-i18n="std4D">Reguladores revisados periódicamente, trajes limpios y servicio completo de enjuague y resguardo.</p>
+          </article>
+          <article class="standard-item">
+            <span class="std-num">05</span>
+            <h3 data-i18n="std5T">Confort real a bordo</h3>
+            <p data-i18n="std5D">Fruta fresca, agua purificada, isotónicos, toallas y sombra en cubierta entre cada inmersión.</p>
+          </article>
+          <article class="standard-item">
+            <span class="std-num">06</span>
+            <h3 data-i18n="std6T">100% AWARE &amp; Miembro DAN</h3>
+            <p data-i18n="std6D">Protocolos de seguridad con oxígeno de emergencia a bordo y respeto estricto al Parque Marino.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resenas" class="section section-navy">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <span class="eyebrow eyebrow-light" data-i18n="revEyebrow">EXPERIENCIAS REALES</span>
+          <h2 data-i18n="revTitle">Lo que dicen nuestros viajeros</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <p data-i18n="rev1Text">“Mi pareja nunca había buceado y en Discover Scuba se sintió segura desde la práctica en alberca hasta ver tortugas en Manchones.”</p>
+            <footer>— Mariana &amp; Luis · Discover Scuba 2026</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <p data-i18n="rev2Text">“Excelente logística hacia Cenote Dos Ojos. Llegamos temprano antes de los grupos grandes y las fotos bajo los rayos de luz fueron increíbles.”</p>
+            <footer>— Daniel R. · Cenote Cavern Dive</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <p data-i18n="rev3Text">“Llevo años buceando en el Caribe y el servicio de valet con grupos de solo 3 personas marcó la diferencia. Cero prisas.”</p>
+            <footer>— Claire M. · 2-Tank Certified Reef</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faqEyebrow">PREGUNTAS FRECUENTES</span>
+          <h2 data-i18n="faqTitle">Antes de subir al bote</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="faq1Q">¿Necesito certificación previa para hacer mi primer buceo?</summary>
+            <p data-i18n="faq1A">No. Con el programa Discover Scuba Diving recibes teoría breve, práctica en agua confinada y un buceo guiado en arrecife somero o MUSA hasta 12 metros (40 ft).</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">¿Qué debo llevar el día de la salida?</summary>
+            <p data-i18n="faq2A">Traje de baño, toalla adicional si gustas, bloqueador biodegradable (o camiseta UV) y tu tarjeta de certificación PADI/SSI si eres buzo certificado.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">¿Qué pasa si Capitanía cierra el puerto por viento?</summary>
+            <p data-i18n="faq3A">Reprogramamos tu salida para el siguiente día disponible o reembolsamos el 100% de tu anticipo sin penalización. También podemos cambiar a buceo en Cenotes.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="deck-footer">
-    <div class="deck-footer__inner">
-      <p><strong>Estación Submarina Arrecife Sur</strong> · Muelle Fiscal Sur, Lote 14, Cozumel, Quintana Roo · Canal VHF Marino 16 / 68</p>
-      <p>Cámara hiperbárica de referencia a 6 minutos del muelle · Oxígeno normobárico al 100% a bordo en cada salida.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ARRECIFE SUR · PADI 5-STAR DIVE CENTER</strong>
+        <p data-i18n="footerAddr">Marina Zona Hotelera Km 8.5, Cancún, Quintana Roo · Salidas 08:30 y 13:00 h</p>
+      </div>
+      <div class="footer-links">
+        <a href="#experiencias" data-i18n="navExperiences">Experiencias</a>
+        <a href="#reservar" data-i18n="navBook">Reservar salida</a>
+        <a href="../">Volver al catálogo</a>
+      </div>
     </div>
   </footer>
 

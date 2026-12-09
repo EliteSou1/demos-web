@@ -1,639 +1,202 @@
-/**
- * Taquería Los Fogones - Lógica de Comanda y Pedidos por WhatsApp
- * Vanilla JS sin dependencias externas
- */
-
-// Teléfono de la taquería para pedidos por WhatsApp (formato internacional sin signos)
-const TELEFONO_WHATSAPP = "525548190291";
-
-// Catálogo del día: Trompo, Cazuelas y Bebidas
-const MENU_DEL_DIA = [
-  {
-    id: "trompo-pastor",
-    categoria: "trompo",
-    nombre: "Tacos al Pastor Tradicional",
-    precio: 22,
-    descripcion: "Marinado en achiote de la casa, asado al carbón con piña asada y cilantro fresco.",
-    disponibilidad: "Hirviendo en el trompo",
-    dispClase: "disp-caliente",
-    opcionesPermitidas: ["Con todo", "Sin verdura", "Con piña", "Con copia"]
-  },
-  {
-    id: "cazuela-suadero",
-    categoria: "cazuelas",
-    nombre: "Suadero en Cazuela Confitado",
-    precio: 25,
-    descripcion: "Cocción lenta de 6 horas en manteca aromática, picado fino al momento de servir.",
-    disponibilidad: "Cazuela recién montada",
-    dispClase: "disp-caliente",
-    opcionesPermitidas: ["Con todo", "Sin verdura", "Bien dorado", "Con copia"]
-  },
-  {
-    id: "cazuela-chicharron",
-    categoria: "cazuelas",
-    nombre: "Chicharrón Prensado en Salsa Verde",
-    precio: 24,
-    descripcion: "Guisado casero en salsa verde cocida con tomatillo milpero, cilantro y epazote.",
-    disponibilidad: "Últimas 10 porciones",
-    dispClase: "disp-pocas",
-    opcionesPermitidas: ["Con todo", "Sin cebolla", "Con copia", "Poco picante"]
-  },
-  {
-    id: "cazuela-tinga",
-    categoria: "cazuelas",
-    nombre: "Tinga de Res de la Abuela",
-    precio: 26,
-    descripcion: "Falda de res deshebrada en caldillo de jitomate asado y un toque sutil de chipotle.",
-    disponibilidad: "Cazuela humeante",
-    dispClase: "disp-caliente",
-    opcionesPermitidas: ["Con todo", "Sin cebolla", "Con crema", "Con copia"]
-  },
-  {
-    id: "cazuela-rajas",
-    categoria: "cazuelas",
-    nombre: "Rajas Poblanas con Crema y Elote",
-    precio: 23,
-    descripcion: "Chiles poblanos tatemados al carbón, granos tiernos de elote y crema de rancho.",
-    disponibilidad: "Disponible",
-    dispClase: "disp-caliente",
-    opcionesPermitidas: ["Con copia", "Sin crema", "Con queso"]
-  },
-  {
-    id: "asador-bistec",
-    categoria: "trompo",
-    nombre: "Bistec al Carbón de Mezquite",
-    precio: 26,
-    descripcion: "Corte de res suave asado al momento a fuego vivo, acompañado de cebollita cambray.",
-    disponibilidad: "Al momento",
-    dispClase: "disp-caliente",
-    opcionesPermitidas: ["Con todo", "Sin verdura", "Con queso", "Con copia"]
-  },
-  {
-    id: "bebida-horchata",
-    categoria: "bebidas",
-    nombre: "Agua de Horchata Artesanal 1L",
-    precio: 35,
-    descripcion: "Elaborada con arroz, canela de Ceilán y leche condensada. Servida bien helada.",
-    disponibilidad: "En vitrolero con hielo",
-    dispClase: "disp-fria",
-    opcionesPermitidas: ["Con hielo", "Sin hielo"]
-  },
-  {
-    id: "bebida-boing",
-    categoria: "bebidas",
-    nombre: "Boing de Vidrio 355ml (Mango / Guayaba)",
-    precio: 25,
-    descripcion: "El clásico refresco de pulpa de fruta en botella de vidrio retornable.",
-    disponibilidad: "Nevera a 2°C",
-    dispClase: "disp-fria",
-    opcionesPermitidas: ["Sabor Mango", "Sabor Guayaba"]
-  },
-  {
-    id: "bebida-coca",
-    categoria: "bebidas",
-    nombre: "Coca-Cola Mexicana de Vidrio 500ml",
-    precio: 30,
-    descripcion: "Endulzada con azúcar de caña en presentación de botella de medio litro.",
-    disponibilidad: "Nevera a 2°C",
-    dispClase: "disp-fria",
-    opcionesPermitidas: ["Bien fría"]
-  }
-];
-
-// Estado global de la comanda
-const estadoApp = {
-  filtroActual: "todos",
-  partidasComanda: [], // { id, itemId, nombre, precio, cantidad, opciones: [] }
-  tipoEntrega: "domicilio", // "domicilio" | "recoger"
-  estadoSimulado: null // "loading" | "empty" | "error" | "success" | null
+const MENU = {
+  tacos: [
+    { id: "pastor", name: "Taco al Pastor", price: 28, tag: "Clásico", desc: "Carne de trompo al carbón, piña asada, cilantro y cebolla en tortilla hecha a mano." },
+    { id: "suadero", name: "Taco de Suadero", price: 32, tag: "Favorito", desc: "Suadero confitado suave picado al momento con toque de limón." },
+    { id: "bistec", name: "Taco de Sirloin Asado", price: 38, tag: "", desc: "Corte de sirloin a la plancha sazonado con sal de grano." },
+    { id: "campechano", name: "Taco Campechano", price: 36, tag: "Favorito", desc: "Combinación de sirloin con longaniza artesanal y chicharrón crujiente." },
+  ],
+  especiales: [
+    { id: "gringa", name: "Gringa de Pastor", price: 85, tag: "Favorito", desc: "Dos tortillas de harina con abundante queso fundido, pastor y piña." },
+    { id: "costra", name: "Costra de Sirloin", price: 95, tag: "Clásico", desc: "Queso gouda dorado a la plancha relleno de sirloin y aguacate." },
+    { id: "volcan", name: "Volcán Especial", price: 48, tag: "", desc: "Tostada de maíz con queso gratinado y carne a elegir." },
+    { id: "alambre", name: "Alambre Fogones (para 2)", price: 185, tag: "Para compartir", desc: "Pastor, sirloin, pimiento, cebolla, tocino y queso fundido con tortillas." },
+  ],
+  bebidas: [
+    { id: "horchata", name: "Agua de Horchata 500 ml", price: 38, tag: "Hecha en casa", desc: "Arroz natural molido con canela y vainilla." },
+    { id: "jamaica", name: "Agua de Jamaica Jengibre 500 ml", price: 38, tag: "", desc: "Infusión natural de flor de jamaica con toque fresco de jengibre." },
+    { id: "refresco", name: "Refresco de Vidrio", price: 35, tag: "", desc: "Coca-Cola o sabores mexicanos bien fríos." },
+  ],
+  paquetes: [
+    { id: "combo1", name: "Orden 5 Tacos al Pastor + Agua", price: 165, tag: "Individual", desc: "5 tacos al pastor completos más agua fresca de 500 ml." },
+    { id: "combo2", name: "Charola Taquera (12 Tacos)", price: 290, tag: "Para compartir", desc: "12 tacos surtidos (pastor, suadero, campechano), cebollitas y 3 salsas." },
+  ],
 };
 
-// ==========================================================================
-// INICIALIZACIÓN
-// ==========================================================================
+const ALL_DISHES = Object.values(MENU).flat();
+const cart = new Map([["pastor", 3], ["horchata", 1]]);
+let activeCat = "tacos";
+let deliveryMode = "barra";
 
-document.addEventListener("DOMContentLoaded", () => {
-  inicializarReloj();
-  detectarParametrosURL();
-  configurarEventos();
-  renderizarMenu();
-  actualizarVistaComanda();
+const menuGrid = document.getElementById("menuGrid");
+const orderItems = document.getElementById("orderItems");
+const orderTotal = document.getElementById("orderTotal");
+const btnSendOrder = document.getElementById("btnSendOrder");
+const btnCopyOrder = document.getElementById("btnCopyOrder");
+const orderCustomer = document.getElementById("orderCustomer");
+const orderAddress = document.getElementById("orderAddress");
+const addressWrap = document.getElementById("addressWrap");
+const orderFeedback = document.getElementById("orderFeedback");
+
+function renderMenu() {
+  const items = MENU[activeCat] || [];
+  menuGrid.innerHTML = items.map((dish) => {
+    const qty = cart.get(dish.id) || 0;
+    return `
+      <article class="dish-card">
+        <div>
+          <div class="dish-meta">
+            <h3 class="dish-name">${dish.name}</h3>
+            ${dish.tag ? `<span class="dish-tag">${dish.tag}</span>` : ""}
+          </div>
+          <p class="dish-desc">${dish.desc}</p>
+        </div>
+        <div class="dish-right">
+          <span class="dish-price">$${dish.price} MXN</span>
+          <button type="button" class="btn btn-red add-dish-btn" data-id="${dish.id}">
+            + Agregar${qty ? ` (${qty})` : ""}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  menuGrid.querySelectorAll(".add-dish-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderMenu();
+      renderOrder();
+    });
+  });
+}
+
+function buildOrderMessage(totalMxn) {
+  const lines = [];
+  cart.forEach((qty, id) => {
+    const dish = ALL_DISHES.find((d) => d.id === id);
+    if (dish && qty > 0) lines.push(`- ${qty}x ${dish.name} ($${dish.price * qty} MXN)`);
+  });
+  const salsas = Array.from(document.querySelectorAll('input[name="salsa"]:checked')).map((el) => el.value);
+  const customer = orderCustomer.value.trim() || "Cliente";
+  const modeLabel = deliveryMode === "domicilio"
+    ? `Envío a domicilio (${orderAddress.value.trim() || "dirección por confirmar"})`
+    : "Recoger en barra";
+
+  return [
+    `Hola, soy ${customer}. Quiero hacer este pedido en Taquería Los Fogones:`,
+    "",
+    ...lines,
+    "",
+    `Salsas: ${salsas.length ? salsas.join(", ") : "Sin salsas"}`,
+    `Entrega: ${modeLabel}`,
+    `Total estimado: $${totalMxn} MXN`,
+  ].join("\n");
+}
+
+function renderOrder() {
+  let total = 0;
+  let totalCount = 0;
+  const rows = [];
+
+  cart.forEach((qty, id) => {
+    const dish = ALL_DISHES.find((d) => d.id === id);
+    if (!dish || qty <= 0) return;
+    total += dish.price * qty;
+    totalCount += qty;
+    rows.push(`
+      <div class="order-line">
+        <div>
+          <div class="order-line-name">${dish.name}</div>
+          <small>$${dish.price * qty} MXN</small>
+        </div>
+        <div class="qty-box">
+          <button type="button" class="qty-btn" data-op="dec" data-id="${id}" aria-label="Quitar uno">-</button>
+          <span>${qty}</span>
+          <button type="button" class="qty-btn" data-op="inc" data-id="${id}" aria-label="Agregar uno">+</button>
+        </div>
+      </div>
+    `);
+  });
+
+  orderItems.innerHTML = rows.length ? rows.join("") : `<p class="order-empty">Tu comanda está vacía. Agrega tacos o paquetes del menú.</p>`;
+  orderTotal.textContent = `$${total} MXN`;
+  document.getElementById("topCount").textContent = String(totalCount);
+
+  const mobileBar = document.getElementById("mobileBar");
+  mobileBar.hidden = totalCount === 0;
+  document.getElementById("mobileBarCount").textContent = `${totalCount} producto${totalCount === 1 ? "" : "s"}`;
+  document.getElementById("mobileBarTotal").textContent = `$${total} MXN`;
+
+  if (totalCount > 0) {
+    btnSendOrder.classList.remove("is-disabled");
+    btnSendOrder.removeAttribute("aria-disabled");
+    btnSendOrder.href = `https://wa.me/?text=${encodeURIComponent(buildOrderMessage(total))}`;
+  } else {
+    btnSendOrder.classList.add("is-disabled");
+    btnSendOrder.setAttribute("aria-disabled", "true");
+    btnSendOrder.href = "#comanda";
+  }
+
+  orderItems.querySelectorAll(".qty-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      const cur = cart.get(id) || 0;
+      const next = btn.dataset.op === "inc" ? cur + 1 : cur - 1;
+      if (next <= 0) cart.delete(id);
+      else cart.set(id, next);
+      renderMenu();
+      renderOrder();
+    });
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    activeCat = tab.dataset.cat;
+    document.querySelectorAll(".tab-btn").forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    renderMenu();
+  });
 });
 
-// Reloj continuo de comanda
-function inicializarReloj() {
-  const elReloj = document.getElementById("reloj-comanda");
-  const elFolio = document.getElementById("folio-display");
-  
-  function actualizar() {
-    const ahora = new Date();
-    const horas = String(ahora.getHours()).padStart(2, "0");
-    const minutos = String(ahora.getMinutes()).padStart(2, "0");
-    if (elReloj) elReloj.textContent = `${horas}:${minutos} HRS`;
-  }
-  
-  // Folio basado en la fecha del día
-  const fecha = new Date();
-  const diaMes = String(fecha.getDate()).padStart(2, "0");
-  const numRandom = Math.floor(100 + Math.random() * 900);
-  if (elFolio) elFolio.textContent = `FOLIO: #CF-${diaMes}${numRandom.toString().slice(-2)}`;
-  
-  actualizar();
-  setInterval(actualizar, 30000);
-}
-
-// Detección de ?estado=... en la URL
-function detectarParametrosURL() {
-  const params = new URLSearchParams(window.location.search);
-  const estadoParam = params.get("estado");
-  if (estadoParam && ["loading", "empty", "error", "success"].includes(estadoParam.toLowerCase())) {
-    aplicarModoEstado(estadoParam.toLowerCase());
-  }
-}
-
-// Configuración de escuchadores de eventos
-function configurarEventos() {
-  // Filtros de categoría
-  const botonesFiltro = document.querySelectorAll(".btn-filtro");
-  botonesFiltro.forEach(btn => {
-    btn.addEventListener("click", () => {
-      botonesFiltro.forEach(b => {
-        b.classList.remove("activo");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("activo");
-      btn.setAttribute("aria-pressed", "true");
-      estadoApp.filtroActual = btn.getAttribute("data-filtro");
-      renderizarMenu();
-    });
+document.querySelectorAll(".mode-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    deliveryMode = btn.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+    addressWrap.hidden = deliveryMode !== "domicilio";
+    renderOrder();
   });
+});
 
-  // Selector de tipo de entrega (Domicilio vs Recoger)
-  const radioDomicilio = document.getElementById("radio-domicilio");
-  const radioRecoger = document.getElementById("radio-recoger");
-  const bloqueDireccion = document.getElementById("bloque-direccion");
-  const inputDireccion = document.getElementById("cliente-direccion");
+document.querySelectorAll('input[name="salsa"]').forEach((el) => el.addEventListener("change", renderOrder));
+orderCustomer.addEventListener("input", renderOrder);
+orderAddress.addEventListener("input", renderOrder);
 
-  function actualizarEntrega() {
-    if (radioDomicilio.checked) {
-      estadoApp.tipoEntrega = "domicilio";
-      bloqueDireccion.classList.remove("vista-oculta");
-      inputDireccion.setAttribute("required", "required");
-    } else {
-      estadoApp.tipoEntrega = "recoger";
-      bloqueDireccion.classList.add("vista-oculta");
-      inputDireccion.removeAttribute("required");
-    }
-  }
+document.getElementById("btnClearOrder").addEventListener("click", () => {
+  cart.clear();
+  renderMenu();
+  renderOrder();
+});
 
-  if (radioDomicilio && radioRecoger) {
-    radioDomicilio.addEventListener("change", actualizarEntrega);
-    radioRecoger.addEventListener("change", actualizarEntrega);
-  }
-
-  // Formulario principal de pedido
-  const formPedido = document.getElementById("formulario-pedido");
-  if (formPedido) {
-    formPedido.addEventListener("submit", manejarEnvioComanda);
-  }
-
-  // Botón reintentar en estado de error
-  const btnReintentar = document.getElementById("btn-reintentar-menu");
-  if (btnReintentar) {
-    btnReintentar.addEventListener("click", () => {
-      aplicarModoEstado("normal");
-    });
-  }
-
-  // Botón armar otra comanda tras éxito
-  const btnReset = document.getElementById("btn-nueva-comanda");
-  if (btnReset) {
-    btnReset.addEventListener("click", () => {
-      estadoApp.partidasComanda = [];
-      aplicarModoEstado("normal");
-      actualizarVistaComanda();
-    });
-  }
-
-  // Barra de pruebas rápidas en el pie de página
-  const botonesPrueba = document.querySelectorAll("[data-set-estado]");
-  botonesPrueba.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const estado = btn.getAttribute("data-set-estado");
-      const url = new URL(window.location);
-      if (estado === "normal") {
-        url.searchParams.delete("estado");
-      } else {
-        url.searchParams.set("estado", estado);
-      }
-      window.history.replaceState({}, "", url);
-      aplicarModoEstado(estado);
-    });
-  });
-}
-
-// ==========================================================================
-// RENDERIZADO DEL MENÚ DE ESPECIALIDADES
-// ==========================================================================
-
-function renderizarMenu() {
-  const contenedorGrid = document.getElementById("grid-platillos");
-  if (!contenedorGrid) return;
-
-  contenedorGrid.innerHTML = "";
-
-  const platillosFiltrados = estadoApp.filtroActual === "todos"
-    ? MENU_DEL_DIA
-    : MENU_DEL_DIA.filter(p => p.categoria === estadoApp.filtroActual);
-
-  platillosFiltrados.forEach(platillo => {
-    const tarjeta = document.createElement("article");
-    tarjeta.className = "tarjeta-platillo";
-    tarjeta.setAttribute("data-id", platillo.id);
-
-    // Opciones iniciales por defecto: la primera opción está marcada
-    const opcionesHTML = platillo.opcionesPermitidas.map((opc, idx) => `
-      <button type="button" 
-              class="btn-opcion-tag ${idx === 0 ? 'seleccionada' : ''}" 
-              data-opcion="${opc}"
-              aria-pressed="${idx === 0 ? 'true' : 'false'}">
-        ${opc}
-      </button>
-    `).join("");
-
-    tarjeta.innerHTML = `
-      <div>
-        <div class="tarjeta-cabecera">
-          <div>
-            <h3 class="platillo-nombre">${platillo.nombre}</h3>
-            <span class="etiqueta-disponibilidad ${platillo.dispClase}">${platillo.disponibilidad}</span>
-          </div>
-          <span class="platillo-precio">$${platillo.precio.toFixed(2)}</span>
-        </div>
-        <p class="platillo-descripcion mt-2">${platillo.descripcion}</p>
-        <div class="mt-2">
-          <span style="font-size: 0.7rem; color: #8C7F72; font-family: var(--fuente-comanda);">PREPARACIÓN:</span>
-          <div class="opciones-preparacion" role="group" aria-label="Opciones de preparación para ${platillo.nombre}">
-            ${opcionesHTML}
-          </div>
-        </div>
-      </div>
-      
-      <button type="button" class="btn-agregar" data-agregar-id="${platillo.id}">
-        <span aria-hidden="true">+</span> AGREGAR A LA COMANDA
-      </button>
-    `;
-
-    // Interacción de etiquetas de opción (toggle selección múltiple ligera)
-    const botonesOpciones = tarjeta.querySelectorAll(".btn-opcion-tag");
-    botonesOpciones.forEach(btnOpc => {
-      btnOpc.addEventListener("click", () => {
-        btnOpc.classList.toggle("seleccionada");
-        const estaSeleccionada = btnOpc.classList.contains("seleccionada");
-        btnOpc.setAttribute("aria-pressed", estaSeleccionada ? "true" : "false");
-      });
-    });
-
-    // Botón agregar al talonario
-    const btnAgregar = tarjeta.querySelector(".btn-agregar");
-    btnAgregar.addEventListener("click", () => {
-      const opcionesSeleccionadas = Array.from(tarjeta.querySelectorAll(".btn-opcion-tag.seleccionada"))
-        .map(b => b.getAttribute("data-opcion"));
-      
-      agregarAComanda(platillo, opcionesSeleccionadas);
-    });
-
-    contenedorGrid.appendChild(tarjeta);
-  });
-}
-
-// ==========================================================================
-// GESTIÓN DEL TALONARIO DE COMANDA (ELEMENTO PROTAGONISTA)
-// ==========================================================================
-
-function agregarAComanda(platillo, opciones) {
-  // Llave única para agrupar partidas idénticas (mismo taco + mismas opciones)
-  const llaveOpciones = [...opciones].sort().join(", ");
-  const partidaExistente = estadoApp.partidasComanda.find(p => 
-    p.itemId === platillo.id && p.llaveOpciones === llaveOpciones
-  );
-
-  let esNuevo = false;
-
-  if (partidaExistente) {
-    partidaExistente.cantidad += 1;
-  } else {
-    esNuevo = true;
-    estadoApp.partidasComanda.push({
-      id: "p_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4),
-      itemId: platillo.id,
-      nombre: platillo.nombre,
-      precio: platillo.precio,
-      cantidad: 1,
-      opciones: opciones,
-      llaveOpciones: llaveOpciones,
-      esReciente: true
-    });
-  }
-
-  // Si estábamos en un modo de estado artificial, volvemos a la vista normal
-  const estadoExito = document.getElementById("estado-exito-pedido");
-  if (estadoExito && !estadoExito.classList.contains("vista-oculta")) {
-    estadoExito.classList.add("vista-oculta");
-  }
-
-  actualizarVistaComanda(esNuevo);
-}
-
-function cambiarCantidad(partidaId, delta) {
-  const idx = estadoApp.partidasComanda.findIndex(p => p.id === partidaId);
-  if (idx === -1) return;
-
-  estadoApp.partidasComanda[idx].cantidad += delta;
-
-  if (estadoApp.partidasComanda[idx].cantidad <= 0) {
-    estadoApp.partidasComanda.splice(idx, 1);
-  }
-
-  actualizarVistaComanda(false);
-}
-
-function actualizarVistaComanda(conAnimacion = false) {
-  const panelVacio = document.getElementById("estado-comanda-vacia");
-  const listaComanda = document.getElementById("lista-comanda");
-  const elTotalPiezas = document.getElementById("total-piezas");
-  const elTotalPrecio = document.getElementById("total-precio");
-  const btnEnviar = document.getElementById("btn-enviar-whatsapp");
-
-  if (!listaComanda || !panelVacio) return;
-
-  if (estadoApp.partidasComanda.length === 0) {
-    panelVacio.classList.remove("vista-oculta");
-    listaComanda.classList.add("vista-oculta");
-    if (elTotalPiezas) elTotalPiezas.textContent = "0 piezas";
-    if (elTotalPrecio) elTotalPrecio.textContent = "$0.00 MXN";
-    
-    // Sincronizar barra flotante móvil
-    const elMovilPiezas = document.getElementById("movil-piezas");
-    const elMovilTotal = document.getElementById("movil-total");
-    if (elMovilPiezas) elMovilPiezas.textContent = "0 piezas";
-    if (elMovilTotal) elMovilTotal.textContent = "$0.00 MXN";
-
-    if (btnEnviar) {
-      btnEnviar.disabled = true;
-      btnEnviar.style.opacity = "0.55";
-      btnEnviar.style.cursor = "not-allowed";
-    }
+btnCopyOrder.addEventListener("click", async () => {
+  if (cart.size === 0) {
+    orderFeedback.textContent = "Agrega al menos un platillo primero.";
     return;
   }
-
-  panelVacio.classList.add("vista-oculta");
-  listaComanda.classList.remove("vista-oculta");
-  if (btnEnviar) {
-    btnEnviar.disabled = false;
-    btnEnviar.style.opacity = "1";
-    btnEnviar.style.cursor = "pointer";
+  const total = Array.from(cart.entries()).reduce((acc, [id, qty]) => {
+    const dish = ALL_DISHES.find((d) => d.id === id);
+    return acc + (dish ? dish.price * qty : 0);
+  }, 0);
+  try {
+    await navigator.clipboard.writeText(buildOrderMessage(total));
+    orderFeedback.textContent = "Comanda copiada al portapapeles.";
+  } catch {
+    orderFeedback.textContent = "No se pudo copiar automáticamente.";
   }
+});
 
-  listaComanda.innerHTML = "";
-
-  let totalPiezas = 0;
-  let totalPrecio = 0;
-
-  estadoApp.partidasComanda.forEach(partida => {
-    const subtotal = partida.precio * partida.cantidad;
-    totalPiezas += partida.cantidad;
-    totalPrecio += subtotal;
-
-    const li = document.createElement("li");
-    // Clase con MOVIMIENTO FIRMA si es una partida recién sellada
-    li.className = `item-comanda ${partida.esReciente && conAnimacion ? 'item-ticket-nuevo' : ''}`;
-    partida.esReciente = false;
-
-    const textoOpciones = partida.opciones.length > 0 
-      ? `(${partida.opciones.join(", ")})` 
-      : "(Al gusto del taquero)";
-
-    li.innerHTML = `
-      <div class="item-comanda-principal">
-        <div class="item-info">
-          <span class="item-nombre">${partida.nombre}</span>
-        </div>
-        <div class="item-controles">
-          <button type="button" class="btn-contador" data-accion="restar" data-id="${partida.id}" aria-label="Disminuir un taco">-</button>
-          <span class="cantidad-valor" aria-label="${partida.cantidad} piezas">${partida.cantidad}</span>
-          <button type="button" class="btn-contador" data-accion="sumar" data-id="${partida.id}" aria-label="Aumentar un taco">+</button>
-        </div>
-      </div>
-      <div class="item-comanda-principal">
-        <span class="item-detalles-opciones">${textoOpciones}</span>
-        <span class="item-subtotal">$${subtotal.toFixed(2)}</span>
-      </div>
-    `;
-
-    // Escuchadores de botones de cantidad
-    const btnRestar = li.querySelector('[data-accion="restar"]');
-    const btnSumar = li.querySelector('[data-accion="sumar"]');
-
-    btnRestar.addEventListener("click", () => cambiarCantidad(partida.id, -1));
-    btnSumar.addEventListener("click", () => cambiarCantidad(partida.id, 1));
-
-    listaComanda.appendChild(li);
-  });
-
-  if (elTotalPiezas) elTotalPiezas.textContent = `${totalPiezas} piezas`;
-  if (elTotalPrecio) elTotalPrecio.textContent = `$${totalPrecio.toFixed(2)} MXN`;
-
-  // Sincronizar barra flotante móvil
-  const elMovilPiezas = document.getElementById("movil-piezas");
-  const elMovilTotal = document.getElementById("movil-total");
-  if (elMovilPiezas) elMovilPiezas.textContent = `${totalPiezas} piezas`;
-  if (elMovilTotal) elMovilTotal.textContent = `$${totalPrecio.toFixed(2)} MXN`;
-}
-
-// ==========================================================================
-// CONSTRUCCIÓN Y DISPARO DE COMANDA POR WHATSAPP
-// ==========================================================================
-
-function manejarEnvioComanda(e) {
-  e.preventDefault();
-
-  if (estadoApp.partidasComanda.length === 0) {
-    alert("¡Tu comanda está vacía! Agrega al menos un taco del trompo o cazuela antes de enviar.");
-    return;
-  }
-
-  const nombreCliente = document.getElementById("cliente-nombre").value.trim() || "Vecino de la colonia";
-  const direccionCliente = document.getElementById("cliente-direccion").value.trim();
-  const notasTaquero = document.getElementById("cliente-notas").value.trim();
-  const elFolio = document.getElementById("folio-display").textContent;
-
-  // Validación si es a domicilio
-  if (estadoApp.tipoEntrega === "domicilio" && !direccionCliente) {
-    alert("Por favor anota tu dirección o entrecalles para que el repartidor sepa dónde llegar.");
-    document.getElementById("cliente-direccion").focus();
-    return;
-  }
-
-  // Cálculo de totales
-  let totalPiezas = 0;
-  let totalPrecio = 0;
-  const lineasComanda = estadoApp.partidasComanda.map(p => {
-    const sub = p.precio * p.cantidad;
-    totalPiezas += p.cantidad;
-    totalPrecio += sub;
-    const opc = p.opciones.length > 0 ? ` [${p.opciones.join(", ")}]` : "";
-    return `• ${p.cantidad}x ${p.nombre}${opc} - $${sub.toFixed(2)}`;
-  });
-
-  const textoModalidad = estadoApp.tipoEntrega === "domicilio"
-    ? `🛵 A Domicilio: ${direccionCliente}`
-    : `🥡 Paso a Recoger a la taquería`;
-
-  // Formateo del mensaje con estructura limpia y legible
-  const mensajeWhatsApp = [
-    `🌮 *NUEVA COMANDA - TAQUERÍA LOS FOGONES*`,
-    `📋 *${elFolio}*`,
-    `----------------------------------------`,
-    `👤 *Cliente:* ${nombreCliente}`,
-    `📍 *Modalidad:* ${textoModalidad}`,
-    `----------------------------------------`,
-    `🍽️ *DETALLE DE PLATILLOS (${totalPiezas} pzs):*`,
-    lineasComanda.join("\n"),
-    `----------------------------------------`,
-    `💰 *TOTAL A PAGAR: $${totalPrecio.toFixed(2)} MXN*`,
-    notasTaquero ? `📝 *Instrucciones:* ${notasTaquero}` : null,
-    `----------------------------------------`,
-    `¡Confirmar pedido y tiempo estimado de preparación, por favor!`
-  ].filter(Boolean).join("\n");
-
-  const urlWhatsApp = `https://api.whatsapp.com/send?phone=${TELEFONO_WHATSAPP}&text=${encodeURIComponent(mensajeWhatsApp)}`;
-
-  // Disparar ventana o pestaña externa
-  window.open(urlWhatsApp, "_blank");
-
-  // Mostrar estado de éxito en el panel del talonario
-  const formComanda = document.getElementById("formulario-pedido");
-  const listaComanda = document.getElementById("lista-comanda");
-  const bloqueTotales = document.getElementById("bloque-totales");
-  const estadoExito = document.getElementById("estado-exito-pedido");
-  const resumenConfirmacion = document.getElementById("resumen-confirmacion");
-  const enlaceDirectoWA = document.getElementById("enlace-directo-wa");
-
-  if (formComanda) formComanda.classList.add("vista-oculta");
-  if (listaComanda) listaComanda.classList.add("vista-oculta");
-  if (bloqueTotales) bloqueTotales.classList.add("vista-oculta");
-  
-  if (estadoExito) {
-    estadoExito.classList.remove("vista-oculta");
-    if (resumenConfirmacion) {
-      resumenConfirmacion.textContent = `Comanda #${elFolio} para ${nombreCliente} por un total de $${totalPrecio.toFixed(2)} MXN lista para despacho.`;
-    }
-    if (enlaceDirectoWA) {
-      enlaceDirectoWA.href = urlWhatsApp;
-    }
-  }
-}
-
-// ==========================================================================
-// CONTROLADOR DE ESTADOS (LOADING, EMPTY, ERROR, SUCCESS, NORMAL)
-// ==========================================================================
-
-function aplicarModoEstado(modo) {
-  const gridPlatillos = document.getElementById("grid-platillos");
-  const loadingMenu = document.getElementById("estado-loading-menu");
-  const errorMenu = document.getElementById("estado-error-menu");
-  
-  const panelVacio = document.getElementById("estado-comanda-vacia");
-  const listaComanda = document.getElementById("lista-comanda");
-  const bloqueTotales = document.getElementById("bloque-totales");
-  const formComanda = document.getElementById("formulario-pedido");
-  const estadoExito = document.getElementById("estado-exito-pedido");
-
-  // Reset visual base
-  if (gridPlatillos) gridPlatillos.classList.remove("vista-oculta");
-  if (loadingMenu) loadingMenu.classList.add("vista-oculta");
-  if (errorMenu) errorMenu.classList.add("vista-oculta");
-  if (estadoExito) estadoExito.classList.add("vista-oculta");
-  if (formComanda) formComanda.classList.remove("vista-oculta");
-  if (bloqueTotales) bloqueTotales.classList.remove("vista-oculta");
-
-  switch (modo) {
-    case "loading":
-      if (gridPlatillos) gridPlatillos.classList.add("vista-oculta");
-      if (loadingMenu) loadingMenu.classList.remove("vista-oculta");
-      break;
-
-    case "error":
-      if (gridPlatillos) gridPlatillos.classList.add("vista-oculta");
-      if (errorMenu) errorMenu.classList.remove("vista-oculta");
-      break;
-
-    case "empty":
-      estadoApp.partidasComanda = [];
-      actualizarVistaComanda();
-      break;
-
-    case "success":
-      // Cargar un pedido de prueba si está vacío para mostrar el éxito verídico
-      if (estadoApp.partidasComanda.length === 0) {
-        estadoApp.partidasComanda = [
-          {
-            id: "test_1",
-            itemId: "trompo-pastor",
-            nombre: "Tacos al Pastor Tradicional",
-            precio: 22,
-            cantidad: 3,
-            opciones: ["Con todo", "Con piña"]
-          },
-          {
-            id: "test_2",
-            itemId: "bebida-horchata",
-            nombre: "Agua de Horchata Artesanal 1L",
-            precio: 35,
-            cantidad: 1,
-            opciones: ["Con hielo"]
-          }
-        ];
-      }
-      if (formComanda) formComanda.classList.add("vista-oculta");
-      if (listaComanda) listaComanda.classList.add("vista-oculta");
-      if (bloqueTotales) bloqueTotales.classList.add("vista-oculta");
-      if (panelVacio) panelVacio.classList.add("vista-oculta");
-      if (estadoExito) {
-        estadoExito.classList.remove("vista-oculta");
-        const enlaceDirectoWA = document.getElementById("enlace-directo-wa");
-        if (enlaceDirectoWA) enlaceDirectoWA.href = `https://api.whatsapp.com/send?phone=${TELEFONO_WHATSAPP}&text=Prueba%20de%20comanda`;
-      }
-      break;
-
-    case "normal":
-    default:
-      // Si la comanda está vacía, poblamos una muestra para que no se vea desierto de inicio
-      if (estadoApp.partidasComanda.length === 0) {
-        estadoApp.partidasComanda = [
-          {
-            id: "ini_1",
-            itemId: "trompo-pastor",
-            nombre: "Tacos al Pastor Tradicional",
-            precio: 22,
-            cantidad: 3,
-            opciones: ["Con todo", "Con piña"],
-            esReciente: false
-          },
-          {
-            id: "ini_2",
-            itemId: "cazuela-suadero",
-            nombre: "Suadero en Cazuela Confitado",
-            precio: 25,
-            cantidad: 2,
-            opciones: ["Con todo", "Con copia"],
-            esReciente: false
-          }
-        ];
-      }
-      renderizarMenu();
-      actualizarVistaComanda();
-      break;
-  }
-}
+renderMenu();
+renderOrder();
