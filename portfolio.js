@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = ""; // shortcut: falta número real 52998... de Saúl, actualizar en cuanto lo pase
+const WHATSAPP_PHONE = "529985330030";
 
 const form = document.getElementById("contactForm");
 const need = document.getElementById("cNeed");
@@ -7,7 +7,7 @@ const name = document.getElementById("cName");
 const text = document.getElementById("cText");
 const feedback = document.getElementById("cFeedback");
 
-form.action = WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}` : "https://wa.me/";
+form.action = `https://wa.me/${WHATSAPP_PHONE}`;
 
 // El mensaje se arma con los campos, pero el usuario puede reescribirlo a mano.
 function compose() {
