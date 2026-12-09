@@ -185,8 +185,9 @@ h1 { font: 400 clamp(1.85rem, 6.5vw, 3rem)/1.08 var(--serif); }
 @media (min-width: 900px) {
   .nav-desktop, .top-cta { display: flex; }
   .menu { display: none; }
-  .hero { padding: 28px 0 40px; }
-  .hero-head { grid-template-columns: 1.1fr 1fr; align-items: end; gap: 32px; margin-bottom: 24px; }
+  .hero { padding: 20px 0 32px; }
+  .hero-head { grid-template-columns: 1.1fr 1fr; align-items: end; gap: 32px; margin-bottom: 18px; }
+  .hero-cta { margin-top: 18px; }
   .showcase { grid-template-columns: 7fr 5fr; grid-template-rows: repeat(3, auto); gap: 14px 32px; }
   .work-lead { grid-column: 1; grid-row: 1 / 4; }
   .work:not(.work-lead) { grid-column: 2; }
