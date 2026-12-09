@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taquería Los Fogones · Trompo al Carbón & Cazuelas del Día</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Taquería de barrio tradicional. Menú diario de trompo al pastor, cazuelas de guisados y aguas frescas. Arma tu comanda y pide directo por WhatsApp.">
+  
+  <!-- Tipografías de rotulismo popular y comanda técnica con fallbacks del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#menu-cazuelas" class="skip-link">Saltar directo al menú de cazuelas</a>
+
+  <!-- Encabezado de puesto / fachada de lámina -->
+  <header class="puesto-header">
+    <div class="contenedor header-inner">
+      <div class="marca-taqueria">
+        <div class="rotulo-insignia">EST. 1994 · BARRIO DE SAN PEDRO</div>
+        <h1 class="titulo-taqueria">TAQUERÍA LOS FOGONES</h1>
+        <p class="lema-taqueria">Trompo al carbón de mezquite &amp; cazuelas de peltre al vapor</p>
+      </div>
+
+      <div class="estatus-comal" role="status" aria-live="polite">
+        <span class="fuego-indicador" aria-hidden="true">🔥</span>
+        <div class="estatus-texto">
+          <strong>Comal Encendido</strong>
+          <span class="estatus-horario">Hoy hasta las 12:30 AM · Despachando comanda</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pizarra de avisos del barrio y cambio de menú -->
+  <section class="aviso-diario" aria-label="Aviso de disponibilidad del día">
+    <div class="contenedor aviso-inner">
+      <span class="badge-rotulado">MENÚ DEL DÍA</span>
+      <p class="aviso-texto">
+        Las cazuelas de barro se montan a las <strong>6:00 PM</strong>. Tortilla de comal hecha a mano con masa de maíz nixtamalizado. Salsas verde cocida, roja tatemada y habanero con cebolla morada.
+      </p>
+    </div>
+  </section>
+
+  <!-- Layout de doble espacio: Pizarrón de Cazuelas (Izq) + Talonario de Comanda (Der) -->
+  <main class="contenedor layout-operativo" id="contenido-principal">
+    
+    <!-- ÁREA 1: Menú de Cazuelas y Trompo -->
+    <section class="seccion-menu" id="menu-cazuelas" aria-labelledby="rotulo-menu-seccion">
+      <div class="cabecera-menu">
+        <div>
+          <span class="subtitulo-rotulo">DE LA BARRA AL PLATO</span>
+          <h2 id="rotulo-menu-seccion" class="titulo-seccion">CAZUELAS &amp; TROMPO ACTIVO</h2>
+        </div>
+        
+        <!-- Filtros de categoría accesibles -->
+        <nav class="filtros-menu" aria-label="Filtrar especialidades">
+          <button type="button" class="btn-filtro activo" data-filtro="todos" aria-pressed="true">Todo el Comal</button>
+          <button type="button" class="btn-filtro" data-filtro="trompo" aria-pressed="false">Trompo &amp; Asador</button>
+          <button type="button" class="btn-filtro" data-filtro="cazuelas" aria-pressed="false">Cazuelas de Guisado</button>
+          <button type="button" class="btn-filtro" data-filtro="bebidas" aria-pressed="false">Nevera &amp; Aguas</button>
+        </nav>
+      </div>
+
+      <!-- Estados de datos: Skeleton, Error y Contenedor Real -->
+      <div id="estado-loading-menu" class="estado-panel vista-oculta" aria-hidden="true" role="status">
+        <div class="skeleton-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        <p class="texto-centro mt-2">Avivando el fuego y calentando las cazuelas...</p>
+      </div>
+
+      <div id="estado-error-menu" class="estado-panel vista-oculta" aria-hidden="true" role="alert">
+        <div class="error-caja">
+          <span class="icono-aviso" aria-hidden="true">⚠️</span>
+          <h3>¡Se nos cayó la flama del anafe!</h3>
+          <p>No pudimos cargar la disponibilidad de cazuelas en este momento. Por favor llámanos directo a la taquería al <strong>(55) 4819-0291</strong> o presiona reintentar.</p>
+          <button type="button" class="btn-secundario" id="btn-reintentar-menu">Volver a encender el comal</button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula dinámica de especialidades del día -->
+      <div id="grid-platillos" class="grid-platillos" aria-live="polite">
+        <!-- Generado dinámicamente por app.js -->
+      </div>
+    </section>
+
+    <!-- ÁREA 2: Talonario de Comanda del Taquero (Elemento Protagonista) -->
+    <aside class="seccion-comanda" aria-labelledby="rotulo-comanda">
+      <div class="comanda-fisica" id="panel-comanda">
+        <!-- Borde dentado de talonario y grapa de metal -->
+        <div class="talonario-grapa" aria-hidden="true">
+          <span class="perforacion"></span>
+          <span class="perforacion"></span>
+          <span class="perforacion"></span>
+          <span class="perforacion"></span>
+          <span class="perforacion"></span>
+        </div>
+
+        <div class="comanda-cabecera">
+          <div>
+            <span class="comanda-folio" id="folio-display">FOLIO: #CF-409</span>
+            <h2 id="rotulo-comanda" class="comanda-titulo">COMANDA AL TAQUERO</h2>
+          </div>
+          <span class="comanda-hora" id="reloj-comanda">19:42 HRS</span>
+        </div>
+
+        <div class="comanda-separador" aria-hidden="true">------------------------------------</div>
+
+        <!-- Estado vacío de la comanda -->
+        <div id="estado-comanda-vacia" class="comanda-vacia" role="status">
+          <div class="icono-cuchillo" aria-hidden="true">🌮</div>
+          <p class="titulo-vacio">El talonario está limpio</p>
+          <p class="texto-vacio">Elige tus tacos del trompo o cazuela con sus guarniciones para comenzar a armar el pedido.</p>
+        </div>
+
+        <!-- Lista de partidas de la comanda -->
+        <ul id="lista-comanda" class="lista-comanda vista-oculta" aria-label="Artículos en tu comanda">
+          <!-- Inyectado por JS -->
+        </ul>
+
+        <div class="comanda-separador" aria-hidden="true">------------------------------------</div>
+
+        <!-- Subtotal y Total -->
+        <div class="comanda-totales" id="bloque-totales">
+          <div class="total-fila">
+            <span>PIEZAS TOTALES:</span>
+            <strong id="total-piezas">0 piezas</strong>
+          </div>
+          <div class="total-fila gran-total">
+            <span>TOTAL A PAGAR:</span>
+            <strong id="total-precio">$0.00 MXN</strong>
+          </div>
+        </div>
+
+        <!-- Formulario de entrega para el pedido por WhatsApp -->
+        <form id="formulario-pedido" class="form-comanda">
+          <fieldset class="grupo-tipo-entrega">
+            <legend class="leyenda-campo">¿Cómo recibes tu cena?</legend>
+            <div class="selector-entrega">
+              <label class="opcion-radio">
+                <input type="radio" name="tipo_entrega" value="domicilio" checked id="radio-domicilio">
+                <span class="radio-caja">🚲 A Domicilio</span>
+              </label>
+              <label class="opcion-radio">
+                <input type="radio" name="tipo_entrega" value="recoger" id="radio-recoger">
+                <span class="radio-caja">🥡 Paso a Recoger</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="campo-bloque">
+            <label for="cliente-nombre" class="etiqueta-input">Tu nombre o apodo familiar:</label>
+            <input type="text" id="cliente-nombre" name="cliente_nombre" class="control-input" placeholder="Ej. Familia Rodríguez / Vecina Carmen" required autocomplete="name">
+          </div>
+
+          <div class="campo-bloque" id="bloque-direccion">
+            <label for="cliente-direccion" class="etiqueta-input">Dirección y entrecalles:</label>
+            <input type="text" id="cliente-direccion" name="cliente_direccion" class="control-input" placeholder="Calle, número exterior y cruces" autocomplete="street-address">
+            <span class="pista-campo">Repartimos a hasta 3.5 km a la redonda de la plaza.</span>
+          </div>
+
+          <div class="campo-bloque">
+            <label for="cliente-notas" class="etiqueta-input">Instrucciones para el taquero:</label>
+            <textarea id="cliente-notas" name="cliente_notas" class="control-input control-textarea" rows="2" placeholder="Ej. 'Salsa roja bien aparte en bolsita', 'limones partidos', 'cobro con billete de $500'"></textarea>
+          </div>
+
+          <!-- Botón de acción principal: WhatsApp -->
+          <button type="submit" id="btn-enviar-whatsapp" class="btn-accion-whatsapp">
+            <span class="icono-wa" aria-hidden="true">💬</span>
+            <span class="texto-wa">ENVIAR COMANDA POR WHATSAPP</span>
+          </button>
+          <p class="nota-seguridad">Se abrirá tu WhatsApp con el pedido transcrito y ordenado listo para dar enviar.</p>
+        </form>
+
+        <!-- Estado de éxito al disparar pedido -->
+        <div id="estado-exito-pedido" class="comanda-exito vista-oculta" role="alert">
+          <div class="sello-aprobado" aria-hidden="true">DESPACHADO</div>
+          <h3>¡Comanda en marcha al fuego!</h3>
+          <p id="resumen-confirmacion">Tu pedido ha sido preparado para WhatsApp. Si no se abrió la ventana automáticamente, puedes usar el botón directo de abajo.</p>
+          <a href="#" id="enlace-directo-wa" class="btn-secundario" target="_blank" rel="noopener noreferrer">Abrir chat manual de WhatsApp</a>
+          <button type="button" id="btn-nueva-comanda" class="btn-texto-reset mt-2">Armar otra comanda</button>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Barra flotante de acceso rápido a la comanda en móvil -->
+  <aside class="barra-comanda-movil" id="barra-movil" aria-label="Resumen rápido de comanda">
+    <div class="contenedor barra-movil-inner">
+      <div class="barra-movil-info">
+        <span class="barra-movil-piezas" id="movil-piezas">0 piezas</span>
+        <strong class="barra-movil-total" id="movil-total">$0.00 MXN</strong>
+      </div>
+      <a href="#panel-comanda" class="btn-ir-comanda">
+        <span>VER MI COMANDA</span> 📋
+      </a>
+    </div>
+  </aside>
+
+  <!-- Pie de página con información del barrio y barra de control de estados -->
+  <footer class="pie-taqueria">
+    <div class="contenedor pie-inner">
+      <div class="columna-pie">
+        <h4>Taquería Los Fogones</h4>
+        <p>Esquina C. Hidalgo y Av. Morelos #142, Barrio de San Pedro.</p>
+        <p>Teléfono de base: (55) 4819-0291 · WhatsApp directo de comandas.</p>
+      </div>
+      <div class="columna-pie">
+        <h4>Horarios de Comal</h4>
+        <p>Martes a Domingo: 6:00 PM – 1:00 AM</p>
+        <p>Lunes: Descansamos para marinar y lavar cazuelas.</p>
+      </div>
+      <div class="columna-pie">
+        <h4>Garantía de Barrio</h4>
+        <p>Salsas tatemadas del día. Nunca carne congelada ni tortillas frías.</p>
+      </div>
+    </div>
+
+    <!-- Barra técnica para pruebas de estados solicitados (?estado=...) -->
+    <div class="barra-estados-prueba" aria-label="Simulador de estados para pruebas de UI">
+      <div class="contenedor barra-estados-inner">
+        <span class="etiqueta-prueba">ESTADOS DE PRUEBA:</span>
+        <div class="grupo-botones-prueba">
+          <button type="button" class="btn-estado-tag" data-set-estado="normal">Normal</button>
+          <button type="button" class="btn-estado-tag" data-set-estado="loading">Carga (Skeleton)</button>
+          <button type="button" class="btn-estado-tag" data-set-estado="empty">Comanda Vacía</button>
+          <button type="button" class="btn-estado-tag" data-set-estado="error">Error de Comal</button>
+          <button type="button" class="btn-estado-tag" data-set-estado="success">Éxito (Despachado)</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

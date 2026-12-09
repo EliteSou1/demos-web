@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VMF Horología — Taller de Restauración y Peritaje de Relojes Mecánicos Antiguos</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Taller artesanal de restauración, ajuste y conservación de calibres mecánicos antiguos de bolsillo y pulsera. Peritaje de piezas históricas y de herencia familiar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-Cz-ebnMa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DtF5PaP8.css">
+</head>
+<body>
+  <!-- Barra de Telemetría y Calibración Técnica -->
+  <header class="barra-calibracion" role="region" aria-label="Estado operativo del taller">
+    <div class="barra-calibracion-contenido">
+      <div class="metrica-grupo">
+        <div class="metrica-item">
+          <span class="indicador-estado-taller" aria-hidden="true"></span>
+          <span>BANCO ACTIVO: 4 CALIBRES EN CURSO</span>
+        </div>
+        <div class="metrica-item">
+          <span>AMPLITUD OBJETIVO: 280° - 315°</span>
+        </div>
+        <div class="metrica-item">
+          <span>DESVIACIÓN MÁX: ±3s/d</span>
+        </div>
+      </div>
+      <div id="frecuencia-escape" title="Frecuencia patrón del escape en banco">
+        <span class="palanqueta-oscilacion" aria-hidden="true"></span>
+        <span>PATRÓN: 18,000 VPH (2.5 HZ)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cabecera Institucional del Taller -->
+  <header class="header-taller">
+    <div class="header-top">
+      <div class="taller-emblema">
+        <span class="taller-subtitulo">Conservación de Mecánica Histórica</span>
+        <h1 class="taller-titulo">VMF Horología & Restauración</h1>
+        <p class="taller-especialidad">
+          Diagnóstico, desmontaje integral, fabricación de piezas al torno y ajuste de cronometría para relojería mecánica de colección y piezas familiares heredadas.
+        </p>
+      </div>
+      <div class="taller-credencial" aria-label="Certificación y registro">
+        <div>REGISTRO DE BANCO: N° 402-CH</div>
+        <div>TRAZABILIDAD: INDIVIDUAL POR CALIBRE</div>
+        <div>CRITERIO: PRESERVACIÓN DE PÁTINA</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área Principal: Doble Folio de Trabajo -->
+  <main class="contenedor-principal">
+    <div class="rejilla-taller">
+      
+      <!-- Columna Izquierda: Protocolo y Filosofía de Intervención -->
+      <aside class="hoja-protocolo" aria-label="Protocolo de intervención">
+        <section class="seccion-nota-taller">
+          <h3>Criterios de Intervención</h3>
+          <p>
+            Un reloj heredado o de colección contiene memoria material. Nuestro compromiso es la preservación histórica y la restitución funcional estricta:
+          </p>
+          <ul class="criterios-lista">
+            <li class="criterio-item">
+              <span class="criterio-titulo">Respeto a la Pátina Original</span>
+              <p class="criterio-desc">
+                Las esferas envejecidas por el tiempo no se repintan. Se desoxidan y fijan sin borrar la firma ni la tipografía original.
+              </p>
+            </li>
+            <li class="criterio-item">
+              <span class="criterio-titulo">Fornitura y Fabricación al Torno</span>
+              <p class="criterio-desc">
+                Buscamos piezas de época originales (NOS). De no existir, torneamos ejes de volante y pivotes en acero templado suizo.
+              </p>
+            </li>
+            <li class="criterio-item">
+              <span class="criterio-titulo">Lubricación Sintética Específica</span>
+              <p class="criterio-desc">
+                Aplicamos aceites de viscosidad diferenciada (Moebius 9010, HP1300 y grasa 9415 para áncora) evitando el secado prematuro.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <div class="aviso-patina" role="note">
+          <strong>NOTA PARA HEREDEROS DE RELOJES</strong>
+          Si ha recibido un reloj que lleva décadas detenido, no lo fuerce dando cuerda rápida. Los lubricantes secos pueden fracturar los rubíes de contrapivote o mellas en los dientes del cubo.
+        </div>
+      </aside>
+
+      <!-- Columna Derecha: Orden Técnica de Evaluación (Componente Protagonista) -->
+      <section class="hoja-evaluacion" id="contenedor-evaluacion-dinamica" aria-live="polite">
+        <!-- Renderizado dinámico desde main.ts según estado (?estado=...) -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de Página con Controles de Inspección de Estados y Metadatos -->
+  <footer class="footer-taller">
+    <div class="footer-contenido">
+      <div>
+        <p>© 2026 VMF Horología Técnica — Banco de Restauración Mecánica. Ginebra & Taller Central.</p>
+        <p>Ajuste de marcha según normas NIHS 91-10. Taller libre e independiente.</p>
+      </div>
+
+      <!-- Conmutador de estados para verificación técnica rápida -->
+      <nav class="simulador-estados" aria-label="Selector de estados de prueba">
+        <span>ESTADO INSPECCIÓN:</span>
+        <button type="button" class="btn-estado-tag" data-estado="normal">Normal</button>
+        <button type="button" class="btn-estado-tag" data-estado="loading">Carga</button>
+        <button type="button" class="btn-estado-tag" data-estado="empty">Vacío</button>
+        <button type="button" class="btn-estado-tag" data-estado="error">Error</button>
+        <button type="button" class="btn-estado-tag" data-estado="success">Éxito</button>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
