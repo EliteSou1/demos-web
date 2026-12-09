@@ -69,7 +69,9 @@ section[id] {
 }
 
 .wrap {
-  width: min(1200px, calc(100% - 40px));
+  width: 100%;
+  max-width: 1760px;
+  padding-inline: clamp(20px, 3vw, 48px);
   margin-inline: auto;
 }
 
@@ -601,6 +603,7 @@ section[id] {
 .story-copy p {
   margin: 0 0 12px;
   color: var(--ink-muted);
+  max-width: 62ch;
 }
 
 .reviews-band {
@@ -702,6 +705,7 @@ section[id] {
 .faq-accordion details p {
   margin: 10px 0 0;
   color: var(--ink-muted);
+  max-width: 62ch;
 }
 
 /* Footer */
@@ -1004,6 +1008,21 @@ section[id] {
   margin: 0;
   font-size: 0.8rem;
   color: var(--ink-muted);
+}
+
+@media (min-width: 1400px) {
+  .exp-ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+  .exp-row {
+    grid-template-columns: 150px 1fr auto;
+    gap: 16px;
+  }
+  .exp-thumb {
+    width: 150px;
+  }
 }
 
 @media (max-width: 960px) {
