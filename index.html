@@ -3,529 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saúl Rendón | Desarrollo Web Comercial en Cancún y Muestras Reales</title>
-  <meta name="description" content="Portafolio comercial de Saúl Rendón en Cancún: páginas web rápidas con botón directo a WhatsApp, SEO técnico real, rescate de sitios caídos y desarrollo con Python, Odoo y FastAPI.">
+  <title>Saúl Rendón | Páginas web para negocios de Cancún</title>
+  <meta name="description" content="Páginas web para negocios de Cancún: tres demos comerciales y un proyecto real en producción. Desde $2,900 MXN, entrega en 72 h, con botón directo a WhatsApp y SEO local.">
   <link rel="canonical" href="https://elitesou1.github.io/demos-web/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Saúl Rendón | Páginas Web Comerciales y Portafolio en Cancún">
-  <meta property="og:description" content="Mira proyectos publicados en producción, demos por giro comercial y cotiza directo sin intermediarios en Cancún.">
+  <meta property="og:title" content="Saúl Rendón | Páginas web para negocios de Cancún">
+  <meta property="og:description" content="Abre los sitios y míralos funcionando: un proyecto real y tres demos comerciales. Desde $2,900 MXN.">
   <meta property="og:url" content="https://elitesou1.github.io/demos-web/">
   <meta property="og:image" content="https://elitesou1.github.io/demos-web/buceo/img/hero-reef.jpg">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F4EE">
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="portfolio.css?v=2">
+  <link rel="preload" href="fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Saúl Rendón — Desarrollo Web Cancún",
-    "description": "Diseño y desarrollo de páginas web comerciales rápidas para PyMEs en Cancún, SEO local técnico, rescate de sitios caídos y sistemas a la medida con Python, Odoo y FastAPI.",
+    "name": "Saúl Rendón, desarrollo web en Cancún",
+    "description": "Páginas web comerciales para negocios de Cancún, SEO local, rescate de sitios caídos y sistemas a la medida con Python, Odoo y FastAPI.",
     "url": "https://elitesou1.github.io/demos-web/",
     "image": "https://elitesou1.github.io/demos-web/buceo/img/hero-reef.jpg",
-    "areaServed": {
-      "@type": "City",
-      "name": "Cancún, Q.R."
-    },
-    "sameAs": [
-      "https://github.com/EliteSou1",
-      "https://nkoit.com/"
-    ],
+    "telephone": "{{TEL_E164}}",
+    "email": "{{EMAIL}}",
+    "address": { "@type": "PostalAddress", "addressLocality": "Cancún", "addressRegion": "Quintana Roo", "addressCountry": "MX" },
+    "areaServed": { "@type": "City", "name": "Cancún" },
+    "sameAs": ["https://github.com/EliteSou1", "https://nkoit.com/"],
     "makesOffer": [
-      {
-        "@type": "Offer",
-        "name": "Página web comercial lista para vender (entrega en 72 h)",
-        "price": "2900",
-        "priceCurrency": "MXN"
-      },
-      {
-        "@type": "Offer",
-        "name": "Rescate de página caída, lenta o desactualizada"
-      },
-      {
-        "@type": "Offer",
-        "name": "Automatización y sistemas a la medida (Python, Odoo, FastAPI)"
-      }
+      { "@type": "Offer", "name": "Página web comercial (entrega en 72 h)", "price": "2900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Rescate de página caída, lenta o desactualizada" },
+      { "@type": "Offer", "name": "Automatización y sistemas a la medida" }
     ]
   }
   </script>
 </head>
 <body>
-  <div class="build-progress" id="buildProgress" aria-hidden="true"></div>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <header class="site-header">
-    <div class="wrap header-bar">
-      <a href="#inicio" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Saúl Rendón</span>
-        <span class="brand-city">Cancún, Q.R.</span>
-      </a>
+  <header class="top">
+    <div class="wrap top-bar">
+      <a href="#inicio" class="brand">Saúl Rendón <span>Cancún</span></a>
 
-      <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#servicios">Cómo ayudo</a>
-        <a href="#tecnico">Perfil técnico</a>
+      <nav class="nav-desktop" aria-label="Principal">
+        <a href="#inicio">Sitios</a>
+        <a href="#servicios">Qué resuelvo</a>
         <a href="#contacto">Contacto</a>
+        <a href="#tecnico">Perfil técnico</a>
       </nav>
+      <a href="#contacto" class="btn top-cta">Cotizar</a>
 
-      <div class="header-actions">
-        <a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer" class="gh-link">
-          <i class="ph ph-github-logo" aria-hidden="true"></i>
-          <span>GitHub</span>
-        </a>
-        <a href="#contacto" class="btn btn-terracotta">Cotizar proyecto</a>
-      </div>
+      <details class="menu">
+        <summary aria-label="Abrir menú">Menú</summary>
+        <nav class="menu-panel" aria-label="Principal (móvil)">
+          <a href="#inicio">Sitios</a>
+          <a href="#servicios">Qué resuelvo</a>
+          <a href="#contacto">Contacto</a>
+          <a href="#tecnico">Perfil técnico</a>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main id="contenido">
-    <!-- Hero arquitectónico con escenario vivo de construcción progresiva en 3 fases -->
-    <section id="inicio" class="hero-blueprint">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="hero-tag">Desarrollo web comercial en Cancún</span>
-          <h1>Páginas web que cargan rápido y llevan <em>clientes</em> a tu WhatsApp</h1>
-          <p class="hero-lead">
-            Soy Saúl Rendón, desarrollador web en Cancún. Diseño, reparo y publico sitios listos para Google en 72 horas, con trato directo por llamada o en persona.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#proyectos" class="btn btn-terracotta btn-lg">Ver páginas hechas</a>
-            <a href="#contacto" class="btn btn-outline btn-lg">Cotizar por WhatsApp</a>
-          </div>
-
-          <ul class="trust-strip" aria-label="Garantías de trabajo">
-            <li>Entrega en 72 h</li>
-            <li>Trato directo en Cancún</li>
-            <li>SEO técnico y móvil real</li>
-          </ul>
-        </div>
-
-        <div class="build-stage" id="buildStage" data-step="1" aria-label="Demostración progresiva de cómo se construye una página">
-          <div class="stage-head">
-            <div class="stage-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="stage-url" id="stageUrl">plano.proyecto / estructura-seo</span>
-            <span class="stage-status" id="stageStatus">Fase 1 de 3</span>
-          </div>
-
-          <div class="stage-tabs" role="tablist" aria-label="Fases de construcción de una página">
-            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-step="1">01 Plano y SEO</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-step="2">02 Velocidad y WhatsApp</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-step="3">03 Sitio publicado</button>
-          </div>
-
-          <div class="stage-canvas">
-            <!-- Paso 1: Plano vectorial SVG que se dibuja sin cursores -->
-            <div class="stage-layer layer-1 is-visible" data-layer="1">
-              <svg class="wireframe-svg" viewBox="0 0 640 340" fill="none" aria-hidden="true">
-                <g class="grid-guides">
-                  <path d="M0 70H640M0 170H640M0 270H640" stroke="#CBD5E1" stroke-dasharray="4 4"/>
-                  <path d="M160 0V340M320 0V340M480 0V340" stroke="#CBD5E1" stroke-dasharray="4 4"/>
-                </g>
-                <rect class="bp-stroke bp-frame" x="24" y="20" width="592" height="300" rx="8" stroke="#0F766E" stroke-width="2" />
-                <path class="bp-stroke bp-nav" d="M24 64H616" stroke="#0F766E" stroke-width="1.5" />
-                <rect class="bp-stroke bp-hero" x="48" y="88" width="310" height="36" rx="4" stroke="#121619" stroke-width="2" />
-                <rect class="bp-stroke bp-copy" x="48" y="138" width="270" height="16" rx="3" stroke="#64748B" stroke-width="1.5" />
-                <rect class="bp-stroke bp-cta" x="48" y="176" width="150" height="34" rx="5" stroke="#C2410C" stroke-width="2" />
-                <rect class="bp-stroke bp-media" x="392" y="88" width="198" height="198" rx="6" stroke="#0F766E" stroke-width="2" />
-                <circle class="bp-stroke bp-pin" cx="556" cy="252" r="20" stroke="#C2410C" stroke-width="2" />
-              </svg>
-              <div class="stage-caption">
-                <strong>Estructura semántica y datos para Google</strong>
-                <span>Encabezado H1 único, esquema LocalBusiness JSON-LD, mapa móvil y punto de contacto claro desde el primer segundo.</span>
-              </div>
-            </div>
-
-            <!-- Paso 2: Capa de métricas reales y conversión directa -->
-            <div class="stage-layer layer-2" data-layer="2">
-              <div class="metrics-blueprint">
-                <div class="metric-box">
-                  <span class="metric-tag">Rendimiento móvil</span>
-                  <strong>LCP &lt; 1.0 s</strong>
-                  <p>HTML limpio sin librerías pesadas ni esperas innecesarias en datos 4G.</p>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-tag">Adaptado al teléfono</span>
-                  <strong>100% móvil</strong>
-                  <p>Botones grandes, lectura cómoda y carga estable sin saltos de pantalla.</p>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-tag">Conversión directa</span>
-                  <strong>WhatsApp 1-clic</strong>
-                  <p>El cliente llega con nombre, servicio y fecha listos directo a tu número.</p>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-tag">Rentabilidad</span>
-                  <strong>Sin comisiones</strong>
-                  <p>Evitas ceder 20% a 30% por venta a plataformas o agencias intermediarias.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Paso 3: Sitio publicado y verificable -->
-            <div class="stage-layer layer-3" data-layer="3">
-              <div class="published-preview">
-                <img
-                  src="buceo/img/hero-reef.jpg"
-                  alt="Vista de sitio comercial publicado para centro de buceo en Cancún"
-                  width="1344"
-                  height="756"
-                >
-                <div class="published-info">
-                  <div>
-                    <span class="published-label">Publicado en producción</span>
-                    <strong>Arrecife Sur · Cancún</strong>
-                    <p>Catálogo filtrable, reserva directa a WhatsApp y vista previa completa para compartir.</p>
-                  </div>
-                  <div class="published-links">
-                    <a href="./buceo/" class="btn btn-emerald">Abrir muestra Buceo</a>
-                    <a href="./taqueria/" class="btn btn-outline">Taquería</a>
-                    <a href="./taller-relojes/" class="btn btn-outline">Relojería</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Proyectos reales primero para generar confianza inmediata -->
-    <section id="proyectos" class="section-white">
+    <section id="inicio" class="hero">
       <div class="wrap">
-        <div class="section-head" data-assemble>
-          <div>
-            <h2>Proyectos publicados y muestras por giro</h2>
-            <p class="section-sub">
-              Abre cualquiera de estas páginas en tu teléfono o computadora para comprobar velocidad, diseño claro y funcionamiento real antes de decidir.
-            </p>
-          </div>
-          <a href="#contacto" class="head-action">Pedir cotización para mi giro</a>
+        <div class="hero-head">
+          <h1>Sitios web para negocios de Cancún</h1>
+          <p>Abre cualquiera y míralo funcionando. Uno es un proyecto real en producción; los otros tres son demos comerciales con negocios de ejemplo.</p>
         </div>
 
-        <div class="projects-grid">
-          <!-- Proyecto real principal en producción -->
-          <article class="project-card is-featured" data-assemble>
-            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
-            </svg>
-            <div class="project-media nko-stage">
-              <div class="nko-browser">
-                <div class="nko-top">
-                  <span>NKO IT Consulting</span>
-                  <span>nkoit.com</span>
-                </div>
-                <strong>Tecnología, infraestructura y software empresarial en 5 sedes de México</strong>
-                <p>Proyecto real co-desarrollado en producción: arquitectura multipágina, identidad corporativa e integración de servicios y contacto.</p>
-                <div class="nko-badges">
-                  <span>En línea</span>
-                  <span>Multi-sede México</span>
-                  <span>Producción</span>
-                </div>
+        <ol class="showcase">
+          <li class="work work-lead" style="--i:0">
+            <a class="work-link" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">
+              <figure class="shot">
+                <img src="img/preview-nkoit-1280.jpg" srcset="img/preview-nkoit-480.jpg 480w, img/preview-nkoit-1280.jpg 1280w" sizes="(min-width: 900px) 690px, calc(100vw - 40px)" width="1280" height="800" alt="Captura de nkoit.com, sitio de NKO IT Consulting" fetchpriority="high">
+                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </figure>
+              <div class="work-meta">
+                <span class="tag tag-real">Proyecto real</span>
+                <h2>NKO IT Consulting</h2>
+                <p>Sitio corporativo en producción, hecho junto con mi socio en NKO IT.</p>
+                <span class="go">Abrir nkoit.com<span class="sr"> (se abre en otra pestaña)</span></span>
               </div>
-            </div>
-            <div class="project-body">
-              <span class="project-kind">Proyecto real en producción</span>
-              <h3>NKO IT Consulting</h3>
-              <p>
-                Sitio corporativo oficial co-desarrollado para consultoría TI con operaciones en CDMX, Cancún, Guadalajara, Monterrey y Morelia.
-              </p>
-              <a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
-                Visitar nkoit.com
-                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
-              </a>
-            </div>
-          </article>
+            </a>
+          </li>
 
-          <article class="project-card" data-assemble>
-            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
-            </svg>
-            <div class="project-media">
-              <img
-                src="buceo/img/hero-reef.jpg"
-                alt="Sitio web comercial de turismo y buceo Arrecife Sur en Cancún"
-                width="1344"
-                height="756"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <div class="project-body">
-              <span class="project-kind">Turismo y reservas directas</span>
-              <h3>Arrecife Sur · Centro de Buceo</h3>
-              <p>
-                Entrada separada para principiantes y buzos certificados, catálogo filtrable, cálculo de tarifa y apartado directo por WhatsApp sin agencias.
-              </p>
-              <a href="./buceo/" class="btn btn-outline">Ver muestra en vivo</a>
-            </div>
-          </article>
+          <li class="work" style="--i:1">
+            <a class="work-link" href="buceo/">
+              <figure class="shot">
+                <img src="img/preview-buceo-1280.jpg" srcset="img/preview-buceo-480.jpg 480w, img/preview-buceo-1280.jpg 1280w" sizes="(min-width: 900px) 210px, (min-width: 600px) 30vw, 104px" width="1280" height="800" alt="Captura de la demo de un centro de buceo">
+                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </figure>
+              <div class="work-meta">
+                <span class="tag tag-demo">Demo comercial</span>
+                <h2>Centro de buceo</h2>
+                <p class="price">Desde $2,900 MXN</p>
+                <span class="go">Abrir demo</span>
+              </div>
+            </a>
+          </li>
 
-          <article class="project-card" data-assemble>
-            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
-            </svg>
-            <div class="project-media">
-              <img
-                src="taqueria/img/hero-tacos.jpg"
-                alt="Sitio web de restaurante y pedido directo Taquería Los Fogones"
-                width="1344"
-                height="756"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <div class="project-body">
-              <span class="project-kind">Restaurantes y pedidos</span>
-              <h3>Taquería Los Fogones</h3>
-              <p>
-                Carta digital con precios netos, comanda en vivo para recoger o a domicilio y envío ordenado al WhatsApp de cocina sin comisiones de reparto.
-              </p>
-              <a href="./taqueria/" class="btn btn-outline">Ver muestra en vivo</a>
-            </div>
-          </article>
+          <li class="work" style="--i:2">
+            <a class="work-link" href="taqueria/">
+              <figure class="shot">
+                <img src="img/preview-taqueria-1280.jpg" srcset="img/preview-taqueria-480.jpg 480w, img/preview-taqueria-1280.jpg 1280w" sizes="(min-width: 900px) 210px, (min-width: 600px) 30vw, 104px" width="1280" height="800" alt="Captura de la demo de una taquería">
+                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </figure>
+              <div class="work-meta">
+                <span class="tag tag-demo">Demo comercial</span>
+                <h2>Taquería</h2>
+                <p class="price">Desde $2,900 MXN</p>
+                <span class="go">Abrir demo</span>
+              </div>
+            </a>
+          </li>
 
-          <article class="project-card" data-assemble>
-            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
-            </svg>
-            <div class="project-media">
-              <img
-                src="taller-relojes/img/watchmaker-bench.jpg"
-                alt="Sitio web para taller técnico especializado Atelier Horológico"
-                width="1344"
-                height="756"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <div class="project-body">
-              <span class="project-kind">Talleres y servicios técnicos</span>
-              <h3>Atelier Horológico</h3>
-              <p>
-                Catálogo de servicios con tiempos y garantías transparentes más formulario de recepción que prepara la ficha técnica directa a recepción.
-              </p>
-              <a href="./taller-relojes/" class="btn btn-outline">Ver muestra en vivo</a>
-            </div>
-          </article>
+          <li class="work" style="--i:3">
+            <a class="work-link" href="taller-relojes/">
+              <figure class="shot">
+                <img src="img/preview-taller-1280.jpg" srcset="img/preview-taller-480.jpg 480w, img/preview-taller-1280.jpg 1280w" sizes="(min-width: 900px) 210px, (min-width: 600px) 30vw, 104px" width="1280" height="800" alt="Captura de la demo de un taller de relojes">
+                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </figure>
+              <div class="work-meta">
+                <span class="tag tag-demo">Demo comercial</span>
+                <h2>Taller de relojes</h2>
+                <p class="price">Desde $2,900 MXN</p>
+                <span class="go">Abrir demo</span>
+              </div>
+            </a>
+          </li>
+        </ol>
+
+        <div class="hero-cta">
+          <a href="#contacto" class="btn">Cotizar por WhatsApp</a>
+          <p>Una página como estas, desde $2,900 MXN, entrega en 72 h.</p>
         </div>
       </div>
     </section>
 
-    <!-- Cómo puedo ayudar en lenguaje claro para dueños de PyME -->
-    <section id="servicios" class="section-paper">
+    <section id="servicios" class="band">
       <div class="wrap">
-        <div class="section-head" data-assemble>
-          <div>
-            <h2>Cómo puedo ayudar a tu negocio</h2>
-            <p class="section-sub">
-              Sin tecnicismos innecesarios ni rentas mensuales amarradas: soluciones claras para que tus clientes te encuentren y te escriban.
-            </p>
-          </div>
-        </div>
-
-        <div class="services-ledger">
-          <article class="service-item" data-assemble>
-            <div class="service-main">
-              <span class="service-badge">Desde $2,900 MXN · Entrega 72 h</span>
-              <h3>Página web comercial lista para vender</h3>
-              <p>
-                Sitio rápido en celular con tus servicios o menú, precios claros, enlace a Google Maps, vista previa profesional al compartir en WhatsApp y botón de contacto directo.
-              </p>
+        <h2 class="section-title">Qué resuelve tu página</h2>
+        <ol class="rows">
+          <li>
+            <span class="row-n">01</span>
+            <div>
+              <h3>Que te encuentren en Google</h3>
+              <p>Título, descripción, mapa y datos estructurados para que tu negocio aparezca con teléfono, horario y ubicación.</p>
             </div>
-            <a href="#contacto" class="btn btn-outline" data-pick-need="Página nueva para mi negocio">Cotizar sitio nuevo</a>
-          </article>
-
-          <article class="service-item" data-assemble>
-            <div class="service-main">
-              <span class="service-badge">Corrección rápida · 24 a 72 h</span>
-              <h3>Rescate de página caída, lenta o desactualizada</h3>
-              <p>
-                Recuperamos dominios vencidos o con errores de carga, activamos certificado seguro HTTPS, limpiamos fallos en teléfono y conectamos etiquetas SEO reales para Google.
-              </p>
+            <span class="row-note">Desde $2,900 MXN<br>Entrega en 72 h</span>
+          </li>
+          <li>
+            <span class="row-n">02</span>
+            <div>
+              <h3>Que te escriban por WhatsApp</h3>
+              <p>Un botón directo con el mensaje ya escrito: reservar, pedir o cotizar sin llamar ni llenar formularios largos.</p>
             </div>
-            <a href="#contacto" class="btn btn-outline" data-pick-need="Arreglar mi página actual">Revisar mi sitio actual</a>
-          </article>
-
-          <article class="service-item" data-assemble>
-            <div class="service-main">
-              <span class="service-badge">Medida · Empresas y operación</span>
-              <h3>Automatización, cotizadores y sistemas a la medida</h3>
-              <p>
-                Desde calculadoras de reserva y comandas por WhatsApp hasta flujos internos, integraciones de API y módulos empresariales para ahorrar horas de trabajo manual.
-              </p>
+            <span class="row-note">Incluido en la página nueva</span>
+          </li>
+          <li>
+            <span class="row-n">03</span>
+            <div>
+              <h3>Rescatar un sitio caído o lento</h3>
+              <p>Si tu página no abre, tarda en cargar o se ve mal en celular, la reviso y te digo qué falló y cuánto cuesta arreglarlo.</p>
             </div>
-            <a href="#contacto" class="btn btn-outline" data-pick-need="Sistema o automatización">Platicar proyecto</a>
-          </article>
-        </div>
+            <span class="row-note">Se cotiza después de revisar</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Capa técnica separada (no estorba a PyMEs, respalda ante clientes técnicos) -->
-    <section id="tecnico" class="section-graphite">
-      <div class="wrap tech-grid" data-assemble>
-        <div class="tech-copy">
-          <span class="tech-kicker">Respaldo de ingeniería</span>
-          <h2>¿Qué hay detrás de cada entrega?</h2>
-          <p>
-            Si solo necesitas una página que venda y funcione bien en celular, no tienes que preocuparte por nada de esta lista. Pero si buscas un perfil técnico sólido para integrar sistemas, automatizar procesos o posicionar mejor en Google, este es el estándar con el que trabajo.
-          </p>
-        </div>
-
-        <div class="tech-columns">
-          <div class="tech-card">
-            <h3>Stack y sistemas a la medida</h3>
-            <ul>
-              <li><strong>Backend y automatización:</strong> Python, FastAPI, scraping con Playwright e integraciones REST.</li>
-              <li><strong>ERP y operación:</strong> Experiencia desarrollando flujos y módulos en Odoo, PostgreSQL y SQLite.</li>
-              <li><strong>Frontend rápido:</strong> HTML/CSS/JS limpio sin dependencias pesadas, Astro y Next.js cuando el proyecto lo requiere.</li>
-            </ul>
-          </div>
-
-          <div class="tech-card">
-            <h3>Estándar de producción y SEO</h3>
-            <ul>
-              <li><strong>Core Web Vitals:</strong> Imágenes con dimensiones explícitas (CLS cero), prioridad de carga hero y cero scripts bloqueantes.</li>
-              <li><strong>Google y WhatsApp:</strong> Esquema JSON-LD (<code>LocalBusiness</code>, <code>Restaurant</code>), <code>canonical</code>, <code>sitemap.xml</code>, <code>robots.txt</code> y tarjetas Open Graph.</li>
-              <li><strong>Accesibilidad real:</strong> Contraste verificado WCAG AA, navegación por teclado y respeto a <code>prefers-reduced-motion</code>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Proceso anti-estafa en 3 pasos claros -->
-    <section id="proceso" class="section-paper">
-      <div class="wrap">
-        <div class="section-head" data-assemble>
-          <div>
-            <h2>Así trabajamos, paso a paso y sin letras chiquitas</h2>
-            <p class="section-sub">
-              Transparencia desde el primer mensaje: ves tu proyecto en vivo antes de publicar y nos podemos reunir o hacer llamada aquí en Cancún.
-            </p>
-          </div>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-step" data-assemble>
-            <span class="step-idx">Paso 1</span>
-            <h3>Platicamos sin rodeos</h3>
-            <p>
-              Me cuentas qué vendes en una llamada rápida o visita en Cancún y definimos qué necesita tu página (presupuesto claro desde el inicio).
-            </p>
-          </article>
-          <article class="process-step" data-assemble>
-            <span class="step-idx">Paso 2</span>
-            <h3>Ves el avance en vivo</h3>
-            <p>
-              Te paso un enlace de pruebas en internet para que revises textos, precios, fotos y botones directamente desde tu celular.
-            </p>
-          </article>
-          <article class="process-step" data-assemble>
-            <span class="step-idx">Paso 3</span>
-            <h3>Publicamos y te entrego accesos</h3>
-            <p>
-              Dejamos la página funcionando en tu dominio o hosting, conectada a tu WhatsApp, Google Maps y lista para posicionarse en Google.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacto rápido para PyMEs y reclutadores/socios -->
-    <section id="contacto" class="section-white">
+    <section id="contacto" class="contact">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <h2>Cuéntame qué necesita tu negocio</h2>
-          <p class="section-sub">
-            Prepara tu mensaje aquí mismo o escríbeme directo. Respondo el mismo día en horario laboral de Cancún y podemos agendar llamada o reunión presencial.
-          </p>
-
-          <ul class="contact-links">
-            <li>
-              <i class="ph ph-map-pin" aria-hidden="true"></i>
-              <span>Cancún, Quintana Roo (atención presencial y remota en todo México)</span>
-            </li>
-            <li>
-              <i class="ph ph-github-logo" aria-hidden="true"></i>
-              <a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer">github.com/EliteSou1</a>
-            </li>
-            <li>
-              <i class="ph ph-globe" aria-hidden="true"></i>
-              <a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">Proyecto corporativo: nkoit.com</a>
-            </li>
-          </ul>
+          <h2 class="section-title">Cuéntame qué necesita tu negocio</h2>
+          <p>Escribe tu mensaje y se abre en mi WhatsApp. También puedes llamar o escribir al correo. Atiendo en Cancún y en todo México.</p>
+          <dl class="contact-data">
+            <div><dt>WhatsApp y teléfono</dt><dd><a href="tel:{{TEL_E164}}">{{TEL_TXT}}</a></dd></div>
+            <div><dt>Correo</dt><dd><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></dd></div>
+            <div><dt>Ubicación</dt><dd>Cancún, Quintana Roo</dd></div>
+            <div><dt>Código</dt><dd><a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer">github.com/EliteSou1</a></dd></div>
+          </dl>
         </div>
 
-        <form id="contactForm" class="contact-form">
-          <div class="form-split">
-            <div class="field">
-              <label for="cNeed">¿En qué te puedo ayudar?</label>
-              <select id="cNeed">
-                <option value="Página nueva para mi negocio">Página nueva para mi negocio</option>
-                <option value="Arreglar mi página actual">Arreglar mi página actual</option>
-                <option value="Sistema o automatización">Sistema o automatización</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cBusiness">Nombre de tu negocio o proyecto</label>
-              <input id="cBusiness" type="text" placeholder="Ej. Dental Caribe / Restaurante..." maxlength="100">
-            </div>
+        <form id="contactForm" class="form" method="get" action="https://wa.me/{{WA}}" target="_blank" rel="noopener noreferrer">
+          <div class="field">
+            <label for="cNeed">¿En qué te puedo ayudar?</label>
+            <select id="cNeed">
+              <option>Página nueva para mi negocio</option>
+              <option>Arreglar mi página actual</option>
+              <option>Sistema o automatización</option>
+            </select>
           </div>
-
-          <div class="form-split">
+          <div class="two">
             <div class="field">
-              <label for="cCity">Ciudad</label>
-              <input id="cCity" type="text" value="Cancún" maxlength="60">
+              <label for="cBusiness">Tu negocio</label>
+              <input id="cBusiness" type="text" maxlength="100" placeholder="Ej. Dental Caribe" autocomplete="organization">
             </div>
             <div class="field">
               <label for="cName">Tu nombre</label>
-              <input id="cName" type="text" placeholder="Ej. Carlos Gómez" maxlength="80">
+              <input id="cName" type="text" maxlength="80" placeholder="Ej. Carlos Gómez" autocomplete="name">
             </div>
           </div>
-
           <div class="field">
-            <label for="cPreview">Mensaje listo</label>
-            <textarea id="cPreview" rows="3"></textarea>
+            <label for="cText">Mensaje</label>
+            <textarea id="cText" name="text" rows="4" maxlength="500" required>Hola Saúl, me interesa una página web para mi negocio en Cancún.</textarea>
           </div>
-
           <div class="form-actions">
-            <a id="btnSendWa" href="#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta btn-lg">
-              <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-              <span>Enviar por WhatsApp</span>
-            </a>
-            <button type="button" id="btnCopyMsg" class="btn btn-outline btn-lg">Copiar mensaje</button>
+            <button type="submit" class="btn">Enviar por WhatsApp</button>
+            <button type="button" id="btnCopy" class="btn btn-ghost">Copiar mensaje</button>
           </div>
           <p id="cFeedback" class="feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
+
+    <section id="tecnico" class="band tech">
+      <div class="wrap">
+        <h2 class="section-title">Perfil técnico, en corto</h2>
+        <dl class="spec">
+          <div><dt>Backend y sistemas</dt><dd>Python, FastAPI, Odoo, PostgreSQL y SQLite. Automatización con Playwright e integraciones por API.</dd></div>
+          <div><dt>Frontend</dt><dd>HTML, CSS y JavaScript sin dependencias pesadas; Astro o Next.js cuando el proyecto lo pide.</dd></div>
+          <div><dt>Google y rendimiento</dt><dd>JSON-LD, canonical, sitemap, imágenes con dimensiones y Core Web Vitals (LCP, CLS, INP).</dd></div>
+          <div><dt>Accesibilidad</dt><dd>Contraste WCAG AA, uso con teclado y respeto a prefers-reduced-motion.</dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <div>
-        <strong>Saúl Rendón · Desarrollo Web Cancún</strong>
-        <p>Páginas web comerciales, SEO técnico y sistemas a la medida en Quintana Roo.</p>
-      </div>
-      <div class="footer-links">
-        <a href="./buceo/">Buceo</a>
-        <a href="./taqueria/">Taquería</a>
-        <a href="./taller-relojes/">Relojería</a>
-        <a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">NKO IT</a>
-      </div>
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Saúl Rendón</strong> · Desarrollo web en Cancún, Quintana Roo.</p>
+      <p>Las demos usan negocios de ejemplo. nkoit.com es un proyecto real en producción.</p>
     </div>
   </footer>
 
-  <script src="portfolio.js?v=2" defer></script>
+  <script src="portfolio.js?v=3" defer></script>
 </body>
 </html>
