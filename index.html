@@ -3,488 +3,529 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muestras Comerciales por Giro · Diseño Editorial y Web</title>
-  <meta name="description" content="Catálogo editorial de sitios web comerciales diseñados por industria: centro de buceo, taquería con comanda y atelier de relojería.">
+  <title>Saúl Rendón | Desarrollo Web Comercial en Cancún y Muestras Reales</title>
+  <meta name="description" content="Portafolio comercial de Saúl Rendón en Cancún: páginas web rápidas con botón directo a WhatsApp, SEO técnico real, rescate de sitios caídos y desarrollo con Python, Odoo y FastAPI.">
   <link rel="canonical" href="https://elitesou1.github.io/demos-web/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Muestras Comerciales por Giro · Diseño Editorial y Web">
-  <meta property="og:description" content="Catálogo editorial de sitios web comerciales diseñados por industria: centro de buceo, taquería con comanda y atelier de relojería.">
+  <meta property="og:title" content="Saúl Rendón | Páginas Web Comerciales y Portafolio en Cancún">
+  <meta property="og:description" content="Mira proyectos publicados en producción, demos por giro comercial y cotiza directo sin intermediarios en Cancún.">
   <meta property="og:url" content="https://elitesou1.github.io/demos-web/">
   <meta property="og:image" content="https://elitesou1.github.io/demos-web/buceo/img/hero-reef.jpg">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="portfolio.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Muestras Comerciales por Giro",
-    "description": "Catálogo editorial de sitios web comerciales diseñados por industria: centro de buceo, taquería con comanda y atelier de relojería.",
+    "@type": "ProfessionalService",
+    "name": "Saúl Rendón — Desarrollo Web Cancún",
+    "description": "Diseño y desarrollo de páginas web comerciales rápidas para PyMEs en Cancún, SEO local técnico, rescate de sitios caídos y sistemas a la medida con Python, Odoo y FastAPI.",
     "url": "https://elitesou1.github.io/demos-web/",
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Arrecife Sur · Centro de Buceo", "url": "https://elitesou1.github.io/demos-web/buceo/" },
-        { "@type": "ListItem", "position": 2, "name": "Taquería Los Fogones", "url": "https://elitesou1.github.io/demos-web/taqueria/" },
-        { "@type": "ListItem", "position": 3, "name": "Atelier Horológico", "url": "https://elitesou1.github.io/demos-web/taller-relojes/" }
-      ]
-    }
+    "image": "https://elitesou1.github.io/demos-web/buceo/img/hero-reef.jpg",
+    "areaServed": {
+      "@type": "City",
+      "name": "Cancún, Q.R."
+    },
+    "sameAs": [
+      "https://github.com/EliteSou1",
+      "https://nkoit.com/"
+    ],
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Página web comercial lista para vender (entrega en 72 h)",
+        "price": "2900",
+        "priceCurrency": "MXN"
+      },
+      {
+        "@type": "Offer",
+        "name": "Rescate de página caída, lenta o desactualizada"
+      },
+      {
+        "@type": "Offer",
+        "name": "Automatización y sistemas a la medida (Python, Odoo, FastAPI)"
+      }
+    ]
   }
   </script>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <style>
-    :root {
-      --bg: #F4F3EF;
-      --ink: #141413;
-      --muted: #575650;
-      --accent: #0B5D4B;
-      --accent-hover: #084537;
-      --rule: #D8D5CC;
-      --font-display: "Clash Display", system-ui, sans-serif;
-      --font-body: "Satoshi", system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { margin: 0; padding: 0; }
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: clamp(0.96rem, 0.92rem + 0.25vw, 1.08rem);
-      line-height: 1.55;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-    .wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: clamp(20px, 3vw, 40px) clamp(18px, 3vw, 36px) 56px;
-    }
-    .mast {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 20px;
-      padding-bottom: clamp(20px, 3vw, 32px);
-      border-bottom: 1px solid var(--ink);
-    }
-    .mast-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: block;
-    }
-    h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2.15rem, 1.2rem + 3.8vw, 4.1rem);
-      font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: -0.02em;
-    }
-    .mast-note {
-      margin: 0;
-      max-width: 34ch;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Editorial split: Interactive Index (left) + Sticky Plate (right) */
-    .editorial-split {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: clamp(28px, 4vw, 60px);
-      align-items: start;
-      padding-top: clamp(24px, 3.5vw, 42px);
-    }
-
-    .index-list {
-      border-top: 1px solid var(--rule);
-    }
-    .index-row {
-      display: grid;
-      grid-template-columns: 44px 1fr auto;
-      gap: 16px;
-      align-items: center;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--rule);
-      padding: clamp(18px, 2.4vw, 28px) 8px;
-      cursor: pointer;
-      color: var(--ink);
-      transition: background-color 160ms ease, padding-left 180ms ease;
-    }
-    .index-row:hover,
-    .index-row.is-active {
-      background-color: #ECEAE3;
-      padding-left: 16px;
-    }
-    .row-num {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .index-row.is-active .row-num {
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .row-title {
-      display: block;
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.9rem);
-      font-weight: 600;
-      line-height: 1.1;
-    }
-    .row-meta {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .row-arrow {
-      font-size: 1.25rem;
-      color: var(--muted);
-    }
-    .index-row.is-active .row-arrow {
-      color: var(--accent);
-    }
-
-    /* Sticky Editorial Plate */
-    .plate {
-      position: sticky;
-      top: 24px;
-      display: grid;
-      gap: 16px;
-    }
-    .plate-frame {
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background-color: #E4E1D8;
-    }
-    .plate-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .plate-specs {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 16px;
-      align-items: end;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .plate-specs h2 {
-      margin: 0 0 4px;
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
-      line-height: 1.1;
-    }
-    .plate-specs p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-    .plate-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .plate-tags span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .plate-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      width: fit-content;
-      padding: 12px 20px;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .plate-cta:hover {
-      background-color: var(--accent-hover);
-    }
-
-    /* Mobile stacked editorial plates */
-    .mobile-sheets {
-      display: none;
-    }
-
-    .colophon {
-      margin-top: clamp(32px, 5vw, 56px);
-      padding-top: 18px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .colophon code {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink);
-    }
-
-    @media (max-width: 900px) {
-      .mast { grid-template-columns: 1fr; }
-      .editorial-split { display: none; }
-      .mobile-sheets {
-        display: grid;
-        gap: 32px;
-        padding-top: 24px;
-      }
-      .mobile-sheet {
-        display: grid;
-        gap: 12px;
-        padding-bottom: 24px;
-        border-bottom: 1px solid var(--rule);
-      }
-      .mobile-sheet img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-      }
-      .mobile-sheet h2 {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: 1.45rem;
-      }
-      .mobile-sheet p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .index-row { transition: none; }
-    }
-  </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="mast">
-      <div>
-        <span class="mast-kicker">Archivo de diseño por oficio · 03 muestras activas</span>
-        <h1>MUESTRAS COMERCIALES<br>POR GIRO</h1>
+  <div class="build-progress" id="buildProgress" aria-hidden="true"></div>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Saúl Rendón</span>
+        <span class="brand-city">Cancún, Q.R.</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Cómo ayudo</a>
+        <a href="#tecnico">Perfil técnico</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer" class="gh-link">
+          <i class="ph ph-github-logo" aria-hidden="true"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="#contacto" class="btn btn-terracotta">Cotizar proyecto</a>
       </div>
-      <p class="mast-note">
-        Tres arquitecturas distintas sin plantilla común: cada sitio adopta la estructura, tipografía y flujo de conversión propios de su negocio.
-      </p>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="editorial-split" aria-label="Índice interactivo de muestras">
-        <div class="index-list" id="indexList">
-          <button type="button" class="index-row is-active" data-key="buceo">
-            <span class="row-num">01</span>
-            <span>
-              <span class="row-title">Centro de Buceo &amp; Tours</span>
-              <span class="row-meta">Split-Viewport · Profundímetro vivo · Bilingüe ES/EN · Drawer WhatsApp</span>
-            </span>
-            <i class="ph ph-arrow-up-right row-arrow" aria-hidden="true"></i>
-          </button>
+  <main id="contenido">
+    <!-- Hero arquitectónico con escenario vivo de construcción progresiva en 3 fases -->
+    <section id="inicio" class="hero-blueprint">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-tag">Desarrollo web comercial en Cancún</span>
+          <h1>Páginas web que cargan rápido y llevan <em>clientes</em> a tu WhatsApp</h1>
+          <p class="hero-lead">
+            Soy Saúl Rendón, desarrollador web en Cancún. Diseño, reparo y publico sitios listos para Google en 72 horas, con trato directo por llamada o en persona.
+          </p>
 
-          <button type="button" class="index-row" data-key="taqueria">
-            <span class="row-num">02</span>
-            <span>
-              <span class="row-title">Taquería Los Fogones</span>
-              <span class="row-meta">Póster CDMX · Carta con puntos guía · Comanda de papel WhatsApp</span>
-            </span>
-            <i class="ph ph-arrow-up-right row-arrow" aria-hidden="true"></i>
-          </button>
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-terracotta btn-lg">Ver páginas hechas</a>
+            <a href="#contacto" class="btn btn-outline btn-lg">Cotizar por WhatsApp</a>
+          </div>
 
-          <button type="button" class="index-row" data-key="taller">
-            <span class="row-num">03</span>
-            <span>
-              <span class="row-title">Atelier Horológico</span>
-              <span class="row-meta">Pliego suizo · Libro mayor 1px · Hoja membretada de diagnóstico</span>
-            </span>
-            <i class="ph ph-arrow-up-right row-arrow" aria-hidden="true"></i>
-          </button>
+          <ul class="trust-strip" aria-label="Garantías de trabajo">
+            <li>Entrega en 72 h</li>
+            <li>Trato directo en Cancún</li>
+            <li>SEO técnico y móvil real</li>
+          </ul>
         </div>
 
-        <aside class="plate" aria-live="polite">
-          <div class="plate-frame">
-            <img id="plateImg" src="./buceo/img/hero-reef.jpg" alt="Vista previa de Centro de Buceo en Cancún" width="1344" height="756" fetchpriority="high">
-          </div>
-          <div class="plate-specs">
-            <div>
-              <h2 id="plateTitle">Arrecife Sur · PADI 5-Star Dive Center</h2>
-              <p id="plateDesc">Revista de expedición marina con cotizador de buzos, extras (equipo y Nitrox) y traducción instantánea ES/EN.</p>
+        <div class="build-stage" id="buildStage" data-step="1" aria-label="Demostración progresiva de cómo se construye una página">
+          <div class="stage-head">
+            <div class="stage-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
             </div>
-            <span class="row-num" id="plateNum">01 / 03</span>
+            <span class="stage-url" id="stageUrl">plano.proyecto / estructura-seo</span>
+            <span class="stage-status" id="stageStatus">Fase 1 de 3</span>
           </div>
-          <div class="plate-tags" id="plateTags">
-            <span><i class="ph ph-translate" aria-hidden="true"></i> Bilingüe ES/EN</span>
-            <span><i class="ph ph-calculator" aria-hidden="true"></i> Cotizador USD/MXN</span>
-            <span><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Reserva directa</span>
+
+          <div class="stage-tabs" role="tablist" aria-label="Fases de construcción de una página">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-step="1">01 Plano y SEO</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-step="2">02 Velocidad y WhatsApp</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-step="3">03 Sitio publicado</button>
           </div>
-          <a id="plateLink" class="plate-cta" href="./buceo/">
-            Abrir muestra completa
-            <i class="ph ph-arrow-right" aria-hidden="true"></i>
-          </a>
-        </aside>
-      </section>
 
-      <section class="mobile-sheets" aria-label="Catálogo móvil de muestras">
-        <article class="mobile-sheet">
-          <span class="row-num">01 / BUCEO Y TOURS</span>
-          <img src="./buceo/img/hero-reef.jpg" alt="Centro de Buceo en Cancún" width="1344" height="756" loading="lazy" decoding="async">
-          <h2>Arrecife Sur · Dive Center</h2>
-          <p>Split-Viewport, profundímetro de scroll, paquetes PADI y drawer de reserva por WhatsApp en ES/EN.</p>
-          <a class="plate-cta" href="./buceo/">Abrir demo de buceo <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </article>
+          <div class="stage-canvas">
+            <!-- Paso 1: Plano vectorial SVG que se dibuja sin cursores -->
+            <div class="stage-layer layer-1 is-visible" data-layer="1">
+              <svg class="wireframe-svg" viewBox="0 0 640 340" fill="none" aria-hidden="true">
+                <g class="grid-guides">
+                  <path d="M0 70H640M0 170H640M0 270H640" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+                  <path d="M160 0V340M320 0V340M480 0V340" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+                </g>
+                <rect class="bp-stroke bp-frame" x="24" y="20" width="592" height="300" rx="8" stroke="#0F766E" stroke-width="2" />
+                <path class="bp-stroke bp-nav" d="M24 64H616" stroke="#0F766E" stroke-width="1.5" />
+                <rect class="bp-stroke bp-hero" x="48" y="88" width="310" height="36" rx="4" stroke="#121619" stroke-width="2" />
+                <rect class="bp-stroke bp-copy" x="48" y="138" width="270" height="16" rx="3" stroke="#64748B" stroke-width="1.5" />
+                <rect class="bp-stroke bp-cta" x="48" y="176" width="150" height="34" rx="5" stroke="#C2410C" stroke-width="2" />
+                <rect class="bp-stroke bp-media" x="392" y="88" width="198" height="198" rx="6" stroke="#0F766E" stroke-width="2" />
+                <circle class="bp-stroke bp-pin" cx="556" cy="252" r="20" stroke="#C2410C" stroke-width="2" />
+              </svg>
+              <div class="stage-caption">
+                <strong>Estructura semántica y datos para Google</strong>
+                <span>Encabezado H1 único, esquema LocalBusiness JSON-LD, mapa móvil y punto de contacto claro desde el primer segundo.</span>
+              </div>
+            </div>
 
-        <article class="mobile-sheet">
-          <span class="row-num">02 / TAQUERÍA Y COMANDA</span>
-          <img src="./taqueria/img/hero-tacos.jpg" alt="Taquería Los Fogones" width="1344" height="756" loading="lazy" decoding="async">
-          <h2>Taquería Los Fogones</h2>
-          <p>Póster editorial, carta con puntos guía, ticket de comanda en papel y envío directo a WhatsApp.</p>
-          <a class="plate-cta" href="./taqueria/">Abrir demo de taquería <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </article>
+            <!-- Paso 2: Capa de métricas reales y conversión directa -->
+            <div class="stage-layer layer-2" data-layer="2">
+              <div class="metrics-blueprint">
+                <div class="metric-box">
+                  <span class="metric-tag">Rendimiento móvil</span>
+                  <strong>LCP &lt; 1.0 s</strong>
+                  <p>HTML limpio sin librerías pesadas ni esperas innecesarias en datos 4G.</p>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-tag">Adaptado al teléfono</span>
+                  <strong>100% móvil</strong>
+                  <p>Botones grandes, lectura cómoda y carga estable sin saltos de pantalla.</p>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-tag">Conversión directa</span>
+                  <strong>WhatsApp 1-clic</strong>
+                  <p>El cliente llega con nombre, servicio y fecha listos directo a tu número.</p>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-tag">Rentabilidad</span>
+                  <strong>Sin comisiones</strong>
+                  <p>Evitas ceder 20% a 30% por venta a plataformas o agencias intermediarias.</p>
+                </div>
+              </div>
+            </div>
 
-        <article class="mobile-sheet">
-          <span class="row-num">03 / SERVICIO TÉCNICO</span>
-          <img src="./taller-relojes/img/hero-watch.jpg" alt="Atelier Horológico" width="1344" height="756" loading="lazy" decoding="async">
-          <h2>Atelier Horológico</h2>
-          <p>Pliego suizo de alta relojería, libro mayor de servicios, marcas y hoja de diagnóstico.</p>
-          <a class="plate-cta" href="./taller-relojes/">Abrir demo de taller <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </section>
-    </main>
+            <!-- Paso 3: Sitio publicado y verificable -->
+            <div class="stage-layer layer-3" data-layer="3">
+              <div class="published-preview">
+                <img
+                  src="buceo/img/hero-reef.jpg"
+                  alt="Vista de sitio comercial publicado para centro de buceo en Cancún"
+                  width="1344"
+                  height="756"
+                >
+                <div class="published-info">
+                  <div>
+                    <span class="published-label">Publicado en producción</span>
+                    <strong>Arrecife Sur · Cancún</strong>
+                    <p>Catálogo filtrable, reserva directa a WhatsApp y vista previa completa para compartir.</p>
+                  </div>
+                  <div class="published-links">
+                    <a href="./buceo/" class="btn btn-emerald">Abrir muestra Buceo</a>
+                    <a href="./taqueria/" class="btn btn-outline">Taquería</a>
+                    <a href="./taller-relojes/" class="btn btn-outline">Relojería</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer class="colophon">
-      <span>Cada muestra se personaliza con el dominio, fotografías reales y WhatsApp del negocio.</span>
-      <code>FONTSHARE · PHOSPHOR · UTOPIA · GSAP · LENIS</code>
-    </footer>
-  </div>
+    <!-- Proyectos reales primero para generar confianza inmediata -->
+    <section id="proyectos" class="section-white">
+      <div class="wrap">
+        <div class="section-head" data-assemble>
+          <div>
+            <h2>Proyectos publicados y muestras por giro</h2>
+            <p class="section-sub">
+              Abre cualquiera de estas páginas en tu teléfono o computadora para comprobar velocidad, diseño claro y funcionamiento real antes de decidir.
+            </p>
+          </div>
+          <a href="#contacto" class="head-action">Pedir cotización para mi giro</a>
+        </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script defer>
-    document.addEventListener("DOMContentLoaded", () => {
-      const DEMOS = {
-        buceo: {
-          num: "01 / 03",
-          title: "Arrecife Sur · PADI 5-Star Dive Center",
-          desc: "Revista de expedición marina con cotizador de buzos, extras (equipo y Nitrox) y traducción instantánea ES/EN.",
-          img: "./buceo/img/hero-reef.jpg",
-          alt: "Vista previa de Centro de Buceo en Cancún",
-          href: "./buceo/",
-          tags: [
-            { icon: "ph-translate", label: "Bilingüe ES/EN" },
-            { icon: "ph-calculator", label: "Cotizador USD/MXN" },
-            { icon: "ph-whatsapp-logo", label: "Reserva directa" },
-          ],
-        },
-        taqueria: {
-          num: "02 / 03",
-          title: "Taquería Los Fogones · Carta y Comanda",
-          desc: "Póster gráfico CDMX, menú con puntos guía estilo cantina y comanda de papel conectada a WhatsApp.",
-          img: "./taqueria/img/hero-tacos.jpg",
-          alt: "Vista previa de Taquería Los Fogones",
-          href: "./taqueria/",
-          tags: [
-            { icon: "ph-list-bullets", label: "Carta impresa" },
-            { icon: "ph-receipt", label: "Comanda de papel" },
-            { icon: "ph-whatsapp-logo", label: "Pedido sin comisiones" },
-          ],
-        },
-        taller: {
-          num: "03 / 03",
-          title: "Atelier Horológico · Servicio Técnico",
-          desc: "Pliego suizo con libro mayor de servicios, registro de 12 manufacturas y solicitud en hoja membretada.",
-          img: "./taller-relojes/img/hero-watch.jpg",
-          alt: "Vista previa de Atelier Horológico",
-          href: "./taller-relojes/",
-          tags: [
-            { icon: "ph-gear-six", label: "Libro mayor 1px" },
-            { icon: "ph-shield-check", label: "Garantía 24 meses" },
-            { icon: "ph-whatsapp-logo", label: "Diagnóstico directo" },
-          ],
-        },
-      };
+        <div class="projects-grid">
+          <!-- Proyecto real principal en producción -->
+          <article class="project-card is-featured" data-assemble>
+            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="project-media nko-stage">
+              <div class="nko-browser">
+                <div class="nko-top">
+                  <span>NKO IT Consulting</span>
+                  <span>nkoit.com</span>
+                </div>
+                <strong>Tecnología, infraestructura y software empresarial en 5 sedes de México</strong>
+                <p>Proyecto real co-desarrollado en producción: arquitectura multipágina, identidad corporativa e integración de servicios y contacto.</p>
+                <div class="nko-badges">
+                  <span>En línea</span>
+                  <span>Multi-sede México</span>
+                  <span>Producción</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-kind">Proyecto real en producción</span>
+              <h3>NKO IT Consulting</h3>
+              <p>
+                Sitio corporativo oficial co-desarrollado para consultoría TI con operaciones en CDMX, Cancún, Guadalajara, Monterrey y Morelia.
+              </p>
+              <a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                Visitar nkoit.com
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
 
-      const rows = document.querySelectorAll(".index-row");
-      const plateImg = document.getElementById("plateImg");
-      const plateTitle = document.getElementById("plateTitle");
-      const plateDesc = document.getElementById("plateDesc");
-      const plateNum = document.getElementById("plateNum");
-      const plateTags = document.getElementById("plateTags");
-      const plateLink = document.getElementById("plateLink");
+          <article class="project-card" data-assemble>
+            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="project-media">
+              <img
+                src="buceo/img/hero-reef.jpg"
+                alt="Sitio web comercial de turismo y buceo Arrecife Sur en Cancún"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-kind">Turismo y reservas directas</span>
+              <h3>Arrecife Sur · Centro de Buceo</h3>
+              <p>
+                Entrada separada para principiantes y buzos certificados, catálogo filtrable, cálculo de tarifa y apartado directo por WhatsApp sin agencias.
+              </p>
+              <a href="./buceo/" class="btn btn-outline">Ver muestra en vivo</a>
+            </div>
+          </article>
 
-      function selectDemo(key) {
-        const d = DEMOS[key];
-        if (!d) return;
-        rows.forEach((r) => r.classList.toggle("is-active", r.dataset.key === key));
-        plateImg.src = d.img;
-        plateImg.alt = d.alt;
-        plateTitle.textContent = d.title;
-        plateDesc.textContent = d.desc;
-        plateNum.textContent = d.num;
-        plateLink.href = d.href;
-        plateTags.innerHTML = d.tags
-          .map((t) => `<span><i class="ph ${t.icon}" aria-hidden="true"></i> ${t.label}</span>`)
-          .join("");
-      }
+          <article class="project-card" data-assemble>
+            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="project-media">
+              <img
+                src="taqueria/img/hero-tacos.jpg"
+                alt="Sitio web de restaurante y pedido directo Taquería Los Fogones"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-kind">Restaurantes y pedidos</span>
+              <h3>Taquería Los Fogones</h3>
+              <p>
+                Carta digital con precios netos, comanda en vivo para recoger o a domicilio y envío ordenado al WhatsApp de cocina sin comisiones de reparto.
+              </p>
+              <a href="./taqueria/" class="btn btn-outline">Ver muestra en vivo</a>
+            </div>
+          </article>
 
-      rows.forEach((row) => {
-        row.addEventListener("mouseenter", () => selectDemo(row.dataset.key));
-        row.addEventListener("focus", () => selectDemo(row.dataset.key));
-        row.addEventListener("click", () => {
-          window.location.href = DEMOS[row.dataset.key].href;
-        });
-      });
+          <article class="project-card" data-assemble>
+            <svg class="assemble-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="99" height="99" rx="1" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="project-media">
+              <img
+                src="taller-relojes/img/watchmaker-bench.jpg"
+                alt="Sitio web para taller técnico especializado Atelier Horológico"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-kind">Talleres y servicios técnicos</span>
+              <h3>Atelier Horológico</h3>
+              <p>
+                Catálogo de servicios con tiempos y garantías transparentes más formulario de recepción que prepara la ficha técnica directa a recepción.
+              </p>
+              <a href="./taller-relojes/" class="btn btn-outline">Ver muestra en vivo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduceMotion && window.Lenis) {
-        const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
-        function raf(time) {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-      }
-      if (!reduceMotion && window.gsap) {
-        gsap.from(".mast, .index-row, .plate", {
-          y: 16,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.07,
-          ease: "power2.out",
-          clearProps: "all",
-        });
-      }
-    });
-  </script>
+    <!-- Cómo puedo ayudar en lenguaje claro para dueños de PyME -->
+    <section id="servicios" class="section-paper">
+      <div class="wrap">
+        <div class="section-head" data-assemble>
+          <div>
+            <h2>Cómo puedo ayudar a tu negocio</h2>
+            <p class="section-sub">
+              Sin tecnicismos innecesarios ni rentas mensuales amarradas: soluciones claras para que tus clientes te encuentren y te escriban.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-ledger">
+          <article class="service-item" data-assemble>
+            <div class="service-main">
+              <span class="service-badge">Desde $2,900 MXN · Entrega 72 h</span>
+              <h3>Página web comercial lista para vender</h3>
+              <p>
+                Sitio rápido en celular con tus servicios o menú, precios claros, enlace a Google Maps, vista previa profesional al compartir en WhatsApp y botón de contacto directo.
+              </p>
+            </div>
+            <a href="#contacto" class="btn btn-outline" data-pick-need="Página nueva para mi negocio">Cotizar sitio nuevo</a>
+          </article>
+
+          <article class="service-item" data-assemble>
+            <div class="service-main">
+              <span class="service-badge">Corrección rápida · 24 a 72 h</span>
+              <h3>Rescate de página caída, lenta o desactualizada</h3>
+              <p>
+                Recuperamos dominios vencidos o con errores de carga, activamos certificado seguro HTTPS, limpiamos fallos en teléfono y conectamos etiquetas SEO reales para Google.
+              </p>
+            </div>
+            <a href="#contacto" class="btn btn-outline" data-pick-need="Arreglar mi página actual">Revisar mi sitio actual</a>
+          </article>
+
+          <article class="service-item" data-assemble>
+            <div class="service-main">
+              <span class="service-badge">Medida · Empresas y operación</span>
+              <h3>Automatización, cotizadores y sistemas a la medida</h3>
+              <p>
+                Desde calculadoras de reserva y comandas por WhatsApp hasta flujos internos, integraciones de API y módulos empresariales para ahorrar horas de trabajo manual.
+              </p>
+            </div>
+            <a href="#contacto" class="btn btn-outline" data-pick-need="Sistema o automatización">Platicar proyecto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capa técnica separada (no estorba a PyMEs, respalda ante clientes técnicos) -->
+    <section id="tecnico" class="section-graphite">
+      <div class="wrap tech-grid" data-assemble>
+        <div class="tech-copy">
+          <span class="tech-kicker">Respaldo de ingeniería</span>
+          <h2>¿Qué hay detrás de cada entrega?</h2>
+          <p>
+            Si solo necesitas una página que venda y funcione bien en celular, no tienes que preocuparte por nada de esta lista. Pero si buscas un perfil técnico sólido para integrar sistemas, automatizar procesos o posicionar mejor en Google, este es el estándar con el que trabajo.
+          </p>
+        </div>
+
+        <div class="tech-columns">
+          <div class="tech-card">
+            <h3>Stack y sistemas a la medida</h3>
+            <ul>
+              <li><strong>Backend y automatización:</strong> Python, FastAPI, scraping con Playwright e integraciones REST.</li>
+              <li><strong>ERP y operación:</strong> Experiencia desarrollando flujos y módulos en Odoo, PostgreSQL y SQLite.</li>
+              <li><strong>Frontend rápido:</strong> HTML/CSS/JS limpio sin dependencias pesadas, Astro y Next.js cuando el proyecto lo requiere.</li>
+            </ul>
+          </div>
+
+          <div class="tech-card">
+            <h3>Estándar de producción y SEO</h3>
+            <ul>
+              <li><strong>Core Web Vitals:</strong> Imágenes con dimensiones explícitas (CLS cero), prioridad de carga hero y cero scripts bloqueantes.</li>
+              <li><strong>Google y WhatsApp:</strong> Esquema JSON-LD (<code>LocalBusiness</code>, <code>Restaurant</code>), <code>canonical</code>, <code>sitemap.xml</code>, <code>robots.txt</code> y tarjetas Open Graph.</li>
+              <li><strong>Accesibilidad real:</strong> Contraste verificado WCAG AA, navegación por teclado y respeto a <code>prefers-reduced-motion</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso anti-estafa en 3 pasos claros -->
+    <section id="proceso" class="section-paper">
+      <div class="wrap">
+        <div class="section-head" data-assemble>
+          <div>
+            <h2>Así trabajamos, paso a paso y sin letras chiquitas</h2>
+            <p class="section-sub">
+              Transparencia desde el primer mensaje: ves tu proyecto en vivo antes de publicar y nos podemos reunir o hacer llamada aquí en Cancún.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step" data-assemble>
+            <span class="step-idx">Paso 1</span>
+            <h3>Platicamos sin rodeos</h3>
+            <p>
+              Me cuentas qué vendes en una llamada rápida o visita en Cancún y definimos qué necesita tu página (presupuesto claro desde el inicio).
+            </p>
+          </article>
+          <article class="process-step" data-assemble>
+            <span class="step-idx">Paso 2</span>
+            <h3>Ves el avance en vivo</h3>
+            <p>
+              Te paso un enlace de pruebas en internet para que revises textos, precios, fotos y botones directamente desde tu celular.
+            </p>
+          </article>
+          <article class="process-step" data-assemble>
+            <span class="step-idx">Paso 3</span>
+            <h3>Publicamos y te entrego accesos</h3>
+            <p>
+              Dejamos la página funcionando en tu dominio o hosting, conectada a tu WhatsApp, Google Maps y lista para posicionarse en Google.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto rápido para PyMEs y reclutadores/socios -->
+    <section id="contacto" class="section-white">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <h2>Cuéntame qué necesita tu negocio</h2>
+          <p class="section-sub">
+            Prepara tu mensaje aquí mismo o escríbeme directo. Respondo el mismo día en horario laboral de Cancún y podemos agendar llamada o reunión presencial.
+          </p>
+
+          <ul class="contact-links">
+            <li>
+              <i class="ph ph-map-pin" aria-hidden="true"></i>
+              <span>Cancún, Quintana Roo (atención presencial y remota en todo México)</span>
+            </li>
+            <li>
+              <i class="ph ph-github-logo" aria-hidden="true"></i>
+              <a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer">github.com/EliteSou1</a>
+            </li>
+            <li>
+              <i class="ph ph-globe" aria-hidden="true"></i>
+              <a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">Proyecto corporativo: nkoit.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+          <div class="form-split">
+            <div class="field">
+              <label for="cNeed">¿En qué te puedo ayudar?</label>
+              <select id="cNeed">
+                <option value="Página nueva para mi negocio">Página nueva para mi negocio</option>
+                <option value="Arreglar mi página actual">Arreglar mi página actual</option>
+                <option value="Sistema o automatización">Sistema o automatización</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cBusiness">Nombre de tu negocio o proyecto</label>
+              <input id="cBusiness" type="text" placeholder="Ej. Dental Caribe / Restaurante..." maxlength="100">
+            </div>
+          </div>
+
+          <div class="form-split">
+            <div class="field">
+              <label for="cCity">Ciudad</label>
+              <input id="cCity" type="text" value="Cancún" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="cName">Tu nombre</label>
+              <input id="cName" type="text" placeholder="Ej. Carlos Gómez" maxlength="80">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cPreview">Mensaje listo</label>
+            <textarea id="cPreview" rows="3"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <a id="btnSendWa" href="#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta btn-lg">
+              <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <button type="button" id="btnCopyMsg" class="btn btn-outline btn-lg">Copiar mensaje</button>
+          </div>
+          <p id="cFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <strong>Saúl Rendón · Desarrollo Web Cancún</strong>
+        <p>Páginas web comerciales, SEO técnico y sistemas a la medida en Quintana Roo.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./buceo/">Buceo</a>
+        <a href="./taqueria/">Taquería</a>
+        <a href="./taller-relojes/">Relojería</a>
+        <a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">NKO IT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="portfolio.js" defer></script>
 </body>
 </html>
