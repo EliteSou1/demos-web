@@ -3,32 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taquería Los Fogones · Carta del Día y Comanda Directa</title>
-  <meta name="description" content="Taquería mexicana en Cancún: trompo al carbón, tortillas nixtamalizadas, carta impresa con precios y comanda directa por WhatsApp.">
+  <title>Taquería Los Fogones | Trompo al Carbón y Pedido Directo en Cancún</title>
+  <meta name="description" content="Taquería mexicana en Av. Tulum, Cancún: trompo al carbón marinado 24 horas, tortillas nixtamalizadas, carta con precios netos y pedido directo por WhatsApp.">
   <link rel="canonical" href="https://elitesou1.github.io/demos-web/taqueria/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Taquería Los Fogones · Carta del Día y Comanda Directa">
-  <meta property="og:description" content="Taquería mexicana en Cancún: trompo al carbón, tortillas nixtamalizadas, carta impresa con precios y comanda directa por WhatsApp.">
+  <meta property="og:title" content="Taquería Los Fogones | Trompo al Carbón y Pedido Directo en Cancún">
+  <meta property="og:description" content="Trompo al carbón, costras de sirloin, suadero y salsas molcajeteadas. Pide directo para recoger o a domicilio sin comisiones de apps.">
   <meta property="og:url" content="https://elitesou1.github.io/demos-web/taqueria/">
   <meta property="og:image" content="https://elitesou1.github.io/demos-web/taqueria/img/hero-tacos.jpg">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "Taquería Los Fogones",
-    "description": "Taquería mexicana en Cancún: trompo al carbón, tortillas nixtamalizadas, carta impresa con precios y comanda directa por WhatsApp.",
+    "description": "Taquería mexicana en Av. Tulum, Cancún: trompo al carbón, tortillas nixtamalizadas y pedido directo por WhatsApp sin comisiones de aplicaciones.",
     "servesCuisine": "Mexicana",
     "priceRange": "$",
+    "telephone": "+52-998-000-0000",
     "url": "https://elitesou1.github.io/demos-web/taqueria/",
     "image": "https://elitesou1.github.io/demos-web/taqueria/img/hero-tacos.jpg",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Av. Tulum SM 22",
+      "streetAddress": "Av. Tulum esq. Calle Claveles, SM 22",
       "addressLocality": "Cancún",
       "addressRegion": "Q.R.",
       "addressCountry": "MX"
@@ -43,213 +49,273 @@
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="poster-header">
-    <div class="container">
-      <div class="poster-meta">
-        <span class="stamp-rect">TROMPO AL CARBÓN · CANCÚN</span>
-        <span class="mono-meta">AV. TULUM SM 22 · ABIERTO 13:00 – 01:00</span>
-        <a href="#comanda" class="meta-order-link">
+  <a href="#contenido" class="skip-link">Saltar al menú</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a href="#inicio" class="brand">
+        <span class="brand-name">Los Fogones</span>
+        <span class="brand-sub">Av. Tulum, Cancún</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#carta">Menú</a>
+        <a href="#salsas">Salsas y cocina</a>
+        <a href="#sucursal">Sucursal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+529980000000" class="phone-link">
+          <i class="ph ph-phone" aria-hidden="true"></i>
+          <span>998 000 0000</span>
+        </a>
+        <a href="#comanda" id="topOrderLink" class="order-pill">
           <i class="ph ph-receipt" aria-hidden="true"></i>
-          COMANDA (<span id="topCount">0</span>)
+          <span>Tu pedido (<strong id="topCount">0</strong>)</span>
+          <span id="topTotal">$0 MXN</span>
         </a>
       </div>
-
-      <div class="poster-masthead">
-        <span class="masthead-eyebrow">Taquería tradicional desde 2016</span>
-        <h1 class="masthead-title">LOS FOGONES</h1>
-      </div>
-
-      <nav class="poster-nav" aria-label="Secciones de la carta">
-        <a href="#carta">01 Carta del día</a>
-        <a href="#salsas">02 Barra y salsas</a>
-        <a href="#sucursal">03 Sucursal y horario</a>
-      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="editorial-opening">
-      <div class="container opening-grid">
-        <div class="opening-copy">
-          <p class="opening-italic">Carbón de mezquite, achiote natural y tortilla recién salida del comal.</p>
-          <p class="opening-text">
-            Carne marinada 24 horas en casa, suadero confitado en cazo y costras de queso doradas al momento. Arma tu comanda abajo y recógela en barra o pídela directo sin comisiones de aplicaciones.
+  <main id="contenido">
+    <!-- Hero dividido 45/55 con entrada directa para recoger o domicilio -->
+    <section id="inicio" class="hero-split">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">Taquería al carbón desde 2016</span>
+          <h1>Trompo al carbón y tortillas recién hechas en Cancún</h1>
+          <p class="hero-lead">
+            Carne marinada 24 horas en casa con achiote natural, suadero confitado en cazo y costras doradas al comal. Arma tu pedido abajo y ahorra hasta 30% frente a apps de reparto.
           </p>
-          <div class="opening-actions">
-            <a href="#carta" class="btn btn-chili">Ir a la carta</a>
-            <a href="#salsas" class="btn btn-outline">Ver barra de salsas</a>
+
+          <div class="hero-actions">
+            <button type="button" id="ctaPickup" class="btn btn-guajillo btn-lg">Pedir para recoger</button>
+            <button type="button" id="ctaDelivery" class="btn btn-outline btn-lg">Pedir a domicilio</button>
           </div>
+
+          <ul class="trust-strip" aria-label="Información del servicio">
+            <li>4.8 en Google (680+ reseñas)</li>
+            <li>Abierto diario 13:00 a 01:00</li>
+            <li>Efectivo, tarjeta y SPEI</li>
+          </ul>
         </div>
 
-        <figure class="opening-plate">
-          <img src="img/hero-tacos.jpg" alt="Tacos al pastor con piña asada, cilantro, cebolla y salsas en mesa de taquería" width="1344" height="756" fetchpriority="high">
-          <figcaption>Trompo marinado 24 h · Tortilla de maíz nixtamalizado</figcaption>
-        </figure>
+        <div class="hero-photo-wrap">
+          <img
+            src="img/hero-tacos.jpg"
+            alt="Orden de tacos al pastor con piña asada, cilantro, cebolla y salsas molcajeteadas sobre plato de barro"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+          >
+        </div>
       </div>
     </section>
 
-    <section id="carta" class="section">
-      <div class="container menu-workspace">
-        <div class="menu-column">
-          <div class="menu-head">
-            <span class="mono-meta">CARTA IMPRESA · PRECIOS NETOS MXN</span>
-            <h2>Elige de la barra</h2>
+    <!-- Espacio de pedido en vivo: menú 2 columnas + comanda fija -->
+    <section id="carta" class="section-warm">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Carta del día y precios netos</h2>
+            <p class="section-sub">
+              Suma los tacos, gringas o paquetes que necesites y envía tu comanda directa a cocina.
+            </p>
           </div>
 
-          <div class="tabs-bar" role="tablist" aria-label="Categorías de la carta">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="tacos">01 Tacos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="especiales">02 Gringas y Especiales</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="bebidas">03 Aguas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="paquetes">04 Paquetes</button>
-          </div>
-
-          <div id="menuList" class="dotted-menu">
-            <!-- Rendered with dotted leaders by app.js -->
+          <div class="filter-tabs" role="tablist" aria-label="Categorías del menú">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="all">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="tacos">Tacos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="especiales">Gringas y Costras</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="paquetes">Paquetes</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="aguas">Aguas y Postres</button>
           </div>
         </div>
 
-        <aside id="comanda" class="paper-ticket" aria-label="Comanda de papel para WhatsApp">
-          <div class="ticket-head">
-            <div>
-              <span class="mono-meta">COMANDA DE BARRA · FOLIO #042</span>
-              <h2>Tu Pedido</h2>
+        <div class="menu-workspace">
+          <div id="menuMount" aria-live="polite"></div>
+
+          <aside id="comanda" class="order-card" aria-label="Resumen de pedido para WhatsApp">
+            <div class="order-card-head">
+              <div>
+                <h2>Tu comanda</h2>
+                <p>Sin comisiones ni cargos ocultos.</p>
+              </div>
+              <button type="button" id="btnClearOrder" class="clear-btn">Vaciar</button>
             </div>
-            <button type="button" id="btnClearOrder" class="clear-btn">Vaciar</button>
-          </div>
 
-          <div class="ticket-divider" aria-hidden="true"></div>
+            <div id="orderItems" class="order-items"></div>
 
-          <div id="orderItems" class="order-items">
-            <!-- Rendered by app.js -->
-          </div>
+            <div class="order-options">
+              <div class="opt-group">
+                <span class="opt-label">Modalidad de entrega</span>
+                <div class="mode-toggle">
+                  <button type="button" class="mode-btn is-active" data-mode="barra">Recoger en barra</button>
+                  <button type="button" class="mode-btn" data-mode="domicilio">Envío a domicilio</button>
+                </div>
+              </div>
 
-          <div class="ticket-divider" aria-hidden="true"></div>
+              <div class="opt-group">
+                <span class="opt-label">Salsas y guarnición</span>
+                <div class="salsa-checks">
+                  <label><input type="checkbox" name="salsa" value="Roja tatemada" checked> Roja tatemada</label>
+                  <label><input type="checkbox" name="salsa" value="Verde habanero" checked> Verde habanero</label>
+                  <label><input type="checkbox" name="salsa" value="Guacamole"> Guacamole</label>
+                  <label><input type="checkbox" name="salsa" value="Cebolla y limones" checked> Cebolla y limones</label>
+                </div>
+              </div>
 
-          <div class="order-options">
-            <div class="option-group">
-              <span class="option-label">MODALIDAD</span>
-              <div class="mode-toggle">
-                <button type="button" class="mode-btn is-active" data-mode="barra">En barra</button>
-                <button type="button" class="mode-btn" data-mode="domicilio">Domicilio</button>
+              <div class="field">
+                <label for="orderCustomer">Tu nombre</label>
+                <input id="orderCustomer" type="text" placeholder="Ej. Andrea López" maxlength="80">
+              </div>
+
+              <div class="field" id="addressWrap" hidden>
+                <label for="orderAddress">Dirección y referencia en Cancún</label>
+                <input id="orderAddress" type="text" placeholder="Calle, SM, manzana o referencia..." maxlength="160">
               </div>
             </div>
 
-            <div class="option-group">
-              <span class="option-label">SALSAS</span>
-              <div class="salsa-checks">
-                <label><input type="checkbox" name="salsa" value="Roja tatemada" checked> Roja tatemada</label>
-                <label><input type="checkbox" name="salsa" value="Verde habanero" checked> Verde habanero</label>
-                <label><input type="checkbox" name="salsa" value="Guacamole"> Guacamole</label>
+            <div class="order-summary">
+              <div class="summary-total">
+                <span>Total neto</span>
+                <strong id="orderTotal">$0 MXN</strong>
               </div>
+              <p class="direct-saving">Pedido directo en barra: precio de restaurante sin recargo de plataformas.</p>
             </div>
 
-            <div class="form-field">
-              <label for="orderCustomer">Nombre</label>
-              <input id="orderCustomer" type="text" placeholder="Ej. Andrea López" maxlength="80">
+            <div class="order-actions">
+              <a id="btnSendOrder" href="#comanda" target="_blank" rel="noopener noreferrer" class="btn btn-cilantro btn-full is-disabled" aria-disabled="true">
+                <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+                <span>Enviar pedido por WhatsApp</span>
+              </a>
+              <button type="button" id="btnCopyOrder" class="btn btn-outline btn-full">Copiar pedido</button>
             </div>
-
-            <div class="form-field" id="addressWrap" hidden>
-              <label for="orderAddress">Dirección y referencia</label>
-              <input id="orderAddress" type="text" placeholder="Calle, número, SM..." maxlength="160">
-            </div>
-          </div>
-
-          <div class="ticket-total">
-            <span>TOTAL ESTIMADO</span>
-            <strong id="orderTotal">$0 MXN</strong>
-          </div>
-
-          <a id="btnSendOrder" href="#comanda" target="_blank" rel="noopener noreferrer" class="btn btn-leaf btn-full is-disabled" aria-disabled="true">
-            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-            Enviar comanda por WhatsApp
-          </a>
-          <button type="button" id="btnCopyOrder" class="btn btn-ink btn-full">Copiar texto</button>
-          <p id="orderFeedback" class="order-feedback" role="status" aria-live="polite"></p>
-          <p class="demo-note">
-            Muestra interactiva: al adaptarse a tu taquería, esta comanda llega directo al WhatsApp de cocina o caja.
-          </p>
-        </aside>
+            <p id="orderFeedback" class="order-feedback" role="status" aria-live="polite"></p>
+            <p class="demo-note">
+              Muestra comercial personalizable con el WhatsApp oficial de cocina o caja.
+            </p>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section id="salsas" class="section section-ruled">
-      <div class="container salsas-spread">
-        <figure class="salsas-photo">
-          <img src="img/trompo-salsas.jpg" alt="Trompo de pastor girando con piña asada junto a cazuelas de salsas mexicana" width="1344" height="756" loading="lazy" decoding="async">
-          <figcaption>Encendido diario 11:30 AM · Primer corte 1:00 PM</figcaption>
-        </figure>
+    <!-- Cocina, trompo y barra de salsas frescas -->
+    <section id="salsas" class="section-masa">
+      <div class="wrap salsas-grid">
+        <div class="salsas-photo">
+          <img
+            src="img/trompo-salsas.jpg"
+            alt="Trompo de pastor girando junto a cazuelas de salsa roja, salsa verde, guacamole, cebolla y limones frescos"
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
 
         <div class="salsas-copy">
-          <span class="mono-meta">DE COMAL Y MOLCAJETE</span>
-          <h2>Salsas frescas cada mañana</h2>
-          <p>
-            No usamos adobos industriales ni tortillas de bolsa. Molcajeteamos tres salsas de casa y preparamos aguas naturales de arroz y jamaica cada turno.
+          <h2>Salsas de molcajete y agua fresca del día</h2>
+          <p class="section-sub">
+            Encendemos el carbón de mezquite todos los días a las 11:30 h para servir el primer corte a la 1:00 de la tarde, con tortilla de maíz nixtamalizado al momento.
           </p>
-          <dl class="salsas-spec">
+
+          <dl class="salsas-list">
             <div>
-              <dt>ROJA TATEMADA</dt>
-              <dd>Jitomate asado al comal, chile de árbol y ajo rostizado.</dd>
+              <dt>Salsa roja tatemada</dt>
+              <dd>Jitomate asado al comal, chile de árbol y ajo rostizado en molcajete.</dd>
             </div>
             <div>
-              <dt>VERDE HABANERO</dt>
-              <dd>Tomatillo fresco, cilantro y habanero tatemado de la península.</dd>
+              <dt>Verde habanero peninsular</dt>
+              <dd>Tomatillo fresco, cilantro picado y habanero tatemado sin conservadores.</dd>
             </div>
             <div>
-              <dt>AGUAS DEL DÍA</dt>
-              <dd>Horchata de arroz natural y jamaica con jengibre en envase de 500 ml.</dd>
+              <dt>Guacamole con totopos</dt>
+              <dd>Aguacate machacado al turno con limón real y sal de mar.</dd>
+            </div>
+            <div>
+              <dt>Aguas naturales de 500 ml</dt>
+              <dd>Horchata de arroz tostado con canela y jamaica natural con toque de jengibre.</dd>
             </div>
           </dl>
+
+          <div class="quotes-pair">
+            <blockquote class="quote-card">
+              <p>"La costra de sirloin con salsa verde habanero y tortilla caliente es obligada cada semana. Pedir antes por WhatsApp te evita hacer fila."</p>
+              <footer>Fernanda G., Google 5/5</footer>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p>"Llega el trompo bien dorado con sus limones, piña y salsas bien selladas hasta la SM 17. Precio justo igual que en barra."</p>
+              <footer>Mateo R., Pedido a domicilio</footer>
+            </blockquote>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="sucursal" class="section">
-      <div class="container branch-ledger">
-        <div class="branch-col">
-          <span class="mono-meta">SUCURSAL CENTRO</span>
-          <h2>Av. Tulum esq. Calle Claveles, SM 22 · Cancún</h2>
-          <p>Lunes a Domingo · 1:00 PM a 1:00 AM · Mesas, barra para llevar y envíos locales.</p>
-          <p>Aceptamos efectivo, tarjeta en terminal y transferencia SPEI.</p>
+    <!-- Sucursal y horarios -->
+    <section id="sucursal" class="section-warm">
+      <div class="wrap branch-grid">
+        <div class="branch-info">
+          <h2>Av. Tulum esq. Calle Claveles, SM 22, Cancún</h2>
+          <p>
+            Abiertos todos los días de lunes a domingo, de 13:00 a 01:00 h. Mesas en terraza, barra rápida para recoger y reparto propio en Cancún centro y zona hotelera inicio.
+          </p>
+          <p>Aceptamos efectivo, tarjeta en terminal inalámbrica a domicilio y transferencia SPEI.</p>
+          <div class="branch-actions">
+            <a href="https://maps.google.com/?q=Avenida+Tulum+SM+22+Cancun" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Abrir en Google Maps
+            </a>
+            <a href="tel:+529980000000" class="btn btn-outline">
+              Llamar a caja
+            </a>
+          </div>
         </div>
 
-        <div class="quotes-col">
-          <blockquote class="cantina-quote">
-            “Los mejores tacos al pastor de la zona y la costra de sirloin no falla. Armar el pedido antes de pasar ahorra fila.”
-            <footer>FERNANDA G. · CLIENTE FRECUENTE</footer>
-          </blockquote>
-          <blockquote class="cantina-quote">
-            “Las salsas pican rico con sabor real y la tortilla llega calientita hasta la casa.”
-            <footer>MATEO R. · PEDIDO A DOMICILIO</footer>
-          </blockquote>
-        </div>
+        <dl class="branch-facts">
+          <div>
+            <dt>Tiempo estimado para recoger</dt>
+            <dd>15 minutos desde confirmación</dd>
+          </div>
+          <div>
+            <dt>Reparto propio sin tarifa dinámica</dt>
+            <dd>$25 MXN zona centro o sin costo desde $380 MXN</dd>
+          </div>
+          <div>
+            <dt>Facturación y pedidos de oficina</dt>
+            <dd>Paquetes desde 25 tacos con guarnición completa</dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>
 
-  <div class="mobile-bar" id="mobileBar" hidden>
-    <div>
-      <strong id="mobileBarCount">0 productos</strong>
-      <span id="mobileBarTotal">$0 MXN</span>
-    </div>
-    <a href="#comanda" class="btn btn-chili">Ver comanda</a>
-  </div>
-
-  <footer class="poster-footer">
-    <div class="container footer-inner">
-      <span>TAQUERÍA LOS FOGONES · CANCÚN</span>
-      <a href="../">Catálogo de muestras</a>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <strong class="footer-brand">Taquería Los Fogones Cancún</strong>
+        <p>Av. Tulum SM 22, Cancún, Q.R. | Abierto diario 13:00 – 01:00 h | Tel. 998 000 0000</p>
+      </div>
+      <div class="footer-links">
+        <a href="#carta">Menú del día</a>
+        <a href="#sucursal">Ubicación</a>
+        <a href="../">Catálogo de muestras</a>
+      </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <!-- Barra fija móvil -->
+  <div class="mobile-bar" id="mobileBar">
+    <div class="mobile-bar-meta">
+      <strong id="mobileBarCount">0 productos</strong>
+      <span id="mobileBarTotal">$0 MXN</span>
+    </div>
+    <a href="#comanda" class="btn btn-guajillo">Ver pedido</a>
+  </div>
+
   <script src="app.js" defer></script>
 </body>
 </html>
