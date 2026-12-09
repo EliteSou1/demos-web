@@ -3,104 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taquería Los Fogones · Trompo al Carbón &amp; Salsas del Día</title>
-  <meta name="description" content="Taquería mexicana en Cancún: tacos al pastor al carbón, gringas, costras de queso, aguas frescas del día y pedido directo por WhatsApp.">
+  <title>Taquería Los Fogones · Carta del Día y Comanda Directa</title>
+  <meta name="description" content="Taquería mexicana en Cancún: trompo al carbón, tortillas nixtamalizadas, carta impresa con precios y comanda directa por WhatsApp.">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="top-strip">
-    <div class="container top-strip-inner">
-      <span>Abierto hoy · 1:00 PM – 1:00 AM</span>
-      <span>Sucursal Centro · Av. Tulum SM 22, Cancún</span>
-      <a href="#comanda" class="top-order-link">Ver mi comanda (<span id="topCount">0</span>)</a>
-    </div>
-  </div>
+  <header class="poster-header">
+    <div class="container">
+      <div class="poster-meta">
+        <span class="stamp-rect">TROMPO AL CARBÓN · CANCÚN</span>
+        <span class="mono-meta">AV. TULUM SM 22 · ABIERTO 13:00 – 01:00</span>
+        <a href="#comanda" class="meta-order-link">
+          <i class="ph ph-receipt" aria-hidden="true"></i>
+          COMANDA (<span id="topCount">0</span>)
+        </a>
+      </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand">
-        <span class="brand-badge">DESDE 2016</span>
-        <div>
-          <strong class="brand-title">TAQUERÍA LOS FOGONES</strong>
-          <span class="brand-sub">Trompo al carbón · Tortilla recién hecha</span>
-        </div>
-      </a>
+      <div class="poster-masthead">
+        <span class="masthead-eyebrow">Taquería tradicional desde 2016</span>
+        <h1 class="masthead-title">LOS FOGONES</h1>
+      </div>
 
-      <nav class="main-nav" aria-label="Secciones">
-        <a href="#menu">Menú</a>
-        <a href="#salsas">Trompo y Salsas</a>
-        <a href="#sucursal">Sucursal y Horarios</a>
+      <nav class="poster-nav" aria-label="Secciones de la carta">
+        <a href="#carta">01 Carta del día</a>
+        <a href="#salsas">02 Barra y salsas</a>
+        <a href="#sucursal">03 Sucursal y horario</a>
       </nav>
-
-      <a href="#menu" class="btn btn-red">Armar pedido</a>
     </div>
   </header>
 
-  <main id="inicio">
-    <section class="hero">
-      <img src="img/hero-tacos.jpg" alt="Tacos al pastor con piña asada, cilantro, cebolla y salsas mexicana en tortilla hecha a mano" class="hero-img">
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <span class="hero-tag">ORDENA DIRECTO SIN COMISIONES DE APPS</span>
-        <h1>Trompo al carbón, tortillas hechas a mano y salsas del día</h1>
-        <p class="hero-lead">
-          Carne marinada 24 horas en achiote natural, suadero confitado y costras de queso recién salidas de la plancha. Arma tu comanda aquí y recíbela o pasa a barra.
-        </p>
-        <div class="hero-actions">
-          <a href="#menu" class="btn btn-red btn-lg">Ver menú y pedir</a>
-          <a href="#sucursal" class="btn btn-outline-light btn-lg">Ubicación y horarios</a>
+  <main>
+    <section class="editorial-opening">
+      <div class="container opening-grid">
+        <div class="opening-copy">
+          <p class="opening-italic">Carbón de mezquite, achiote natural y tortilla recién salida del comal.</p>
+          <p class="opening-text">
+            Carne marinada 24 horas en casa, suadero confitado en cazo y costras de queso doradas al momento. Arma tu comanda abajo y recógela en barra o pídela directo sin comisiones de aplicaciones.
+          </p>
+          <div class="opening-actions">
+            <a href="#carta" class="btn btn-chili">Ir a la carta</a>
+            <a href="#salsas" class="btn btn-outline">Ver barra de salsas</a>
+          </div>
         </div>
+
+        <figure class="opening-plate">
+          <img src="img/hero-tacos.jpg" alt="Tacos al pastor con piña asada, cilantro, cebolla y salsas en mesa de taquería">
+          <figcaption>Trompo marinado 24 h · Tortilla de maíz nixtamalizado</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="menu" class="section">
+    <section id="carta" class="section">
       <div class="container menu-workspace">
         <div class="menu-column">
-          <div class="section-head">
-            <span class="eyebrow">CARTA DEL DÍA</span>
-            <h2>Elige tus tacos, gringas o paquetes</h2>
+          <div class="menu-head">
+            <span class="mono-meta">CARTA IMPRESA · PRECIOS NETOS MXN</span>
+            <h2>Elige de la barra</h2>
           </div>
 
-          <div class="tabs-bar" role="tablist" aria-label="Categorías del menú">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="tacos">Tacos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="especiales">Gringas y Especiales</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="bebidas">Aguas y Bebidas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="paquetes">Paquetes</button>
+          <div class="tabs-bar" role="tablist" aria-label="Categorías de la carta">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="tacos">01 Tacos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="especiales">02 Gringas y Especiales</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="bebidas">03 Aguas</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="paquetes">04 Paquetes</button>
           </div>
 
-          <div id="menuGrid" class="menu-grid">
-            <!-- Rendered by app.js -->
+          <div id="menuList" class="dotted-menu">
+            <!-- Rendered with dotted leaders by app.js -->
           </div>
         </div>
 
-        <aside id="comanda" class="order-panel" aria-label="Comanda para WhatsApp">
-          <div class="order-head">
+        <aside id="comanda" class="paper-ticket" aria-label="Comanda de papel para WhatsApp">
+          <div class="ticket-head">
             <div>
-              <span class="eyebrow">PEDIDO DIRECTO</span>
-              <h2>Tu Comanda</h2>
+              <span class="mono-meta">COMANDA DE BARRA · FOLIO #042</span>
+              <h2>Tu Pedido</h2>
             </div>
-            <button type="button" id="btnClearOrder" class="btn-link">Vaciar</button>
+            <button type="button" id="btnClearOrder" class="clear-btn">Vaciar</button>
           </div>
+
+          <div class="ticket-divider" aria-hidden="true"></div>
 
           <div id="orderItems" class="order-items">
             <!-- Rendered by app.js -->
           </div>
 
+          <div class="ticket-divider" aria-hidden="true"></div>
+
           <div class="order-options">
             <div class="option-group">
-              <span class="option-label">Modalidad de entrega</span>
+              <span class="option-label">MODALIDAD</span>
               <div class="mode-toggle">
-                <button type="button" class="mode-btn is-active" data-mode="barra">Recoger en barra</button>
-                <button type="button" class="mode-btn" data-mode="domicilio">Envío a domicilio</button>
+                <button type="button" class="mode-btn is-active" data-mode="barra">En barra</button>
+                <button type="button" class="mode-btn" data-mode="domicilio">Domicilio</button>
               </div>
             </div>
 
             <div class="option-group">
-              <span class="option-label">Salsas incluidas</span>
+              <span class="option-label">SALSAS</span>
               <div class="salsa-checks">
                 <label><input type="checkbox" name="salsa" value="Roja tatemada" checked> Roja tatemada</label>
                 <label><input type="checkbox" name="salsa" value="Verde habanero" checked> Verde habanero</label>
@@ -109,74 +114,84 @@
             </div>
 
             <div class="form-field">
-              <label for="orderCustomer">Tu nombre</label>
+              <label for="orderCustomer">Nombre</label>
               <input id="orderCustomer" type="text" placeholder="Ej. Andrea López" maxlength="80">
             </div>
 
             <div class="form-field" id="addressWrap" hidden>
-              <label for="orderAddress">Dirección y referencias</label>
-              <input id="orderAddress" type="text" placeholder="Calle, número, SM o referencia..." maxlength="160">
+              <label for="orderAddress">Dirección y referencia</label>
+              <input id="orderAddress" type="text" placeholder="Calle, número, SM..." maxlength="160">
             </div>
           </div>
 
-          <div class="order-total">
-            <span>Total estimado</span>
+          <div class="ticket-total">
+            <span>TOTAL ESTIMADO</span>
             <strong id="orderTotal">$0 MXN</strong>
           </div>
 
-          <a id="btnSendOrder" href="#comanda" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-full is-disabled" aria-disabled="true">
+          <a id="btnSendOrder" href="#comanda" target="_blank" rel="noopener noreferrer" class="btn btn-leaf btn-full is-disabled" aria-disabled="true">
+            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
             Enviar comanda por WhatsApp
           </a>
-          <button type="button" id="btnCopyOrder" class="btn btn-dark btn-full">Copiar texto del pedido</button>
+          <button type="button" id="btnCopyOrder" class="btn btn-ink btn-full">Copiar texto</button>
           <p id="orderFeedback" class="order-feedback" role="status" aria-live="polite"></p>
           <p class="demo-note">
-            Muestra interactiva para taquerías: al contratar, se vincula directo al número de WhatsApp de tu sucursal.
+            Muestra interactiva: al adaptarse a tu taquería, esta comanda llega directo al WhatsApp de cocina o caja.
           </p>
         </aside>
       </div>
     </section>
 
-    <section id="salsas" class="section section-white">
-      <div class="container story-grid">
-        <div class="story-media">
-          <img src="img/trompo-salsas.jpg" alt="Trompo de pastor asándose con piña fresca junto a cazuelas de salsas mexicana y guacamole">
-        </div>
-        <div class="story-copy">
-          <span class="eyebrow">NUESTRA BARRA</span>
-          <h2>Salsas molcajeteadas cada mañana y carbón de mezquite</h2>
+    <section id="salsas" class="section section-ruled">
+      <div class="container salsas-spread">
+        <figure class="salsas-photo">
+          <img src="img/trompo-salsas.jpg" alt="Trompo de pastor girando con piña asada junto a cazuelas de salsas mexicana">
+          <figcaption>Encendido diario 11:30 AM · Primer corte 1:00 PM</figcaption>
+        </figure>
+
+        <div class="salsas-copy">
+          <span class="mono-meta">DE COMAL Y MOLCAJETE</span>
+          <h2>Salsas frescas cada mañana</h2>
           <p>
-            No usamos adobos comerciales ni tortillas empaquetadas. Encendemos el trompo a las 11:30 AM para que el primer corte salga dorado y jugoso a la 1:00 PM.
+            No usamos adobos industriales ni tortillas de bolsa. Molcajeteamos tres salsas de casa y preparamos aguas naturales de arroz y jamaica cada turno.
           </p>
-          <ul class="story-list">
-            <li><strong>Roja tatemada:</strong> jitomate asado al comal, chile de árbol y ajo.</li>
-            <li><strong>Verde de habanero:</strong> tomatillo fresco con cilantro y toque yucateco.</li>
-            <li><strong>Aguas frescas del día:</strong> horchata de arroz natural, jamaica con jengibre y limón con chía.</li>
-          </ul>
+          <dl class="salsas-spec">
+            <div>
+              <dt>ROJA TATEMADA</dt>
+              <dd>Jitomate asado al comal, chile de árbol y ajo rostizado.</dd>
+            </div>
+            <div>
+              <dt>VERDE HABANERO</dt>
+              <dd>Tomatillo fresco, cilantro y habanero tatemado de la península.</dd>
+            </div>
+            <div>
+              <dt>AGUAS DEL DÍA</dt>
+              <dd>Horchata de arroz natural y jamaica con jengibre en envase de 500 ml.</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <section id="sucursal" class="section">
-      <div class="container branch-grid">
-        <article class="branch-card">
-          <span class="eyebrow">SUCURSAL CANCÚN CENTRO</span>
-          <h3>Av. Tulum esq. Calle Claveles, SM 22</h3>
-          <p><strong>Horario:</strong> Lunes a Domingo de 1:00 PM a 1:00 AM</p>
-          <p><strong>Para llevar y mesas:</strong> Servicio rápido en barra, terraza al aire libre y entregas locales.</p>
-          <p><strong>Pagos aceptados:</strong> Efectivo, tarjeta en terminal y transferencia SPEI.</p>
-        </article>
+      <div class="container branch-ledger">
+        <div class="branch-col">
+          <span class="mono-meta">SUCURSAL CENTRO</span>
+          <h2>Av. Tulum esq. Calle Claveles, SM 22 · Cancún</h2>
+          <p>Lunes a Domingo · 1:00 PM a 1:00 AM · Mesas, barra para llevar y envíos locales.</p>
+          <p>Aceptamos efectivo, tarjeta en terminal y transferencia SPEI.</p>
+        </div>
 
-        <article class="branch-card">
-          <span class="eyebrow">OPINIONES DE CLIENTES</span>
-          <blockquote class="local-quote">
-            “Los mejores tacos al pastor de la zona y la costra de sirloin nunca falla. Poder armar el pedido antes de pasar a recoger ahorra muchísimo tiempo.”
-            <footer>— Fernanda G. · Cliente frecuente</footer>
+        <div class="quotes-col">
+          <blockquote class="cantina-quote">
+            “Los mejores tacos al pastor de la zona y la costra de sirloin no falla. Armar el pedido antes de pasar ahorra fila.”
+            <footer>FERNANDA G. · CLIENTE FRECUENTE</footer>
           </blockquote>
-          <blockquote class="local-quote">
-            “Las salsas pican rico pero tienen sabor, las tortillas llegan calientitas y siempre respetan las indicaciones sin cebolla.”
-            <footer>— Mateo R. · Pedido a domicilio</footer>
+          <blockquote class="cantina-quote">
+            “Las salsas pican rico con sabor real y la tortilla llega calientita hasta la casa.”
+            <footer>MATEO R. · PEDIDO A DOMICILIO</footer>
           </blockquote>
-        </article>
+        </div>
       </div>
     </section>
   </main>
@@ -186,16 +201,18 @@
       <strong id="mobileBarCount">0 productos</strong>
       <span id="mobileBarTotal">$0 MXN</span>
     </div>
-    <a href="#comanda" class="btn btn-red">Ver comanda</a>
+    <a href="#comanda" class="btn btn-chili">Ver comanda</a>
   </div>
 
-  <footer class="site-footer">
+  <footer class="poster-footer">
     <div class="container footer-inner">
-      <strong>TAQUERÍA LOS FOGONES · CANCÚN</strong>
-      <a href="../">Volver al catálogo de demos</a>
+      <span>TAQUERÍA LOS FOGONES · CANCÚN</span>
+      <a href="../">Catálogo de muestras</a>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -3,236 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arrecife Sur · PADI 5-Star Dive Center Cancún &amp; Cozumel</title>
-  <meta name="description" content="Centro de buceo PADI 5-Star en Cancún. Salidas diarias a arrecifes, MUSA, Cozumel y cenotes en grupos reducidos de máximo 4 buzos.">
+  <title>Arrecife Sur · Expediciones de Buceo PADI 5-Star · Cancún</title>
+  <meta name="description" content="Centro de buceo en Cancún con salidas en grupos de máximo 4 buzos a arrecifes, MUSA y Cenotes. Reserva directa por WhatsApp en español o inglés.">
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <div class="utility-info">
-        <span data-i18n="topLocation">Marina Zona Hotelera Km 8.5 · Cancún, Q.R.</span>
-        <span class="sep" aria-hidden="true">|</span>
-        <span data-i18n="topHours">Salidas diarias · 07:30 – 18:00</span>
-      </div>
-      <div class="utility-actions">
-        <button type="button" id="langToggle" class="lang-btn" aria-label="Cambiar idioma / Switch language">
-          <span class="lang-active" id="langLabel">ES / EN</span>
-        </button>
-      </div>
+  <aside class="depth-gauge" aria-hidden="true">
+    <div class="depth-track">
+      <div class="depth-fill" id="depthFill"></div>
     </div>
-  </div>
+    <span class="depth-readout" id="depthReadout">0m</span>
+  </aside>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Arrecife Sur Inicio">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="6" fill="#072B44"/>
-          <path d="M6 22C10 19 14 25 18 22C22 19 26 25 30 22" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M18 8L24 17H12L18 8Z" fill="#C94324"/>
-          <circle cx="18" cy="14" r="1.8" fill="#FFFFFF"/>
-        </svg>
-        <div>
-          <strong class="brand-name">ARRECIFE SUR</strong>
-          <span class="brand-tag" data-i18n="brandTag">PADI 5-STAR DIVE CENTER</span>
-        </div>
+      <a href="#inicio" class="brand">
+        <i class="ph ph-compass brand-icon" aria-hidden="true"></i>
+        <span class="brand-name">ARRECIFE SUR</span>
+        <span class="brand-coords">21°07'N · 86°45'W</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#experiencias" data-i18n="navExperiences">Experiencias</a>
-        <a href="#estandar" data-i18n="navWhy">Por qué elegirnos</a>
+        <a href="#inmersiones" data-i18n="navDives">Inmersiones</a>
+        <a href="#bitacora" data-i18n="navStandards">Bitácora operativa</a>
         <a href="#resenas" data-i18n="navReviews">Reseñas</a>
         <a href="#faq" data-i18n="navFaq">FAQ</a>
       </nav>
 
-      <a href="#reservar" class="btn btn-coral header-cta" data-i18n="navBook">Reservar salida</a>
+      <div class="header-actions">
+        <button type="button" id="langToggle" class="lang-btn" aria-label="Cambiar idioma / Switch language">
+          <i class="ph ph-translate" aria-hidden="true"></i>
+          <span id="langLabel">ES / EN</span>
+        </button>
+        <button type="button" id="btnOpenDrawer" class="btn btn-coral" data-i18n="navBook">Reservar</button>
+      </div>
     </div>
   </header>
 
   <main id="inicio">
-    <section class="hero">
-      <img src="img/hero-reef.jpg" alt="Buzo certificado explorando arrecife turquesa con tortuga marina en Cancún" class="hero-bg">
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <span class="hero-kicker" data-i18n="heroKicker">PADI 5-STAR · GRUPOS MÁX. 4 BUZOS · 4.9★ EN RESEÑAS</span>
-        <h1 data-i18n="heroTitle">Bucea los arrecifes de Cancún, MUSA y Cenotes con guías certificados</h1>
+    <section class="hero-split">
+      <div class="hero-copy">
+        <span class="mono-kicker" data-i18n="heroKicker">MARINA ZONA HOTELERA KM 8.5 · CANCÚN</span>
+        <h1 data-i18n="heroTitle">Buceo en grupos pequeños por el Caribe y Cenotes</h1>
         <p class="hero-lead" data-i18n="heroLead">
-          Salidas directas desde nuestra marina en lanchas bimotor. Inmersiones sin prisas de hasta 60 minutos, equipo Scubapro y atención personalizada para principiantes y certificados.
+          Salidas directas en lanchas bimotor hacia arrecifes de Cancún, Museo Subacuático (MUSA) y cavernas de Riviera Maya. Máximo 4 buzos por instructor PADI.
         </p>
-        <div class="hero-ctas">
-          <a href="#reservar" class="btn btn-coral btn-lg" data-i18n="heroPrimaryCta">Reservar por WhatsApp</a>
-          <a href="#experiencias" class="btn btn-outline-light btn-lg" data-i18n="heroSecondaryCta">Ver paquetes y precios</a>
+
+        <div class="hero-actions">
+          <button type="button" id="btnHeroBook" class="btn btn-coral btn-lg" data-i18n="heroCta">
+            Reservar inmersión
+          </button>
+          <a href="#inmersiones" class="text-link">
+            <span data-i18n="heroExplore">Explorar inmersiones</span>
+            <i class="ph ph-arrow-down-right" aria-hidden="true"></i>
+          </a>
         </div>
-        <dl class="hero-stats">
+
+        <dl class="hero-specs">
           <div>
-            <dt data-i18n="stat1Label">Máximo por guía</dt>
-            <dd data-i18n="stat1Val">4 buzos</dd>
+            <dt data-i18n="spec1L">CERTIFICACIÓN</dt>
+            <dd>PADI 5-STAR · DAN</dd>
           </div>
           <div>
-            <dt data-i18n="stat2Label">Tiempo de fondo</dt>
-            <dd data-i18n="stat2Val">50–60 min</dd>
+            <dt data-i18n="spec2L">CUPO POR GUÍA</dt>
+            <dd data-i18n="spec2V">MÁX. 4 BUZOS</dd>
           </div>
           <div>
-            <dt data-i18n="stat3Label">Certificación</dt>
-            <dd>PADI &amp; DAN</dd>
+            <dt data-i18n="spec3L">TIEMPO DE FONDO</dt>
+            <dd>50 – 60 MIN</dd>
           </div>
         </dl>
       </div>
+
+      <figure class="hero-media">
+        <img src="img/hero-reef.jpg" alt="Buzo certificado nadando junto a una tortuga marina sobre el arrecife turquesa de Cancún">
+      </figure>
     </section>
 
-    <section id="experiencias" class="section">
+    <section id="inmersiones" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="expEyebrow">PAQUETES Y SALIDAS DIARIAS</span>
-          <h2 data-i18n="expTitle">Elige tu inmersión en el Caribe Mexicano</h2>
-          <p data-i18n="expSub">Tarifas transparentes en USD con tanques, lastre, agua purificada, fruta fresca y guía bilingüe incluidos.</p>
+          <span class="mono-kicker" data-i18n="expEyebrow">PLIEGOS DE INMERSIÓN · TARIFAS DIRECTAS</span>
+          <h2 data-i18n="expTitle">Cuatro rutas según tu nivel y profundidad</h2>
         </div>
 
-        <div class="packages-grid" id="packagesGrid">
-          <!-- Rendered by app.js so ES/EN switches cleanly -->
+        <div id="spreadsContainer" class="spreads-list">
+          <!-- Rendered as alternating editorial spreads by app.js -->
         </div>
       </div>
     </section>
 
-    <section id="reservar" class="section section-foam">
-      <div class="container booking-layout">
-        <div class="booking-copy">
-          <span class="eyebrow" data-i18n="bookEyebrow">COTIZADOR Y RESERVA DIRECTA</span>
-          <h2 data-i18n="bookTitle">Calcula tu salida y aparta cupo por WhatsApp</h2>
-          <p data-i18n="bookLead">
-            Selecciona el tour, fecha y número de buzos. Confirmamos disponibilidad en el muelle en menos de 15 minutos, sin intermediarios ni comisiones ocultas.
-          </p>
-          <ul class="included-list">
-            <li data-i18n="inc1">Cancelación sin costo por mal clima o puerto cerrado</li>
-            <li data-i18n="inc2">Servicio de valet: lavamos, armamos y subimos tu equipo a bordo</li>
-            <li data-i18n="inc3">Fruta de temporada, hidratación, toallas y cortavientos en lancha</li>
-          </ul>
-          <p class="demo-note" data-i18n="demoNote">
-            Sitio de demostración comercial: al entregarse a tu escuela, el botón conecta directo con el WhatsApp oficial de tu marina.
-          </p>
-        </div>
-
-        <form id="bookingForm" class="booking-card">
-          <div class="form-row">
-            <label for="pkgSelect" data-i18n="lblPackage">Paquete o curso</label>
-            <select id="pkgSelect"></select>
-          </div>
-
-          <div class="form-split">
-            <div class="form-row">
-              <label for="diveDate" data-i18n="lblDate">Fecha deseada</label>
-              <input id="diveDate" type="date" required>
-            </div>
-            <div class="form-row">
-              <label for="diversCount" data-i18n="lblDivers">Buzos (1–6)</label>
-              <input id="diversCount" type="number" min="1" max="6" value="2" required>
-            </div>
-          </div>
-
-          <div class="extras-group">
-            <span class="extras-title" data-i18n="lblExtras">Extras opcionales (por buzo)</span>
-            <label class="check-option">
-              <input id="extraGear" type="checkbox">
-              <span data-i18n="optGear">Renta de equipo completo Scubapro (+$15 USD)</span>
-            </label>
-            <label class="check-option">
-              <input id="extraNitrox" type="checkbox">
-              <span data-i18n="optNitrox">Tanques Nitrox Enriched Air (+$12 USD)</span>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label for="guestName" data-i18n="lblName">Tu nombre</label>
-            <input id="guestName" type="text" placeholder="Ej. Carlos Mendoza" maxlength="80">
-          </div>
-
-          <div class="total-banner" aria-live="polite">
-            <div>
-              <span class="total-label" data-i18n="lblTotal">Total estimado</span>
-              <strong id="totalUsd" class="total-usd">$220 USD</strong>
-            </div>
-            <span id="totalMxn" class="total-mxn">≈ $4,400 MXN</span>
-          </div>
-
-          <label for="waPreview" class="preview-label" data-i18n="lblPreview">Mensaje listo para WhatsApp</label>
-          <textarea id="waPreview" rows="4" readonly></textarea>
-
-          <div class="booking-actions">
-            <a id="btnBookWa" href="#reservar" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-full" data-i18n="btnSendWa">
-              Enviar solicitud por WhatsApp
-            </a>
-            <button type="button" id="btnCopyWa" class="btn btn-navy" data-i18n="btnCopy">Copiar mensaje</button>
-          </div>
-          <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <section id="estandar" class="section">
+    <section id="bitacora" class="section section-ruled">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="whyEyebrow">ESTÁNDAR OPERATIVO</span>
-          <h2 data-i18n="whyTitle">Por qué buzos certificados y principiantes repiten con nosotros</h2>
+          <span class="mono-kicker" data-i18n="whyEyebrow">BITÁCORA OPERATIVA</span>
+          <h2 data-i18n="whyTitle">Estándares reales en muelle y bajo el agua</h2>
         </div>
 
-        <div class="standards-grid">
-          <article class="standard-item">
-            <span class="std-num">01</span>
-            <h3 data-i18n="std1T">Máximo 4 buzos por instructor</h3>
-            <p data-i18n="std1D">Sin aglomeraciones bajo el agua. Los cursos de certificación son 100% privados para avanzar a tu ritmo.</p>
-          </article>
-          <article class="standard-item">
-            <span class="std-num">02</span>
-            <h3 data-i18n="std2T">Inmersiones largas y seguras</h3>
-            <p data-i18n="std2D">Aprovechamos hasta 60 minutos o 700 psi según consumo, con parada de seguridad supervisada.</p>
-          </article>
-          <article class="standard-item">
-            <span class="std-num">03</span>
-            <h3 data-i18n="std3T">Lanchas bimotor en marina privada</h3>
-            <p data-i18n="std3D">Traslados rápidos a MUSA, Manchones y arrecifes profundos sin largas caminatas con equipo pesado.</p>
-          </article>
-          <article class="standard-item">
-            <span class="std-num">04</span>
-            <h3 data-i18n="std4T">Equipo Scubapro &amp; Valet</h3>
-            <p data-i18n="std4D">Reguladores revisados periódicamente, trajes limpios y servicio completo de enjuague y resguardo.</p>
-          </article>
-          <article class="standard-item">
-            <span class="std-num">05</span>
-            <h3 data-i18n="std5T">Confort real a bordo</h3>
-            <p data-i18n="std5D">Fruta fresca, agua purificada, isotónicos, toallas y sombra en cubierta entre cada inmersión.</p>
-          </article>
-          <article class="standard-item">
-            <span class="std-num">06</span>
-            <h3 data-i18n="std6T">100% AWARE &amp; Miembro DAN</h3>
-            <p data-i18n="std6D">Protocolos de seguridad con oxígeno de emergencia a bordo y respeto estricto al Parque Marino.</p>
-          </article>
+        <div class="ledger-table">
+          <div class="ledger-row">
+            <span class="ledger-code">01 / PROPORCIÓN</span>
+            <h3 data-i18n="std1T">Máximo 4 buzos certificados por guía</h3>
+            <p data-i18n="std1D">Sin botes masivos. Los cursos Open Water y Discover Scuba se imparten en formato privado.</p>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-code">02 / AUTONOMÍA</span>
+            <h3 data-i18n="std2T">Inmersiones de 50 a 60 minutos</h3>
+            <p data-i18n="std2D">Ritmo relajado hasta 700 psi o límite de no-descompresión, con parada de seguridad supervisada.</p>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-code">03 / VALET SCUBAPRO</span>
+            <h3 data-i18n="std3T">Equipo revisado, enjuague y armado</h3>
+            <p data-i18n="std3D">Subimos y conectamos tu equipo a la lancha antes de que llegues al muelle.</p>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-code">04 / SEGURIDAD</span>
+            <h3 data-i18n="std4T">Oxígeno de emergencia y puerto seguro</h3>
+            <p data-i18n="std4D">Lanchas bimotor, protocolo DAN a bordo y reembolso total si Capitanía cierra puerto.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="resenas" class="section section-navy">
+    <section id="resenas" class="section section-abyssal">
       <div class="container">
-        <div class="section-head section-head-light">
-          <span class="eyebrow eyebrow-light" data-i18n="revEyebrow">EXPERIENCIAS REALES</span>
-          <h2 data-i18n="revTitle">Lo que dicen nuestros viajeros</h2>
+        <div class="section-head">
+          <span class="mono-kicker kicker-light" data-i18n="revEyebrow">BITÁCORA DE VIAJEROS</span>
+          <h2 data-i18n="revTitle">Opiniones verificadas en marina</h2>
         </div>
 
-        <div class="reviews-grid">
-          <blockquote class="review-card">
-            <p data-i18n="rev1Text">“Mi pareja nunca había buceado y en Discover Scuba se sintió segura desde la práctica en alberca hasta ver tortugas en Manchones.”</p>
-            <footer>— Mariana &amp; Luis · Discover Scuba 2026</footer>
+        <div class="reviews-columns">
+          <blockquote class="review-entry">
+            <p data-i18n="rev1Text">“Mi pareja nunca había buceado y en Discover Scuba se sintió tranquila desde la práctica en agua somera hasta ver tortugas en Manchones.”</p>
+            <footer>MARIANA &amp; LUIS · -12M DISCOVER SCUBA</footer>
           </blockquote>
-          <blockquote class="review-card">
-            <p data-i18n="rev2Text">“Excelente logística hacia Cenote Dos Ojos. Llegamos temprano antes de los grupos grandes y las fotos bajo los rayos de luz fueron increíbles.”</p>
-            <footer>— Daniel R. · Cenote Cavern Dive</footer>
+          <blockquote class="review-entry">
+            <p data-i18n="rev2Text">“Logística puntual hacia Cenote Dos Ojos. Entramos antes de los grupos turísticos y los haces de luz fueron espectaculares.”</p>
+            <footer>DANIEL R. · -14M CENOTE CAVERN</footer>
           </blockquote>
-          <blockquote class="review-card">
-            <p data-i18n="rev3Text">“Llevo años buceando en el Caribe y el servicio de valet con grupos de solo 3 personas marcó la diferencia. Cero prisas.”</p>
-            <footer>— Claire M. · 2-Tank Certified Reef</footer>
+          <blockquote class="review-entry">
+            <p data-i18n="rev3Text">“Servicio de valet impecable y grupos de solo 3 buzos certificados. Cero prisas al salir del arrecife.”</p>
+            <footer>CLAIRE M. · -18M 2-TANK REEF</footer>
           </blockquote>
         </div>
       </div>
@@ -241,22 +159,22 @@
     <section id="faq" class="section">
       <div class="container faq-wrap">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="faqEyebrow">PREGUNTAS FRECUENTES</span>
-          <h2 data-i18n="faqTitle">Antes de subir al bote</h2>
+          <span class="mono-kicker" data-i18n="faqEyebrow">DUDAS FRECUENTES</span>
+          <h2 data-i18n="faqTitle">Antes de embarcar</h2>
         </div>
 
         <div class="faq-list">
           <details open>
-            <summary data-i18n="faq1Q">¿Necesito certificación previa para hacer mi primer buceo?</summary>
-            <p data-i18n="faq1A">No. Con el programa Discover Scuba Diving recibes teoría breve, práctica en agua confinada y un buceo guiado en arrecife somero o MUSA hasta 12 metros (40 ft).</p>
+            <summary data-i18n="faq1Q">¿Necesito licencia previa para bucear en Cancún?</summary>
+            <p data-i18n="faq1A">No. Con Discover Scuba recibes inducción teórica, práctica en agua tranquila y un buceo guiado hasta 12 metros en MUSA o arrecife somero.</p>
           </details>
           <details>
             <summary data-i18n="faq2Q">¿Qué debo llevar el día de la salida?</summary>
-            <p data-i18n="faq2A">Traje de baño, toalla adicional si gustas, bloqueador biodegradable (o camiseta UV) y tu tarjeta de certificación PADI/SSI si eres buzo certificado.</p>
+            <p data-i18n="faq2A">Traje de baño, camiseta UV o bloqueador biodegradable y tu credencial PADI/SSI digital si ya eres buzo certificado.</p>
           </details>
           <details>
-            <summary data-i18n="faq3Q">¿Qué pasa si Capitanía cierra el puerto por viento?</summary>
-            <p data-i18n="faq3A">Reprogramamos tu salida para el siguiente día disponible o reembolsamos el 100% de tu anticipo sin penalización. También podemos cambiar a buceo en Cenotes.</p>
+            <summary data-i18n="faq3Q">¿Qué ocurre si hay mal clima o bandera roja?</summary>
+            <p data-i18n="faq3A">Reprogramamos sin costo, cambiamos la salida a Cenotes en Riviera Maya o devolvemos el 100% de tu anticipo.</p>
           </details>
         </div>
       </div>
@@ -267,16 +185,91 @@
     <div class="container footer-inner">
       <div>
         <strong>ARRECIFE SUR · PADI 5-STAR DIVE CENTER</strong>
-        <p data-i18n="footerAddr">Marina Zona Hotelera Km 8.5, Cancún, Quintana Roo · Salidas 08:30 y 13:00 h</p>
+        <p data-i18n="footerAddr">Marina Zona Hotelera Km 8.5, Cancún, Q.R. · Salidas 08:30 y 13:00 h</p>
       </div>
       <div class="footer-links">
-        <a href="#experiencias" data-i18n="navExperiences">Experiencias</a>
-        <a href="#reservar" data-i18n="navBook">Reservar salida</a>
-        <a href="../">Volver al catálogo</a>
+        <button type="button" id="btnFooterBook" class="link-plain" data-i18n="navBook">Reservar</button>
+        <a href="../" data-i18n="backCatalog">Catálogo de muestras</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <dialog id="bookingDrawer" class="booking-drawer" aria-labelledby="drawerTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <div>
+          <span class="mono-kicker" data-i18n="bookEyebrow">COTIZADOR Y RESERVA DIRECTA</span>
+          <h2 id="drawerTitle" data-i18n="bookTitle">Aparta tu salida por WhatsApp</h2>
+        </div>
+        <button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Cerrar panel">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="drawer-form">
+        <div class="form-row">
+          <label for="pkgSelect" data-i18n="lblPackage">Paquete o curso</label>
+          <select id="pkgSelect"></select>
+        </div>
+
+        <div class="form-split">
+          <div class="form-row">
+            <label for="diveDate" data-i18n="lblDate">Fecha</label>
+            <input id="diveDate" type="date" required>
+          </div>
+          <div class="form-row">
+            <label for="diversCount" data-i18n="lblDivers">Buzos (1–6)</label>
+            <input id="diversCount" type="number" min="1" max="6" value="2" required>
+          </div>
+        </div>
+
+        <div class="extras-group">
+          <span class="extras-title" data-i18n="lblExtras">Extras opcionales (por buzo)</span>
+          <label class="check-option">
+            <input id="extraGear" type="checkbox">
+            <span data-i18n="optGear">Renta de equipo completo Scubapro (+$15 USD)</span>
+          </label>
+          <label class="check-option">
+            <input id="extraNitrox" type="checkbox">
+            <span data-i18n="optNitrox">Tanques Nitrox Enriched Air (+$12 USD)</span>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="guestName" data-i18n="lblName">Tu nombre</label>
+          <input id="guestName" type="text" placeholder="Ej. Carlos Mendoza" maxlength="80">
+        </div>
+
+        <div class="total-banner" aria-live="polite">
+          <div>
+            <span class="total-label" data-i18n="lblTotal">Total estimado</span>
+            <strong id="totalUsd" class="total-usd">$220 USD</strong>
+          </div>
+          <span id="totalMxn" class="total-mxn">≈ $4,400 MXN</span>
+        </div>
+
+        <div class="form-row">
+          <label for="waPreview" data-i18n="lblPreview">Mensaje listo para WhatsApp</label>
+          <textarea id="waPreview" rows="4"></textarea>
+        </div>
+
+        <div class="drawer-actions">
+          <a id="btnBookWa" href="#inmersiones" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-full" data-i18n="btnSendWa">
+            Enviar solicitud por WhatsApp
+          </a>
+          <button type="button" id="btnCopyWa" class="btn btn-abyssal" data-i18n="btnCopy">Copiar</button>
+        </div>
+        <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        <p class="demo-note" data-i18n="demoNote">
+          Muestra comercial: al entregarse al negocio, este botón conecta con el WhatsApp oficial de su marina.
+        </p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

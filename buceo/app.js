@@ -1,86 +1,102 @@
 const PACKAGES = [
   {
     id: "discover",
+    code: "01 · -12M · PRINCIPIANTES",
     priceUsd: 125,
     image: "img/musa-reef.jpg",
-    badge: { es: "Sin certificación", en: "No certification needed" },
-    name: { es: "Discover Scuba (Principiantes)", en: "Discover Scuba (Beginners)" },
-    meta: { es: "3.5 horas · Prof. máx. 12 m · MUSA o Arrecife", en: "3.5 hours · Max 40 ft · MUSA or Reef" },
+    name: { es: "Discover Scuba Diving", en: "Discover Scuba Diving" },
+    meta: { es: "3.5 h · Prof. máx. 12 m · MUSA o Arrecife", en: "3.5 h · Max 40 ft · MUSA or Reef" },
     desc: {
-      es: "Clase teórica breve, práctica en aguas tranquilas y 1 inmersión supervisada junto a tu instructor PADI.",
-      en: "Short theory briefing, shallow water practice, and 1 guided ocean dive with your PADI instructor.",
+      es: "Inducción teórica breve, práctica en agua tranquila y 1 inmersión guiada junto a tu instructor PADI sin necesidad de licencia previa.",
+      en: "Short theory briefing, shallow-water skills, and 1 guided ocean dive with a PADI pro—no certification required.",
     },
   },
   {
     id: "certified2tank",
+    code: "02 · -18M · CERTIFICADOS",
     priceUsd: 110,
     image: "img/hero-reef.jpg",
-    badge: { es: "Más reservado", en: "Most popular" },
-    name: { es: "Buceo Certificado 2 Tanques", en: "2-Tank Certified Reef & MUSA" },
-    meta: { es: "4 horas · 2 sitios distintos · Cancún / Manchones", en: "4 hours · 2 dive sites · Cancun / Manchones" },
+    name: { es: "Arrecife & MUSA (2 Tanques)", en: "2-Tank Reef & MUSA Dive" },
+    meta: { es: "4 h · 2 inmersiones · Máx. 4 buzos", en: "4 h · 2 dives · Max 4 divers" },
     desc: {
-      es: "Dos inmersiones de hasta 60 minutos en arrecifes de coral y Museo Subacuático en grupos de máximo 4 buzos.",
-      en: "Two relaxed 60-minute dives at Cancun reefs and the Underwater Museum in groups of max 4 divers.",
+      es: "Dos inmersiones relajadas de hasta 60 minutos en arrecifes vivos de Cancún y esculturas subacuáticas en grupos reducidos.",
+      en: "Two unhurried 60-minute dives across living Cancún coral reefs and underwater sculptures in small groups.",
     },
   },
   {
     id: "cenote",
+    code: "03 · -14M · RIVIERA MAYA",
     priceUsd: 215,
     image: "img/cenote-dive.jpg",
-    badge: { es: "Riviera Maya", en: "Riviera Maya" },
     name: { es: "Cenotes Cavern Dive (Dos Ojos)", en: "Cenotes Cavern Dive (Dos Ojos)" },
-    meta: { es: "Día completo · 2 tanques · Transporte incluido", en: "Full day · 2 tanks · Round-trip transport" },
+    meta: { es: "Día completo · 2 tanques · Transporte incluido", en: "Full day · 2 tanks · Transport included" },
     desc: {
-      es: "Explora cavernas de agua dulce con visibilidad de 50 metros, estalactitas y haces de luz natural con guía certificado.",
-      en: "Dive crystal-clear freshwater caverns with 150 ft visibility, stalactites, and dramatic light beams.",
+      es: "Cavernas de agua dulce con visibilidad de 50 metros, estalactitas y haces de luz natural con guía certificado Full Cave.",
+      en: "Freshwater caverns with 150 ft visibility, ancient formations, and natural light beams guided by a cavern specialist.",
     },
   },
   {
     id: "openwater",
+    code: "04 · -18M · CERTIFICACIÓN",
     priceUsd: 480,
     image: "img/musa-reef.jpg",
-    badge: { es: "Certificación internacional", en: "Lifetime license" },
     name: { es: "Curso PADI Open Water (3 días)", en: "PADI Open Water Course (3 days)" },
-    meta: { es: "3 días · 4 inmersiones en mar · Equipo completo", en: "3 days · 4 ocean dives · Full gear included" },
+    meta: { es: "3 días · 4 buceos en mar · Equipo incluido", en: "3 days · 4 ocean dives · Gear included" },
     desc: {
-      es: "Obtén tu licencia internacional PADI hasta 18 metros con instrucción 100% privada y equipo completo incluido.",
-      en: "Earn your lifetime PADI certification to 60 ft with private instruction and full scuba gear included.",
+      es: "Licencia internacional de por vida hasta 18 metros con instrucción 100% privada y equipo Scubapro completo incluido.",
+      en: "Lifetime international scuba certification to 60 ft with 100% private instruction and full Scubapro gear.",
     },
   },
 ];
 
 const I18N = {
   es: {
-    topLocation: "Marina Zona Hotelera Km 8.5 · Cancún, Q.R.",
-    topHours: "Salidas diarias · 07:30 – 18:00",
-    brandTag: "PADI 5-STAR DIVE CENTER",
-    navExperiences: "Experiencias",
-    navWhy: "Por qué elegirnos",
+    navDives: "Inmersiones",
+    navStandards: "Bitácora operativa",
     navReviews: "Reseñas",
     navFaq: "FAQ",
-    navBook: "Reservar salida",
-    heroKicker: "PADI 5-STAR · GRUPOS MÁX. 4 BUZOS · 4.9★ EN RESEÑAS",
-    heroTitle: "Bucea los arrecifes de Cancún, MUSA y Cenotes con guías certificados",
-    heroLead: "Salidas directas desde nuestra marina en lanchas bimotor. Inmersiones sin prisas de hasta 60 minutos, equipo Scubapro y atención personalizada para principiantes y certificados.",
-    heroPrimaryCta: "Reservar por WhatsApp",
-    heroSecondaryCta: "Ver paquetes y precios",
-    stat1Label: "Máximo por guía",
-    stat1Val: "4 buzos",
-    stat2Label: "Tiempo de fondo",
-    stat2Val: "50–60 min",
-    expEyebrow: "PAQUETES Y SALIDAS DIARIAS",
-    expTitle: "Elige tu inmersión en el Caribe Mexicano",
-    expSub: "Tarifas transparentes en USD con tanques, lastre, agua purificada, fruta fresca y guía bilingüe incluidos.",
-    selectPkg: "Seleccionar este paquete",
+    navBook: "Reservar",
+    heroKicker: "MARINA ZONA HOTELERA KM 8.5 · CANCÚN",
+    heroTitle: "Buceo en grupos pequeños por el Caribe y Cenotes",
+    heroLead: "Salidas directas en lanchas bimotor hacia arrecifes de Cancún, Museo Subacuático (MUSA) y cavernas de Riviera Maya. Máximo 4 buzos por instructor PADI.",
+    heroCta: "Reservar inmersión",
+    heroExplore: "Explorar inmersiones",
+    spec1L: "CERTIFICACIÓN",
+    spec2L: "CUPO POR GUÍA",
+    spec2V: "MÁX. 4 BUZOS",
+    spec3L: "TIEMPO DE FONDO",
+    expEyebrow: "PLIEGOS DE INMERSIÓN · TARIFAS DIRECTAS",
+    expTitle: "Cuatro rutas según tu nivel y profundidad",
+    selectPkg: "Apartar esta inmersión",
+    whyEyebrow: "BITÁCORA OPERATIVA",
+    whyTitle: "Estándares reales en muelle y bajo el agua",
+    std1T: "Máximo 4 buzos certificados por guía",
+    std1D: "Sin botes masivos. Los cursos Open Water y Discover Scuba se imparten en formato privado.",
+    std2T: "Inmersiones de 50 a 60 minutos",
+    std2D: "Ritmo relajado hasta 700 psi o límite de no-descompresión, con parada de seguridad supervisada.",
+    std3T: "Equipo revisado, enjuague y armado",
+    std3D: "Subimos y conectamos tu equipo a la lancha antes de que llegues al muelle.",
+    std4T: "Oxígeno de emergencia y puerto seguro",
+    std4D: "Lanchas bimotor, protocolo DAN a bordo y reembolso total si Capitanía cierra puerto.",
+    revEyebrow: "BITÁCORA DE VIAJEROS",
+    revTitle: "Opiniones verificadas en marina",
+    rev1Text: "“Mi pareja nunca había buceado y en Discover Scuba se sintió tranquila desde la práctica en agua somera hasta ver tortugas en Manchones.”",
+    rev2Text: "“Logística puntual hacia Cenote Dos Ojos. Entramos antes de los grupos turísticos y los haces de luz fueron espectaculares.”",
+    rev3Text: "“Servicio de valet impecable y grupos de solo 3 buzos certificados. Cero prisas al salir del arrecife.”",
+    faqEyebrow: "DUDAS FRECUENTES",
+    faqTitle: "Antes de embarcar",
+    faq1Q: "¿Necesito licencia previa para bucear en Cancún?",
+    faq1A: "No. Con Discover Scuba recibes inducción teórica, práctica en agua tranquila y un buceo guiado hasta 12 metros en MUSA o arrecife somero.",
+    faq2Q: "¿Qué debo llevar el día de la salida?",
+    faq2A: "Traje de baño, camiseta UV o bloqueador biodegradable y tu credencial PADI/SSI digital si ya eres buzo certificado.",
+    faq3Q: "¿Qué ocurre si hay mal clima o bandera roja?",
+    faq3A: "Reprogramamos sin costo, cambiamos la salida a Cenotes en Riviera Maya o devolvemos el 100% de tu anticipo.",
+    footerAddr: "Marina Zona Hotelera Km 8.5, Cancún, Q.R. · Salidas 08:30 y 13:00 h",
+    backCatalog: "Catálogo de muestras",
     bookEyebrow: "COTIZADOR Y RESERVA DIRECTA",
-    bookTitle: "Calcula tu salida y aparta cupo por WhatsApp",
-    bookLead: "Selecciona el tour, fecha y número de buzos. Confirmamos disponibilidad en el muelle en menos de 15 minutos, sin intermediarios ni comisiones ocultas.",
-    inc1: "Cancelación sin costo por mal clima o puerto cerrado",
-    inc2: "Servicio de valet: lavamos, armamos y subimos tu equipo a bordo",
-    inc3: "Fruta de temporada, hidratación, toallas y cortavientos en lancha",
-    demoNote: "Sitio de demostración comercial: al entregarse a tu escuela, el botón conecta directo con el WhatsApp oficial de tu marina.",
+    bookTitle: "Aparta tu salida por WhatsApp",
     lblPackage: "Paquete o curso",
-    lblDate: "Fecha deseada",
+    lblDate: "Fecha",
     lblDivers: "Buzos (1–6)",
     lblExtras: "Extras opcionales (por buzo)",
     optGear: "Renta de equipo completo Scubapro (+$15 USD)",
@@ -89,67 +105,56 @@ const I18N = {
     lblTotal: "Total estimado",
     lblPreview: "Mensaje listo para WhatsApp",
     btnSendWa: "Enviar solicitud por WhatsApp",
-    btnCopy: "Copiar mensaje",
-    whyEyebrow: "ESTÁNDAR OPERATIVO",
-    whyTitle: "Por qué buzos certificados y principiantes repiten con nosotros",
-    std1T: "Máximo 4 buzos por instructor",
-    std1D: "Sin aglomeraciones bajo el agua. Los cursos de certificación son 100% privados para avanzar a tu ritmo.",
-    std2T: "Inmersiones largas y seguras",
-    std2D: "Aprovechamos hasta 60 minutos o 700 psi según consumo, con parada de seguridad supervisada.",
-    std3T: "Lanchas bimotor en marina privada",
-    std3D: "Traslados rápidos a MUSA, Manchones y arrecifes profundos sin largas caminatas con equipo pesado.",
-    std4T: "Equipo Scubapro & Valet",
-    std4D: "Reguladores revisados periódicamente, trajes limpios y servicio completo de enjuague y resguardo.",
-    std5T: "Confort real a bordo",
-    std5D: "Fruta fresca, agua purificada, isotónicos, toallas y sombra en cubierta entre cada inmersión.",
-    std6T: "100% AWARE & Miembro DAN",
-    std6D: "Protocolos de seguridad con oxígeno de emergencia a bordo y respeto estricto al Parque Marino.",
-    revEyebrow: "EXPERIENCIAS REALES",
-    revTitle: "Lo que dicen nuestros viajeros",
-    rev1Text: "“Mi pareja nunca había buceado y en Discover Scuba se sintió segura desde la práctica en alberca hasta ver tortugas en Manchones.”",
-    rev2Text: "“Excelente logística hacia Cenote Dos Ojos. Llegamos temprano antes de los grupos grandes y las fotos bajo los rayos de luz fueron increíbles.”",
-    rev3Text: "“Llevo años buceando en el Caribe y el servicio de valet con grupos de solo 3 personas marcó la diferencia. Cero prisas.”",
-    faqEyebrow: "PREGUNTAS FRECUENTES",
-    faqTitle: "Antes de subir al bote",
-    faq1Q: "¿Necesito certificación previa para hacer mi primer buceo?",
-    faq1A: "No. Con el programa Discover Scuba Diving recibes teoría breve, práctica en agua confinada y un buceo guiado en arrecife somero o MUSA hasta 12 metros (40 ft).",
-    faq2Q: "¿Qué debo llevar el día de la salida?",
-    faq2A: "Traje de baño, toalla adicional si gustas, bloqueador biodegradable (o camiseta UV) y tu tarjeta de certificación PADI/SSI si eres buzo certificado.",
-    faq3Q: "¿Qué pasa si Capitanía cierra el puerto por viento?",
-    faq3A: "Reprogramamos tu salida para el siguiente día disponible o reembolsamos el 100% de tu anticipo sin penalización. También podemos cambiar a buceo en Cenotes.",
-    footerAddr: "Marina Zona Hotelera Km 8.5, Cancún, Quintana Roo · Salidas 08:30 y 13:00 h",
+    btnCopy: "Copiar",
+    demoNote: "Muestra comercial: al entregarse al negocio, este botón conecta con el WhatsApp oficial de su marina.",
   },
   en: {
-    topLocation: "Hotel Zone Marina Km 8.5 · Cancun, Mexico",
-    topHours: "Daily boat departures · 07:30 – 18:00",
-    brandTag: "PADI 5-STAR DIVE CENTER",
-    navExperiences: "Dive Packages",
-    navWhy: "Why Choose Us",
+    navDives: "Dive Routes",
+    navStandards: "Operating Log",
     navReviews: "Reviews",
     navFaq: "FAQ",
-    navBook: "Book a Dive",
-    heroKicker: "PADI 5-STAR · MAX 4 DIVERS PER GUIDE · 4.9★ RATED",
-    heroTitle: "Dive Cancun Reefs, MUSA & Cenotes with Certified PADI Pros",
-    heroLead: "Direct departures from our private marina on twin-engine dive boats. Relaxed 60-minute dives, full Scubapro rental valet, and small-group attention.",
-    heroPrimaryCta: "Book via WhatsApp",
-    heroSecondaryCta: "Explore packages & rates",
-    stat1Label: "Max per guide",
-    stat1Val: "4 divers",
-    stat2Label: "Bottom time",
-    stat2Val: "50–60 min",
-    expEyebrow: "PACKAGES & DAILY CHARTERS",
-    expTitle: "Choose your underwater experience in Cancun",
-    expSub: "Transparent USD rates including tanks, weights, purified water, fresh fruit, and bilingual PADI guide.",
-    selectPkg: "Select this package",
+    navBook: "Book Dive",
+    heroKicker: "HOTEL ZONE MARINA KM 8.5 · CANCUN",
+    heroTitle: "Small-Group Reef & Cenote Diving in Cancun",
+    heroLead: "Direct departures on twin-engine boats to Cancun reefs, MUSA Underwater Museum, and Riviera Maya caverns. Max 4 divers per PADI instructor.",
+    heroCta: "Book a dive",
+    heroExplore: "Explore dive routes",
+    spec1L: "CERTIFICATION",
+    spec2L: "MAX PER GUIDE",
+    spec2V: "4 DIVERS MAX",
+    spec3L: "BOTTOM TIME",
+    expEyebrow: "DIVE ROUTES · DIRECT RATES",
+    expTitle: "Four expeditions by level and depth",
+    selectPkg: "Reserve this dive",
+    whyEyebrow: "OPERATING LOG",
+    whyTitle: "Real standards at the dock and underwater",
+    std1T: "Max 4 certified divers per guide",
+    std1D: "No crowded boats. Open Water and Discover Scuba courses are run 100% privately.",
+    std2T: "Relaxed 50 to 60 minute dives",
+    std2D: "Unhurried pace to 700 psi or NDL with a supervised safety stop.",
+    std3T: "Serviced gear, rinse & boat setup",
+    std3D: "We rinse, store, and set up your scuba unit on the boat before you arrive.",
+    std4T: "Emergency O2 & weather protection",
+    std4D: "Twin-engine dive boats, DAN protocols onboard, and full refund if port closes.",
+    revEyebrow: "DIVER LOGBOOK",
+    revTitle: "Verified marina reviews",
+    rev1Text: "“My partner had never dived before and felt completely safe from shallow-water skills to swimming beside sea turtles at Manchones.”",
+    rev2Text: "“Punctual logistics to Cenote Dos Ojos. We arrived ahead of large tour buses and the light beams were unforgettable.”",
+    rev3Text: "“Spotless valet service and a small group of just 3 certified divers. Zero rush underwater.”",
+    faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
+    faqTitle: "Before stepping aboard",
+    faq1Q: "Do I need a scuba license to dive in Cancun?",
+    faq1A: "No. Discover Scuba includes a short briefing, shallow-water skills, and a guided ocean dive to 40 ft (12 m) at MUSA or shallow reef.",
+    faq2Q: "What should I bring on dive day?",
+    faq2A: "Swimwear, a UV rashguard or reef-safe sunscreen, and your digital PADI/SSI card if certified.",
+    faq3Q: "What happens if weather closes the port?",
+    faq3A: "Free rescheduling, switching to freshwater Cenotes in Riviera Maya, or a 100% deposit refund.",
+    footerAddr: "Hotel Zone Marina Km 8.5, Cancun, Mexico · Departures 08:30 & 13:00",
+    backCatalog: "Sample catalog",
     bookEyebrow: "LIVE QUOTE & DIRECT BOOKING",
-    bookTitle: "Estimate your trip and reserve via WhatsApp",
-    bookLead: "Choose your dive package, date, and number of divers. We confirm dock availability in under 15 minutes with zero middleman fees.",
-    inc1: "Free rescheduling or full refund if port closes due to weather",
-    inc2: "Full gear valet: we rinse, store, and set up your gear on board",
-    inc3: "Fresh seasonal fruit, hydration, towels, and boat jackets included",
-    demoNote: "Commercial showcase site: when delivered to your dive shop, the button connects directly to your official WhatsApp.",
+    bookTitle: "Reserve your dive via WhatsApp",
     lblPackage: "Package or course",
-    lblDate: "Preferred date",
+    lblDate: "Date",
     lblDivers: "Divers (1–6)",
     lblExtras: "Optional add-ons (per diver)",
     optGear: "Full Scubapro gear rental (+$15 USD)",
@@ -157,43 +162,17 @@ const I18N = {
     lblName: "Your name",
     lblTotal: "Estimated total",
     lblPreview: "Ready-to-send WhatsApp message",
-    btnSendWa: "Send booking request on WhatsApp",
-    btnCopy: "Copy message",
-    whyEyebrow: "OPERATING STANDARD",
-    whyTitle: "Why certified divers and first-timers come back to us",
-    std1T: "Max 4 divers per PADI pro",
-    std1D: "No crowded cattle boats. All PADI certification courses are 100% private at your own pace.",
-    std2T: "Longer, unhurried dives",
-    std2D: "Up to 60 minutes or 700 psi bottom time with supervised safety stops.",
-    std3T: "Twin-engine boats at private marina",
-    std3D: "Fast transfers to MUSA, Manchones, and outer reefs without hauling heavy gear.",
-    std4T: "Scubapro Gear & Valet",
-    std4D: "Regularly serviced regulators, clean wetsuits, and full rinse and storage service.",
-    std5T: "Onboard comfort included",
-    std5D: "Fresh fruit, purified water, sports drinks, towels, and shaded deck between dives.",
-    std6T: "100% AWARE & DAN Member",
-    std6D: "Emergency oxygen protocols onboard and strict marine park conservation standards.",
-    revEyebrow: "TRAVELER REVIEWS",
-    revTitle: "What our divers say",
-    rev1Text: "“My partner had never dived before and felt completely safe from the pool briefing to seeing sea turtles at Manchones Reef.”",
-    rev2Text: "“Seamless logistics to Cenote Dos Ojos. We arrived early ahead of big tour buses and the light beams were unforgettable.”",
-    rev3Text: "“After years diving the Caribbean, the gear valet service and small 3-diver group really set this shop apart.”",
-    faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
-    faqTitle: "Before stepping on the boat",
-    faq1Q: "Do I need a certification for my first ocean dive?",
-    faq1A: "No. Discover Scuba Diving includes a short briefing, shallow-water skills, and a guided ocean dive at MUSA or shallow reef up to 40 ft (12 m).",
-    faq2Q: "What should I bring on dive day?",
-    faq2A: "Swimwear, an extra towel if desired, reef-safe sunscreen or UV rashguard, and your PADI/SSI certification card if certified.",
-    faq3Q: "What happens if the Harbor Master closes the port?",
-    faq3A: "We reschedule for your next available morning or refund 100% of your deposit, or switch your trip to freshwater Cenote diving.",
-    footerAddr: "Hotel Zone Marina Km 8.5, Cancun, Mexico · Departures 08:30 & 13:00",
+    btnSendWa: "Send request on WhatsApp",
+    btnCopy: "Copy",
+    demoNote: "Commercial showcase: when delivered to a dive shop, this button links straight to their official WhatsApp.",
   },
 };
 
 let currentLang = "es";
 let selectedPkgId = "certified2tank";
 
-const packagesGrid = document.getElementById("packagesGrid");
+const spreadsContainer = document.getElementById("spreadsContainer");
+const drawer = document.getElementById("bookingDrawer");
 const pkgSelect = document.getElementById("pkgSelect");
 const diveDate = document.getElementById("diveDate");
 const diversCount = document.getElementById("diversCount");
@@ -204,44 +183,45 @@ const totalUsdEl = document.getElementById("totalUsd");
 const totalMxnEl = document.getElementById("totalMxn");
 const waPreview = document.getElementById("waPreview");
 const btnBookWa = document.getElementById("btnBookWa");
-const btnCopyWa = document.getElementById("btnCopyWa");
 const copyFeedback = document.getElementById("copyFeedback");
 
-function initDefaultDate() {
-  const tomorrow = new Date(Date.now() + 86400000);
-  diveDate.value = tomorrow.toISOString().slice(0, 10);
+function openBookingDrawer(pkgId) {
+  if (pkgId) {
+    selectedPkgId = pkgId;
+    pkgSelect.value = pkgId;
+    updateBookingQuote();
+  }
+  drawer.showModal();
 }
 
-function renderPackages() {
-  packagesGrid.innerHTML = PACKAGES.map((pkg) => `
-    <article class="pkg-card">
-      <div class="pkg-media">
+function renderSpreads() {
+  spreadsContainer.innerHTML = PACKAGES.map((pkg, idx) => `
+    <article class="dive-spread ${idx % 2 === 1 ? "is-reversed" : ""}">
+      <div class="spread-media">
         <img src="${pkg.image}" alt="${pkg.name[currentLang]}">
-        <span class="pkg-badge">${pkg.badge[currentLang]}</span>
       </div>
-      <div class="pkg-body">
-        <div>
-          <div class="pkg-top">
-            <h3>${pkg.name[currentLang]}</h3>
-            <span class="pkg-price">$${pkg.priceUsd} USD</span>
-          </div>
-          <div class="pkg-meta">${pkg.meta[currentLang]}</div>
-          <p class="pkg-desc">${pkg.desc[currentLang]}</p>
+      <div class="spread-body">
+        <div class="spread-top">
+          <span>${pkg.code}</span>
+          <span class="spread-price">$${pkg.priceUsd} USD</span>
         </div>
-        <button type="button" class="btn btn-navy select-pkg-btn" data-pkg="${pkg.id}">
-          ${I18N[currentLang].selectPkg}
-        </button>
+        <h3>${pkg.name[currentLang]}</h3>
+        <p class="spread-desc">${pkg.desc[currentLang]}</p>
+        <div class="spread-facts">
+          <span><i class="ph ph-clock" aria-hidden="true"></i> ${pkg.meta[currentLang]}</span>
+        </div>
+        <div>
+          <button type="button" class="btn btn-coral open-pkg-drawer" data-pkg="${pkg.id}">
+            ${I18N[currentLang].selectPkg}
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </article>
   `).join("");
 
-  packagesGrid.querySelectorAll(".select-pkg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectedPkgId = btn.dataset.pkg;
-      pkgSelect.value = selectedPkgId;
-      updateBookingQuote();
-      document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
-    });
+  spreadsContainer.querySelectorAll(".open-pkg-drawer").forEach((btn) => {
+    btn.addEventListener("click", () => openBookingDrawer(btn.dataset.pkg));
   });
 }
 
@@ -266,14 +246,14 @@ function updateBookingQuote() {
   const name = guestName.value.trim() || (currentLang === "es" ? "Visitante" : "Guest");
   const dateStr = diveDate.value || "Por confirmar";
   const extras = [
-    extraGear.checked ? (currentLang === "es" ? "Renta de equipo Scubapro" : "Full Scubapro gear rental") : null,
+    extraGear.checked ? (currentLang === "es" ? "Equipo Scubapro" : "Scubapro gear") : null,
     extraNitrox.checked ? "Nitrox" : null,
   ].filter(Boolean);
 
   const msg =
     currentLang === "es"
-      ? `Hola, soy ${name}. Me interesa reservar "${pkg.name.es}" para ${divers} buzo(s) el ${dateStr}.${extras.length ? ` Extras: ${extras.join(", ")}.` : ""} Total estimado en sitio: $${totalUsd} USD.`
-      : `Hi! I'm ${name}. I'd like to book "${pkg.name.en}" for ${divers} diver(s) on ${dateStr}.${extras.length ? ` Add-ons: ${extras.join(", ")}.` : ""} Website estimate: $${totalUsd} USD.`;
+      ? `Hola, soy ${name}. Quiero apartar "${pkg.name.es}" para ${divers} buzo(s) el ${dateStr}.${extras.length ? ` Extras: ${extras.join(", ")}.` : ""} Estimado en sitio: $${totalUsd} USD.`
+      : `Hi! I'm ${name}. I'd like to reserve "${pkg.name.en}" for ${divers} diver(s) on ${dateStr}.${extras.length ? ` Add-ons: ${extras.join(", ")}.` : ""} Estimate: $${totalUsd} USD.`;
 
   waPreview.value = msg;
   btnBookWa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
@@ -287,28 +267,80 @@ function applyLanguage(lang) {
     const key = el.dataset.i18n;
     if (I18N[lang][key]) el.textContent = I18N[lang][key];
   });
-  renderPackages();
+  renderSpreads();
   populateSelect();
   updateBookingQuote();
 }
 
-document.getElementById("langToggle").addEventListener("click", () => {
-  applyLanguage(currentLang === "es" ? "en" : "es");
-});
+document.addEventListener("DOMContentLoaded", () => {
+  const tomorrow = new Date(Date.now() + 86400000);
+  diveDate.value = tomorrow.toISOString().slice(0, 10);
+  applyLanguage("es");
 
-[pkgSelect, diveDate, diversCount, extraGear, extraNitrox, guestName].forEach((el) => {
-  el.addEventListener("input", updateBookingQuote);
-  el.addEventListener("change", updateBookingQuote);
-});
+  document.getElementById("langToggle").addEventListener("click", () => {
+    applyLanguage(currentLang === "es" ? "en" : "es");
+  });
 
-btnCopyWa.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(waPreview.value);
-    copyFeedback.textContent = currentLang === "es" ? "Mensaje copiado al portapapeles." : "Message copied to clipboard.";
-  } catch {
-    copyFeedback.textContent = currentLang === "es" ? "Selecciona el texto y usa Ctrl+C." : "Select the text and press Ctrl+C.";
+  ["btnOpenDrawer", "btnHeroBook", "btnFooterBook"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", () => openBookingDrawer());
+  });
+  document.getElementById("btnCloseDrawer").addEventListener("click", () => drawer.close());
+  drawer.addEventListener("click", (ev) => {
+    if (ev.target === drawer) drawer.close();
+  });
+
+  [pkgSelect, diveDate, diversCount, extraGear, extraNitrox, guestName].forEach((el) => {
+    el.addEventListener("input", updateBookingQuote);
+    el.addEventListener("change", updateBookingQuote);
+  });
+
+  document.getElementById("btnCopyWa").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(waPreview.value);
+      copyFeedback.textContent = currentLang === "es" ? "Mensaje copiado." : "Message copied.";
+    } catch {
+      copyFeedback.textContent = currentLang === "es" ? "Usa Ctrl+C para copiar." : "Press Ctrl+C to copy.";
+    }
+  });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && window.Lenis) {
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on("scroll", ScrollTrigger.update);
+    }
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  if (!reduceMotion && window.gsap) {
+    gsap.from(".hero-copy > *, .hero-media", {
+      y: 16,
+      opacity: 0,
+      duration: 0.55,
+      stagger: 0.06,
+      ease: "power2.out",
+      clearProps: "all",
+    });
+
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      const depthFill = document.getElementById("depthFill");
+      const depthReadout = document.getElementById("depthReadout");
+      ScrollTrigger.create({
+        trigger: document.body,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) => {
+          const p = Math.round(self.progress * 100);
+          const meters = Math.round(self.progress * 25);
+          if (depthFill) depthFill.style.height = `${p}%`;
+          if (depthReadout) depthReadout.textContent = meters === 0 ? "0m" : `-${meters}m`;
+        },
+      });
+    }
   }
 });
-
-initDefaultDate();
-applyLanguage("es");

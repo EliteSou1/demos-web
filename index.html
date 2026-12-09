@@ -3,193 +3,461 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muestras Web Comerciales · Páginas Listas para Negocios Locales</title>
-  <meta name="description" content="Catálogo de páginas web reales diseñadas por giro comercial: centros de buceo, taquerías y talleres especializados con cotizador y pedido directo a WhatsApp.">
+  <title>Muestras Comerciales por Giro · Diseño Editorial y Web</title>
+  <meta name="description" content="Catálogo editorial de sitios web comerciales diseñados por industria: centro de buceo, taquería con comanda y atelier de relojería.">
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <style>
     :root {
-      --bg: #F5F7F9;
-      --surface: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #475569;
+      --bg: #F4F3EF;
+      --ink: #141413;
+      --muted: #575650;
       --accent: #0B5D4B;
-      --accent-hover: #084739;
-      --border: #DCE3EA;
+      --accent-hover: #084537;
+      --rule: #D8D5CC;
+      --font-display: "Clash Display", system-ui, sans-serif;
+      --font-body: "Satoshi", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { margin: 0; padding: 0; }
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--ink);
+      font-family: var(--font-body);
+      font-size: clamp(0.96rem, 0.92rem + 0.25vw, 1.08rem);
       line-height: 1.55;
     }
-    .container {
-      max-width: 1140px;
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 44px 20px 64px;
+      padding: clamp(20px, 3vw, 40px) clamp(18px, 3vw, 36px) 56px;
     }
-    .kicker {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: #E2F1EC;
-      color: var(--accent);
-      font-weight: 700;
+    .mast {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 20px;
+      padding-bottom: clamp(20px, 3vw, 32px);
+      border-bottom: 1px solid var(--ink);
+    }
+    .mast-kicker {
+      font-family: var(--font-mono);
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-family: "Montserrat", system-ui, sans-serif;
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.12;
-    }
-    .lead {
-      margin: 0 0 32px;
       color: var(--muted);
-      max-width: 64ch;
-      font-size: 1.02rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-    .demo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      display: grid;
-      grid-template-rows: 210px 1fr;
-    }
-    .demo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
       display: block;
     }
-    .demo-body {
-      padding: 20px;
-      display: grid;
-      gap: 10px;
-      align-content: space-between;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 3px;
-      background: #F1F5F9;
-      color: #1E293B;
-    }
-    .demo-body h2 {
+    h1 {
       margin: 0;
-      font-family: "Montserrat", system-ui, sans-serif;
-      font-size: 1.2rem;
-    }
-    .demo-body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-    .demo-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 8px;
-      padding: 10px 16px;
-      border-radius: 5px;
-      background: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 1.2rem + 3.8vw, 4.1rem);
       font-weight: 700;
-      font-size: 0.9rem;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
     }
-    .demo-btn:hover { background: var(--accent-hover); }
-    .footer-note {
-      margin-top: 32px;
-      padding: 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .mast-note {
+      margin: 0;
+      max-width: 34ch;
       color: var(--muted);
       font-size: 0.92rem;
     }
+
+    /* Editorial split: Interactive Index (left) + Sticky Plate (right) */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(28px, 4vw, 60px);
+      align-items: start;
+      padding-top: clamp(24px, 3.5vw, 42px);
+    }
+
+    .index-list {
+      border-top: 1px solid var(--rule);
+    }
+    .index-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(18px, 2.4vw, 28px) 8px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background-color 160ms ease, padding-left 180ms ease;
+    }
+    .index-row:hover,
+    .index-row.is-active {
+      background-color: #ECEAE3;
+      padding-left: 16px;
+    }
+    .row-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .index-row.is-active .row-num {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .row-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .row-meta {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .row-arrow {
+      font-size: 1.25rem;
+      color: var(--muted);
+    }
+    .index-row.is-active .row-arrow {
+      color: var(--accent);
+    }
+
+    /* Sticky Editorial Plate */
+    .plate {
+      position: sticky;
+      top: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .plate-frame {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #E4E1D8;
+    }
+    .plate-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .plate-specs {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .plate-specs h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.1;
+    }
+    .plate-specs p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .plate-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .plate-tags span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .plate-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 12px 20px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .plate-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Mobile stacked editorial plates */
+    .mobile-sheets {
+      display: none;
+    }
+
+    .colophon {
+      margin-top: clamp(32px, 5vw, 56px);
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .colophon code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
     @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
+      .mast { grid-template-columns: 1fr; }
+      .editorial-split { display: none; }
+      .mobile-sheets {
+        display: grid;
+        gap: 32px;
+        padding-top: 24px;
+      }
+      .mobile-sheet {
+        display: grid;
+        gap: 12px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .mobile-sheet img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+      }
+      .mobile-sheet h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+      }
+      .mobile-sheet p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .index-row { transition: none; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="kicker">PORTAFOLIO COMERCIAL POR GIRO</span>
-    <h1>Páginas web reales listas para adaptar a tu negocio</h1>
-    <p class="lead">
-      Cada muestra está diseñada según cómo compran tus clientes en ese giro: rápida en celular, con precios o servicios claros y conexión directa a tu WhatsApp.
-    </p>
+  <div class="wrap">
+    <header class="mast">
+      <div>
+        <span class="mast-kicker">Archivo de diseño por oficio · 03 muestras activas</span>
+        <h1>MUESTRAS COMERCIALES<br>POR GIRO</h1>
+      </div>
+      <p class="mast-note">
+        Tres arquitecturas distintas sin plantilla común: cada sitio adopta la estructura, tipografía y flujo de conversión propios de su negocio.
+      </p>
+    </header>
 
-    <section class="grid" aria-label="Demos por industria">
-      <article class="demo-card">
-        <img src="./buceo/img/hero-reef.jpg" alt="Vista previa de sitio web para escuela de buceo en Cancún">
-        <div class="demo-body">
-          <div>
-            <div class="tags">
-              <span class="tag">Bilingüe ES / EN</span>
-              <span class="tag">Cotizador WhatsApp</span>
-            </div>
-            <h2>Centro de Buceo &amp; Tours</h2>
-            <p>Paquetes en USD/MXN, calculadora de buzos y extras, estándares PADI y FAQ interactivo.</p>
-          </div>
-          <a class="demo-btn" href="./buceo/">Abrir demo de buceo</a>
+    <main>
+      <section class="editorial-split" aria-label="Índice interactivo de muestras">
+        <div class="index-list" id="indexList">
+          <button type="button" class="index-row is-active" data-key="buceo">
+            <span class="row-num">01</span>
+            <span>
+              <span class="row-title">Centro de Buceo &amp; Tours</span>
+              <span class="row-meta">Split-Viewport · Profundímetro vivo · Bilingüe ES/EN · Drawer WhatsApp</span>
+            </span>
+            <i class="ph ph-arrow-up-right row-arrow" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="index-row" data-key="taqueria">
+            <span class="row-num">02</span>
+            <span>
+              <span class="row-title">Taquería Los Fogones</span>
+              <span class="row-meta">Póster CDMX · Carta con puntos guía · Comanda de papel WhatsApp</span>
+            </span>
+            <i class="ph ph-arrow-up-right row-arrow" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="index-row" data-key="taller">
+            <span class="row-num">03</span>
+            <span>
+              <span class="row-title">Atelier Horológico</span>
+              <span class="row-meta">Pliego suizo · Libro mayor 1px · Hoja membretada de diagnóstico</span>
+            </span>
+            <i class="ph ph-arrow-up-right row-arrow" aria-hidden="true"></i>
+          </button>
         </div>
-      </article>
 
-      <article class="demo-card">
-        <img src="./taqueria/img/hero-tacos.jpg" alt="Vista previa de sitio web para taquería con menú y comanda">
-        <div class="demo-body">
-          <div>
-            <div class="tags">
-              <span class="tag">Menú por pestañas</span>
-              <span class="tag">Comanda WhatsApp</span>
-            </div>
-            <h2>Taquería &amp; Comanda Digital</h2>
-            <p>Carta con precios MXN, selector de salsas y entrega, y envío directo de pedido sin comisiones.</p>
+        <aside class="plate" aria-live="polite">
+          <div class="plate-frame">
+            <img id="plateImg" src="./buceo/img/hero-reef.jpg" alt="Vista previa de Centro de Buceo en Cancún">
           </div>
-          <a class="demo-btn" href="./taqueria/">Abrir demo de taquería</a>
-        </div>
-      </article>
-
-      <article class="demo-card">
-        <img src="./taller-relojes/img/hero-watch.jpg" alt="Vista previa de sitio web para taller de relojería y servicio técnico">
-        <div class="demo-body">
-          <div>
-            <div class="tags">
-              <span class="tag">Servicio Técnico</span>
-              <span class="tag">Cotizador de diagnóstico</span>
+          <div class="plate-specs">
+            <div>
+              <h2 id="plateTitle">Arrecife Sur · PADI 5-Star Dive Center</h2>
+              <p id="plateDesc">Revista de expedición marina con cotizador de buzos, extras (equipo y Nitrox) y traducción instantánea ES/EN.</p>
             </div>
-            <h2>Taller de Relojería y Oficios</h2>
-            <p>Catálogo de servicios con garantía, marcas atendidas, protocolo de 4 pasos y solicitud por WhatsApp.</p>
+            <span class="row-num" id="plateNum">01 / 03</span>
           </div>
-          <a class="demo-btn" href="./taller-relojes/">Abrir demo de taller</a>
-        </div>
-      </article>
-    </section>
+          <div class="plate-tags" id="plateTags">
+            <span><i class="ph ph-translate" aria-hidden="true"></i> Bilingüe ES/EN</span>
+            <span><i class="ph ph-calculator" aria-hidden="true"></i> Cotizador USD/MXN</span>
+            <span><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Reserva directa</span>
+          </div>
+          <a id="plateLink" class="plate-cta" href="./buceo/">
+            Abrir muestra completa
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </a>
+        </aside>
+      </section>
 
-    <div class="footer-note">
-      Todas las muestras se personalizan con tu logotipo, fotografías reales, ubicación en Google Maps, dominio propio y botón conectado a tu WhatsApp.
-    </div>
-  </main>
+      <section class="mobile-sheets" aria-label="Catálogo móvil de muestras">
+        <article class="mobile-sheet">
+          <span class="row-num">01 / BUCEO Y TOURS</span>
+          <img src="./buceo/img/hero-reef.jpg" alt="Centro de Buceo en Cancún">
+          <h2>Arrecife Sur · Dive Center</h2>
+          <p>Split-Viewport, profundímetro de scroll, paquetes PADI y drawer de reserva por WhatsApp en ES/EN.</p>
+          <a class="plate-cta" href="./buceo/">Abrir demo de buceo <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="mobile-sheet">
+          <span class="row-num">02 / TAQUERÍA Y COMANDA</span>
+          <img src="./taqueria/img/hero-tacos.jpg" alt="Taquería Los Fogones">
+          <h2>Taquería Los Fogones</h2>
+          <p>Póster editorial, carta con puntos guía, ticket de comanda en papel y envío directo a WhatsApp.</p>
+          <a class="plate-cta" href="./taqueria/">Abrir demo de taquería <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="mobile-sheet">
+          <span class="row-num">03 / SERVICIO TÉCNICO</span>
+          <img src="./taller-relojes/img/hero-watch.jpg" alt="Atelier Horológico">
+          <h2>Atelier Horológico</h2>
+          <p>Pliego suizo de alta relojería, libro mayor de servicios, marcas y hoja de diagnóstico.</p>
+          <a class="plate-cta" href="./taller-relojes/">Abrir demo de taller <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>Cada muestra se personaliza con el dominio, fotografías reales y WhatsApp del negocio.</span>
+      <code>FONTSHARE · PHOSPHOR · UTOPIA · GSAP · LENIS</code>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DEMOS = {
+        buceo: {
+          num: "01 / 03",
+          title: "Arrecife Sur · PADI 5-Star Dive Center",
+          desc: "Revista de expedición marina con cotizador de buzos, extras (equipo y Nitrox) y traducción instantánea ES/EN.",
+          img: "./buceo/img/hero-reef.jpg",
+          alt: "Vista previa de Centro de Buceo en Cancún",
+          href: "./buceo/",
+          tags: [
+            { icon: "ph-translate", label: "Bilingüe ES/EN" },
+            { icon: "ph-calculator", label: "Cotizador USD/MXN" },
+            { icon: "ph-whatsapp-logo", label: "Reserva directa" },
+          ],
+        },
+        taqueria: {
+          num: "02 / 03",
+          title: "Taquería Los Fogones · Carta y Comanda",
+          desc: "Póster gráfico CDMX, menú con puntos guía estilo cantina y comanda de papel conectada a WhatsApp.",
+          img: "./taqueria/img/hero-tacos.jpg",
+          alt: "Vista previa de Taquería Los Fogones",
+          href: "./taqueria/",
+          tags: [
+            { icon: "ph-list-bullets", label: "Carta impresa" },
+            { icon: "ph-receipt", label: "Comanda de papel" },
+            { icon: "ph-whatsapp-logo", label: "Pedido sin comisiones" },
+          ],
+        },
+        taller: {
+          num: "03 / 03",
+          title: "Atelier Horológico · Servicio Técnico",
+          desc: "Pliego suizo con libro mayor de servicios, registro de 12 manufacturas y solicitud en hoja membretada.",
+          img: "./taller-relojes/img/hero-watch.jpg",
+          alt: "Vista previa de Atelier Horológico",
+          href: "./taller-relojes/",
+          tags: [
+            { icon: "ph-gear-six", label: "Libro mayor 1px" },
+            { icon: "ph-shield-check", label: "Garantía 24 meses" },
+            { icon: "ph-whatsapp-logo", label: "Diagnóstico directo" },
+          ],
+        },
+      };
+
+      const rows = document.querySelectorAll(".index-row");
+      const plateImg = document.getElementById("plateImg");
+      const plateTitle = document.getElementById("plateTitle");
+      const plateDesc = document.getElementById("plateDesc");
+      const plateNum = document.getElementById("plateNum");
+      const plateTags = document.getElementById("plateTags");
+      const plateLink = document.getElementById("plateLink");
+
+      function selectDemo(key) {
+        const d = DEMOS[key];
+        if (!d) return;
+        rows.forEach((r) => r.classList.toggle("is-active", r.dataset.key === key));
+        plateImg.src = d.img;
+        plateImg.alt = d.alt;
+        plateTitle.textContent = d.title;
+        plateDesc.textContent = d.desc;
+        plateNum.textContent = d.num;
+        plateLink.href = d.href;
+        plateTags.innerHTML = d.tags
+          .map((t) => `<span><i class="ph ${t.icon}" aria-hidden="true"></i> ${t.label}</span>`)
+          .join("");
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener("mouseenter", () => selectDemo(row.dataset.key));
+        row.addEventListener("focus", () => selectDemo(row.dataset.key));
+        row.addEventListener("click", () => {
+          window.location.href = DEMOS[row.dataset.key].href;
+        });
+      });
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && window.Lenis) {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+      if (!reduceMotion && window.gsap) {
+        gsap.from(".mast, .index-row, .plate", {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power2.out",
+          clearProps: "all",
+        });
+      }
+    });
+  </script>
 </body>
 </html>
