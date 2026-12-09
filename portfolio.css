@@ -982,6 +982,12 @@ section[id] {
   }
 }
 
+@media (max-width: 520px) {
+  .brand-city {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
