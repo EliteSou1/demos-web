@@ -10,7 +10,13 @@ const feedback = document.getElementById("cFeedback");
 form.action = `https://wa.me/${WHATSAPP_PHONE}`;
 
 // El mensaje se arma con los campos, pero el usuario puede reescribirlo a mano.
+let manualEdit = false;
+text.addEventListener("input", () => {
+  manualEdit = text.value.trim().length > 0;
+});
+
 function compose() {
+  if (manualEdit) return;
   const who = name.value.trim();
   const b = biz.value.trim();
   text.value = `${who ? `Hola Saúl, soy ${who}.` : "Hola Saúl."} Me interesa: ${need.value.toLowerCase()}${b ? ` para ${b}` : ""} en Cancún.`;
