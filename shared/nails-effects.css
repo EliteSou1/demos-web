@@ -1,1 +1,37 @@
 .group.relative.overflow-hidden{isolation:isolate}.group.relative.overflow-hidden:after{content:"";position:absolute;inset:-30% auto -30% -60%;width:42%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),rgba(255,245,229,.16),transparent);pointer-events:none;opacity:0;z-index:2}.group.relative.overflow-hidden:hover:after,.group.relative.overflow-hidden:focus-within:after{opacity:1;animation:nail-glaze-sweep 1.05s cubic-bezier(.2,.7,.25,1) both}@keyframes nail-glaze-sweep{from{left:-60%}to{left:125%}}@media(prefers-reduced-motion:reduce){.group.relative.overflow-hidden:hover:after,.group.relative.overflow-hidden:focus-within:after{animation:none;left:32%;opacity:.45}}
+
+/* La firma visual de Nails Nancy: luz de esmalte, cereza y recorrido del diseño */
+#inicio .order-1{isolation:isolate;overflow:hidden;border-radius:8px;box-shadow:0 28px 70px rgba(58,19,32,.15),0 0 0 1px rgba(184,29,67,.12)}
+#inicio .order-1>img{display:block;transform:scale(1.015);animation:nn-photo-breathe 13s ease-in-out infinite alternate}
+#inicio .order-1:after{content:"";position:absolute;z-index:2;inset:-40% auto -40% -40%;width:27%;transform:translateX(-160%) rotate(17deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 24%,rgba(255,255,255,.78) 48%,rgba(255,238,230,.2) 68%,transparent);filter:blur(2px);pointer-events:none;animation:nn-lacquer-sweep 8s ease-in-out infinite}
+#inicio .order-1>div:last-child{z-index:3}
+.nail-signature{position:absolute;z-index:3;top:20px;left:20px;display:flex;width:91px;height:91px;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,249,245,.82);border-radius:50%;color:#fff9f5;background:rgba(92,17,39,.83);box-shadow:0 8px 28px rgba(58,19,32,.24),inset 0 0 0 4px rgba(255,249,245,.12);backdrop-filter:blur(8px);transform:rotate(-9deg);animation:nn-signature-float 4.5s ease-in-out infinite}
+.nail-signature:before{content:"";position:absolute;inset:5px;border:1px dashed rgba(255,249,245,.48);border-radius:50%}
+.nail-signature>span{font-size:13px;line-height:1;color:#ffd2d8}
+.nail-signature strong{font:36px/.9 'Cormorant Garamond',Georgia,serif;font-weight:500}
+.nail-signature small{margin-top:4px;font:600 6px/1 'DM Sans',sans-serif;letter-spacing:.15em}
+@keyframes nn-photo-breathe{to{transform:scale(1.065)}}
+@keyframes nn-lacquer-sweep{0%,66%{transform:translateX(-160%) rotate(17deg)}100%{transform:translateX(560%) rotate(17deg)}}
+@keyframes nn-signature-float{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.nail-ribbon{height:48px;overflow:hidden;background:#64142c;color:#fff9f5;box-shadow:inset 0 1px rgba(255,255,255,.15),inset 0 -1px rgba(58,19,32,.2)}
+.nail-ribbon-track{display:flex;width:max-content;height:100%;align-items:center;animation:nn-ribbon-drift 34s linear infinite}
+.nail-ribbon-track>span{display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap;font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.17em}
+.nail-ribbon-track b{font:16px/1 'Cormorant Garamond',Georgia,serif;color:#f3bac7}
+@keyframes nn-ribbon-drift{to{transform:translateX(-50%)}}
+.nn-design-route{position:relative;isolation:isolate;overflow:hidden;margin:-12px 0 32px;padding:4px 0 0;color:#64142c}
+.nn-route-art{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible}
+.nn-route-line{fill:none;stroke:#bd7788;stroke-width:1.5;stroke-dasharray:5 8;animation:nn-route-flow 18s linear infinite}
+.nn-route-traveler{fill:#b81d43;stroke:#fff9f5;stroke-width:4;filter:drop-shadow(0 0 5px rgba(184,29,67,.48));animation:nn-traveler-pulse 1.4s ease-in-out infinite alternate}
+.nn-design-route ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:14px;margin:0;padding:0;list-style:none}
+.nn-design-route li{display:flex;min-height:72px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.nn-design-route li>span{display:grid;width:27px;height:27px;place-items:center;border:1px solid #a94760;border-radius:50%;background:#fff9f5;color:#8f2040;font:600 9px/1 'DM Sans',sans-serif;box-shadow:0 0 0 5px #fff9f5}
+.nn-design-route li>b{padding:0 7px;background:#fff9f5;font:500 13px/1.2 'Cormorant Garamond',Georgia,serif}
+@keyframes nn-route-flow{to{stroke-dashoffset:-156}}
+@keyframes nn-traveler-pulse{to{r:9;opacity:.6}}
+#lookbook article{transition:transform .28s ease,filter .28s ease}
+#lookbook article:hover{transform:translateY(-5px);filter:drop-shadow(0 12px 16px rgba(58,19,32,.12))}
+#lookbook article>button:active{transform:scale(.985)}
+@media(max-width:639px){.nail-signature{top:12px;left:12px;width:70px;height:70px}.nail-signature strong{font-size:29px}.nail-signature small{font-size:5px}.nail-ribbon{height:42px}.nail-ribbon-track>span{gap:17px;font-size:9px}.nn-design-route{margin:0 0 24px}.nn-design-route ol{gap:2px}.nn-design-route li{min-height:64px;gap:6px}.nn-design-route li>b{font-size:12px}}
+.nn-mobile-bar,.sr-demo-bridge{transition:opacity .28s ease,transform .28s ease}.nn-mobile-bar.nn-bar-hidden,.sr-demo-bridge.nn-bar-hidden{opacity:0;transform:translateY(16px)}
+#lookbook{scroll-margin-top:88px}
+@media(prefers-reduced-motion:reduce){#inicio .order-1>img,.nail-signature,.nail-ribbon-track,.nn-route-line,.nn-route-traveler,.nn-route-traveler animateMotion{animation:none!important;display:none!important}#inicio .order-1:after{animation:none!important;opacity:.2;transform:translateX(180%) rotate(17deg)}#lookbook article,.nn-mobile-bar{transition:none}}
