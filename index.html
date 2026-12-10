@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saúl Rendón | Páginas web para negocios de Cancún</title>
-  <meta name="description" content="Páginas web para negocios de Cancún: cuatro demos comerciales y un proyecto real en producción. Desde $4,900 MXN, entrega en 72 h, con botón directo a WhatsApp y SEO local.">
+  <title>Saúl Rendón · Cancún | Páginas web comerciales desde $4,900 MXN</title>
+  <meta name="description" content="Páginas web para negocios de Cancún: 1 proyecto real en producción y 4 demos interactivas. Desde $4,900 MXN, entrega en 72 h, citas/pedidos por WhatsApp y trámite opcional de dominio (+$500 MXN).">
   <link rel="canonical" href="https://elitesou1.github.io/demos-web/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Saúl Rendón | Páginas web para negocios de Cancún">
-  <meta property="og:description" content="Abre los sitios y míralos funcionando: un proyecto real y cuatro demos comerciales. Desde $4,900 MXN.">
+  <meta property="og:title" content="Saúl Rendón · Cancún | Páginas web para negocios locales">
+  <meta property="og:description" content="Explora 1 sitio real y 4 demos comerciales funcionando. Desde $4,900 MXN en 72 h, sin rentas mensuales de hosting. Dominio opcional por +$500 MXN.">
   <meta property="og:url" content="https://elitesou1.github.io/demos-web/">
   <meta property="og:image" content="https://elitesou1.github.io/demos-web/img/og-portfolio.jpg">
   <meta property="og:image:width" content="1280">
@@ -19,21 +19,26 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css?v=5">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="portfolio.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Saúl Rendón, desarrollo web en Cancún",
-    "description": "Páginas web comerciales para negocios de Cancún, SEO local, rescate de sitios caídos y sistemas a la medida con Python, Odoo y FastAPI.",
+    "name": "Saúl Rendón · Desarrollo web en Cancún",
+    "description": "Páginas web comerciales para negocios de Cancún, flujos de reserva y pedidos por WhatsApp, SEO local, rescate de sitios caídos y sistemas a la medida con Python, Odoo y FastAPI.",
     "url": "https://elitesou1.github.io/demos-web/",
     "image": "https://elitesou1.github.io/demos-web/img/og-portfolio.jpg",
     "telephone": "+529985330030",
+    "priceRange": "$4,900 - $9,500 MXN",
     "address": { "@type": "PostalAddress", "addressLocality": "Cancún", "addressRegion": "Quintana Roo", "addressCountry": "MX" },
     "areaServed": { "@type": "City", "name": "Cancún" },
     "sameAs": ["https://github.com/EliteSou1", "https://nkoit.com/"],
     "makesOffer": [
-      { "@type": "Offer", "name": "Página web comercial (entrega en 72 h)", "price": "4900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Página web comercial a medida (entrega en 72 h, sin renta mensual de hosting)", "price": "4900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Trámite, registro por 1 año y configuración de dominio propio (.com / .com.mx) a nombre del cliente", "price": "500", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Agenda interactiva o calculadora de pedidos con envío a WhatsApp", "price": "800", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Versión bilingüe Español / Inglés para turismo", "price": "900", "priceCurrency": "MXN" },
       { "@type": "Offer", "name": "Rescate de página caída, lenta o desactualizada" },
       { "@type": "Offer", "name": "Automatización y sistemas a la medida" }
     ]
@@ -43,24 +48,47 @@
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
+  <!-- Barra superior de especificaciones del estudio -->
+  <div class="ledger-strip" aria-label="Resumen de condiciones comerciales">
+    <div class="wrap ledger-strip-in">
+      <span>CANCÚN, QUINTANA ROO · ESTUDIO WEB COMERCIAL</span>
+      <div class="ledger-strip-meta">
+        <strong>DESDE $4,900 MXN</strong>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>DOMINIO OPCIONAL +$500 MXN</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="accent-text">ENTREGA EN 72 H (50 % / 50 %)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera fija arquitectónica -->
   <header class="top">
     <div class="wrap top-bar">
-      <a href="#inicio" class="brand">Saúl Rendón <span>Cancún</span></a>
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Saúl Rendón <span>· Cancún</span>
+      </a>
 
-      <nav class="nav-desktop" aria-label="Principal">
+      <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#inicio">Sitios</a>
-        <a href="#servicios">Qué resuelvo</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#servicios">Qué incluye</a>
+        <a href="#extras">Extras (+$500)</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#contacto">Cotizar</a>
         <a href="#tecnico">Perfil técnico</a>
       </nav>
-      <a href="#contacto" class="btn top-cta">Cotizar</a>
+
+      <a href="#contacto" class="btn top-cta">Cotizar proyecto</a>
 
       <details class="menu">
-        <summary aria-label="Abrir menú">Menú</summary>
-        <nav class="menu-panel" aria-label="Principal (móvil)">
-          <a href="#inicio">Sitios</a>
-          <a href="#servicios">Qué resuelvo</a>
-          <a href="#contacto">Contacto</a>
+        <summary aria-label="Abrir menú de navegación">Menú</summary>
+        <nav class="menu-panel" aria-label="Navegación móvil">
+          <a href="#inicio">Sitios en vivo</a>
+          <a href="#servicios">Qué incluye ($4,900)</a>
+          <a href="#extras">Dominio (+$500) y extras</a>
+          <a href="#proceso">Cómo trabajamos</a>
+          <a href="#contacto">Cotizar por WhatsApp</a>
           <a href="#tecnico">Perfil técnico</a>
         </nav>
       </details>
@@ -68,176 +96,516 @@
   </header>
 
   <main id="contenido">
-    <section id="inicio" class="hero">
+    <!-- 1. HERO + MESA DE TRABAJO INTERACTIVA -->
+    <section id="inicio" class="hero stone-grid">
       <div class="wrap">
         <div class="hero-head">
-          <h1>Sitios web para negocios de Cancún</h1>
-          <p>Abre cualquiera y míralo funcionando. Uno es un proyecto real en producción; los otros cuatro son demos comerciales con negocios de ejemplo.</p>
+          <div class="hero-title-col">
+            <p class="eyebrow">Desarrollo web directo · Sin agencias intermediarias</p>
+            <h1>Sitios web para negocios <em>de Cancún</em></h1>
+          </div>
+          <div class="hero-copy-col">
+            <p>Abre cualquiera y pruébalo funcionando: <strong>1 sitio corporativo real en producción</strong> y <strong>4 demos comerciales</strong> pensadas para convertir visitas de Google en citas y pedidos por WhatsApp.</p>
+            <div class="hero-inline-actions">
+              <a href="#contacto" class="btn">Cotizar por WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+              <a href="#extras" class="text-link">Ver paquete $4,900 + dominio ($500)</a>
+            </div>
+          </div>
         </div>
 
-        <ol class="showcase">
-          <li class="work work-lead" style="--i:0">
-            <a class="work-link" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">
-              <figure class="shot">
-                <img src="img/preview-nkoit-1280.jpg" srcset="img/preview-nkoit-480.jpg 480w, img/preview-nkoit-1280.jpg 1280w" sizes="(min-width: 900px) 690px, calc(100vw - 40px)" width="1280" height="800" alt="Captura de nkoit.com, sitio de NKO IT Consulting" fetchpriority="high">
-                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              </figure>
-              <div class="work-meta">
-                <span class="tag tag-real">Proyecto real</span>
-                <h2>NKO IT Consulting</h2>
-                <p>Sitio corporativo en producción, hecho junto con mi socio en NKO IT.</p>
-                <span class="go">Abrir nkoit.com<span class="sr"> (se abre en otra pestaña)</span></span>
+        <!-- Mesa de trabajo: visor 16:10 a la izquierda + índice de 5 proyectos a la derecha -->
+        <div class="workbench" aria-label="Vitrina interactiva de sitios web">
+          <!-- Visor principal (Proyecto activo, siempre visible en HTML para LCP inmediato) -->
+          <article class="stage" id="liveStage" aria-live="polite">
+            <div class="stage-bar">
+              <div class="stage-url-wrap">
+                <span class="stage-square" aria-hidden="true"></span>
+                <span id="stageUrl" class="stage-url">nkoit.com</span>
               </div>
-            </a>
-          </li>
+              <span id="stageBadge" class="tag tag-real">Proyecto real en producción</span>
+            </div>
 
-          <li class="work" style="--i:1">
-            <a class="work-link" href="nails-nancy/">
-              <figure class="shot">
-                <img src="img/preview-nails-nancy-1280.jpg" srcset="img/preview-nails-nancy-480.jpg 480w, img/preview-nails-nancy-1280.jpg 1280w" sizes="(min-width: 900px) 148px, (min-width: 600px) 44vw, 104px" width="1280" height="800" alt="Captura de la demo de Nails Nancy, estudio de uñas">
-                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <a id="stageViewportLink" class="stage-viewport" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir sitio activo en vivo: NKO IT Consulting">
+              <figure class="shot stage-shot">
+                <img
+                  id="stageImg"
+                  src="img/preview-nkoit-1280.jpg"
+                  srcset="img/preview-nkoit-480.jpg 480w, img/preview-nkoit-1280.jpg 1280w"
+                  sizes="(min-width: 960px) 680px, calc(100vw - 40px)"
+                  width="1280"
+                  height="800"
+                  alt="Captura real de nkoit.com, sitio corporativo de NKO IT Consulting"
+                  fetchpriority="high"
+                >
+                <!-- Capa arquitectónica: se traza una sola vez sobre la captura sin ocultar el LCP -->
+                <span class="plan" id="stagePlan" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span class="shutter" id="stageShutter" aria-hidden="true"></span>
               </figure>
-              <div class="work-meta">
-                <span class="tag tag-demo">Demo comercial</span>
-                <h2>Nails Nancy · Uñas</h2>
-                <p class="desc">Lookbook, menú modular y citas por WhatsApp.</p>
-                <p class="price">Desde $4,900 MXN</p>
-                <span class="go">Abrir demo</span>
-              </div>
             </a>
-          </li>
 
-          <li class="work" style="--i:2">
-            <a class="work-link" href="buceo/">
-              <figure class="shot">
-                <img src="img/preview-buceo-1280.jpg" srcset="img/preview-buceo-480.jpg 480w, img/preview-buceo-1280.jpg 1280w" sizes="(min-width: 900px) 148px, (min-width: 600px) 44vw, 104px" width="1280" height="800" alt="Captura de la demo de un centro de buceo">
-                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              </figure>
-              <div class="work-meta">
-                <span class="tag tag-demo">Demo comercial</span>
-                <h2>Centro de buceo</h2>
-                <p class="desc">Reservas y cotización directa por WhatsApp.</p>
-                <p class="price">Desde $4,900 MXN</p>
-                <span class="go">Abrir demo</span>
+            <div class="stage-foot">
+              <div class="stage-info">
+                <div class="stage-title-row">
+                  <h2 id="stageTitle">NKO IT Consulting</h2>
+                  <span id="stagePrice" class="stage-price">Producción real</span>
+                </div>
+                <p id="stageDesc">Sitio corporativo B2B en producción, desarrollado junto con mi socio en NKO IT.</p>
+                <ul id="stageChips" class="chip-list" aria-label="Características del sitio mostrado">
+                  <li>Arquitectura a medida</li>
+                  <li>SEO técnico</li>
+                  <li>Carga inmediata</li>
+                </ul>
               </div>
-            </a>
-          </li>
-
-          <li class="work" style="--i:3">
-            <a class="work-link" href="taqueria/">
-              <figure class="shot">
-                <img src="img/preview-taqueria-1280.jpg" srcset="img/preview-taqueria-480.jpg 480w, img/preview-taqueria-1280.jpg 1280w" sizes="(min-width: 900px) 148px, (min-width: 600px) 44vw, 104px" width="1280" height="800" alt="Captura de la demo de una taquería">
-                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              </figure>
-              <div class="work-meta">
-                <span class="tag tag-demo">Demo comercial</span>
-                <h2>Taquería</h2>
-                <p class="desc">Menú vivo y pedidos sin comisiones de apps.</p>
-                <p class="price">Desde $4,900 MXN</p>
-                <span class="go">Abrir demo</span>
+              <div class="stage-actions">
+                <a id="stageOpenBtn" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" class="btn">
+                  <span id="stageOpenLabel">Abrir nkoit.com</span> <span class="arr" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" id="stageQuoteBtn" class="btn btn-ghost" data-quote-ref="NKO IT Consulting">
+                  Cotizar algo similar
+                </button>
               </div>
-            </a>
-          </li>
+            </div>
+          </article>
 
-          <li class="work" style="--i:4">
-            <a class="work-link" href="taller-relojes/">
-              <figure class="shot">
-                <img src="img/preview-taller-1280.jpg" srcset="img/preview-taller-480.jpg 480w, img/preview-taller-1280.jpg 1280w" sizes="(min-width: 900px) 148px, (min-width: 600px) 44vw, 104px" width="1280" height="800" alt="Captura de la demo de un taller de relojes">
-                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              </figure>
-              <div class="work-meta">
-                <span class="tag tag-demo">Demo comercial</span>
-                <h2>Taller de relojes</h2>
-                <p class="desc">Catálogo de servicios y solicitud de diagnóstico.</p>
-                <p class="price">Desde $4,900 MXN</p>
-                <span class="go">Abrir demo</span>
-              </div>
-            </a>
-          </li>
-        </ol>
+          <!-- Índice lateral en escritorio / Lista vertical debajo en móvil (nunca 2x2 en móvil) -->
+          <div class="project-index">
+            <div class="index-bar">
+              <span>ÍNDICE DE SITIOS (TOCA PARA PREVISUALIZAR O ABRIR)</span>
+              <strong>05</strong>
+            </div>
 
-        <div class="hero-cta">
-          <a href="#contacto" class="btn">Cotizar por WhatsApp</a>
-          <p>Una página como estas, desde $4,900 MXN, entrega en 72 h.</p>
+            <ol class="index-list">
+              <!-- 00: NKO IT -->
+              <li class="index-row is-active" data-project-row="nko" style="--i:0">
+                <div class="index-select" role="button" tabindex="0" aria-pressed="true" data-select-project="nko">
+                  <span class="index-num">00</span>
+                  <figure class="shot index-thumb">
+                    <img src="img/preview-nkoit-480.jpg" srcset="img/preview-nkoit-480.jpg 480w, img/preview-nkoit-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura NKO IT Consulting">
+                  </figure>
+                  <div class="index-meta">
+                    <div class="index-top">
+                      <h3>NKO IT Consulting</h3>
+                      <span class="mini-tag mini-tag-real">Proyecto real</span>
+                    </div>
+                    <p>Consultoría TI en producción real.</p>
+                  </div>
+                </div>
+                <a class="index-open" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir nkoit.com en nueva pestaña">Abrir ↗</a>
+              </li>
+
+              <!-- 01: Nails Nancy -->
+              <li class="index-row" data-project-row="nails" style="--i:1">
+                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="nails">
+                  <span class="index-num">01</span>
+                  <figure class="shot index-thumb">
+                    <img src="img/preview-nails-nancy-480.jpg" srcset="img/preview-nails-nancy-480.jpg 480w, img/preview-nails-nancy-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Nails Nancy">
+                  </figure>
+                  <div class="index-meta">
+                    <div class="index-top">
+                      <h3>Nails Nancy · Uñas</h3>
+                      <span class="mini-tag">Demo · $4,900</span>
+                    </div>
+                    <p>Lookbook, menú modular y agenda a WhatsApp.</p>
+                  </div>
+                </div>
+                <a class="index-open" href="nails-nancy/" aria-label="Abrir demo Nails Nancy">Abrir →</a>
+              </li>
+
+              <!-- 02: Buceo -->
+              <li class="index-row" data-project-row="buceo" style="--i:2">
+                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="buceo">
+                  <span class="index-num">02</span>
+                  <figure class="shot index-thumb">
+                    <img src="img/preview-buceo-480.jpg" srcset="img/preview-buceo-480.jpg 480w, img/preview-buceo-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Centro de buceo">
+                  </figure>
+                  <div class="index-meta">
+                    <div class="index-top">
+                      <h3>Centro de buceo</h3>
+                      <span class="mini-tag">Demo · $4,900</span>
+                    </div>
+                    <p>Inmersiones por nivel y pase a WhatsApp.</p>
+                  </div>
+                </div>
+                <a class="index-open" href="buceo/" aria-label="Abrir demo Centro de buceo">Abrir →</a>
+              </li>
+
+              <!-- 03: Taquería -->
+              <li class="index-row" data-project-row="taqueria" style="--i:3">
+                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="taqueria">
+                  <span class="index-num">03</span>
+                  <figure class="shot index-thumb">
+                    <img src="img/preview-taqueria-480.jpg" srcset="img/preview-taqueria-480.jpg 480w, img/preview-taqueria-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Taquería">
+                  </figure>
+                  <div class="index-meta">
+                    <div class="index-top">
+                      <h3>Taquería</h3>
+                      <span class="mini-tag">Demo · $4,900</span>
+                    </div>
+                    <p>Menú con precios netos y comanda sin apps.</p>
+                  </div>
+                </div>
+                <a class="index-open" href="taqueria/" aria-label="Abrir demo Taquería">Abrir →</a>
+              </li>
+
+              <!-- 04: Taller de relojes -->
+              <li class="index-row" data-project-row="taller" style="--i:4">
+                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="taller">
+                  <span class="index-num">04</span>
+                  <figure class="shot index-thumb">
+                    <img src="img/preview-taller-480.jpg" srcset="img/preview-taller-480.jpg 480w, img/preview-taller-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Taller de relojes">
+                  </figure>
+                  <div class="index-meta">
+                    <div class="index-top">
+                      <h3>Taller de relojes</h3>
+                      <span class="mini-tag">Demo · $4,900</span>
+                    </div>
+                    <p>Servicios técnicos y solicitud de diagnóstico.</p>
+                  </div>
+                </div>
+                <a class="index-open" href="taller-relojes/" aria-label="Abrir demo Taller de relojes">Abrir →</a>
+              </li>
+            </ol>
+
+            <div class="index-foot">
+              <span>Sin plantillas clonadas: cada giro tiene estructura propia.</span>
+              <a href="#contacto" class="text-link">Pedir propuesta →</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="servicios" class="band">
+    <!-- 2. QUÉ RESUELVE Y QUÉ INCLUYE EL PAQUETE BASE ($4,900 MXN) -->
+    <section id="servicios" class="band band-sand">
       <div class="wrap">
-        <h2 class="section-title">Qué resuelve tu página</h2>
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Soluciones comerciales claras</p>
+            <h2 class="section-title">Qué resuelve tu página</h2>
+          </div>
+          <p class="section-sub">Sin tecnicismos ni rentas mensuales escondidas. Pagas por una herramienta propia que trabaja las 24 horas para tu negocio.</p>
+        </div>
+
         <ol class="rows">
-          <li>
+          <li class="reveal" style="--d:0">
             <span class="row-n">01</span>
-            <div>
-              <h3>Que te encuentren en Google</h3>
-              <p>Diseño a medida para celular, botón directo a WhatsApp, mapa, datos para Google y entrega en 72 h. Dominio y correo aparte.</p>
+            <div class="row-body">
+              <h3>Página comercial lista para aparecer en Google</h3>
+              <p>Diseño a medida para celular y computadora, catálogo claro de servicios o menú, mapa, horarios, certificado SSL (candado HTTPS), SEO local estructurado y <strong>alojamiento estático rápido sin pagar renta mensual de hosting</strong>.</p>
             </div>
-            <span class="row-note">Desde $4,900 MXN<br>50 % al iniciar, 50 % al aprobar</span>
+            <div class="row-badge">
+              <strong>Desde $4,900 MXN</strong>
+              <span>Pago único · 50 % inicio / 50 % al aprobar</span>
+            </div>
           </li>
-          <li>
+
+          <li class="reveal" style="--d:1">
             <span class="row-n">02</span>
-            <div>
-              <h3>Que te escriban por WhatsApp</h3>
-              <p>Un botón directo con el mensaje ya escrito: reservar, pedir o cotizar sin llamar ni llenar formularios largos.</p>
+            <div class="row-body">
+              <h3>Citas y pedidos directos a tu WhatsApp (0 % comisiones)</h3>
+              <p>Tus clientes ven precios reales y te envían el mensaje ya armado con lo que quieren reservar o pedir, sin crear cuentas ni perder el 25–30 % en plataformas de terceros.</p>
             </div>
-            <span class="row-note">Incluido en la página nueva</span>
+            <div class="row-badge">
+              <strong>Incluido en tu web</strong>
+              <span>Botón y mensaje prellenado a tu número</span>
+            </div>
           </li>
-          <li>
+
+          <li class="reveal" style="--d:2">
             <span class="row-n">03</span>
-            <div>
-              <h3>Rescatar un sitio caído o lento</h3>
-              <p>Si tu página no abre, tarda en cargar o se ve mal en celular, la reviso y te digo qué falló y cuánto cuesta arreglarlo.</p>
+            <div class="row-body">
+              <h3>Rescate de sitio caído, lento o desactualizado</h3>
+              <p>Si ya tienes página pero no abre, aparece con errores en Google, tarda en cargar en datos móviles o tiene teléfonos viejos, la audito y te doy precio cerrado para dejarla al día.</p>
             </div>
-            <span class="row-note">Se cotiza después de revisar</span>
+            <div class="row-badge">
+              <strong>Diagnóstico previo</strong>
+              <span>Se cotiza según lo que haya que reparar</span>
+            </div>
           </li>
         </ol>
-        <ol class="steps-mini" aria-label="Cómo trabajamos">
-          <li><strong>1. Llamada de 15 min</strong><span>Definimos qué vendes y precio cerrado.</span></li>
-          <li><strong>2. Avance en vivo</strong><span>Revisas tu página real en celular antes de publicar.</span></li>
-          <li><strong>3. Entrega completa</strong><span>Publicamos en tu dominio con accesos a tu nombre.</span></li>
+
+        <!-- Tabla comparativa de conversión B2B local -->
+        <div class="compare-box reveal">
+          <div class="compare-head">
+            <h3>Por qué tener tu sitio propio frente a depender solo de redes o marketplaces</h3>
+            <span>Comparativa real para PyMEs locales</span>
+          </div>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col" class="is-highlight">Tu sitio propio ($4,900 MXN pago único)</th>
+                  <th scope="col">Solo Instagram / Marketplaces / Constructores en renta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Búsquedas en Google</th>
+                  <td class="is-highlight">Sales cuando buscan tu servicio + Cancún con ficha y metadatos propios.</td>
+                  <td>Instagram y Facebook casi no posicionan servicios locales por zona en Google.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Comisiones por cliente</th>
+                  <td class="is-highlight"><strong>$0 MXN de comisión:</strong> el cliente te escribe directo a tu WhatsApp.</td>
+                  <td>15 % a 30 % por pedido o cargos por reserva nueva en apps externas.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Renta mensual de hosting</th>
+                  <td class="is-highlight"><strong>$0 MXN al mes</strong> en alojamiento estático rápido con SSL incluido.</td>
+                  <td>$400 a $1,200 MXN cada mes; si dejas de pagar, tu página desaparece.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Control y propiedad</th>
+                  <td class="is-highlight">Código limpio y dominio registrado 100 % a tu nombre.</td>
+                  <td>Quedas sujeto a cambios de algoritmo, bloqueos o plantillas cerradas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DOMINIO (+$500 MXN) Y COMPLEMENTOS OPCIONALES -->
+    <section id="extras" class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Precios transparentes · Cero costos sorpresa</p>
+            <h2 class="section-title">Dominio propio y complementos opcionales</h2>
+          </div>
+          <p class="section-sub">El paquete base de <strong>$4,900 MXN</strong> no te obliga a pagar cosas que ya tengas. Si ya cuentas con dominio lo conecto gratis; si no, yo me encargo de todo.</p>
+        </div>
+
+        <div class="addons-grid">
+          <!-- Extra principal destacado: Dominio +$500 MXN -->
+          <article class="addon-card addon-featured reveal" style="--d:0">
+            <div class="addon-top">
+              <span class="tag tag-real">Más solicitado</span>
+              <span class="addon-price">+$500 MXN</span>
+            </div>
+            <h3>Trámite y configuración de tu dominio propio (.com o .com.mx)</h3>
+            <p>Si todavía no tienes dominio, <strong>yo lo compro, configuro los registros DNS y el certificado SSL, y lo dejo registrado 100 % a tu nombre</strong> (incluye el primer año en dominios estándar <code>.com</code> o <code>.com.mx</code>). Si ya tienes uno comprado, conectarlo va incluido sin cargo extra.</p>
+            <button type="button" class="btn btn-ghost addon-toggle-btn" data-addon-trigger="dominio">
+              Sumar dominio (+$500 MXN) a mi cotización
+            </button>
+          </article>
+
+          <!-- Extra 2: Agenda / Comanda interactiva -->
+          <article class="addon-card reveal" style="--d:1">
+            <div class="addon-top">
+              <span class="tag tag-demo">Conversión</span>
+              <span class="addon-price">+$800 MXN</span>
+            </div>
+            <h3>Agenda de horarios o calculadora de pedido a WhatsApp</h3>
+            <p>Selector interactivo de servicios, extras, fecha/hora o carrito que calcula el estimado en vivo antes de mandar el mensaje a tu WhatsApp (como en las demos de uñas, buceo y taquería).</p>
+            <button type="button" class="btn btn-ghost addon-toggle-btn" data-addon-trigger="agenda">
+              Sumar agenda/calculadora (+$800 MXN)
+            </button>
+          </article>
+
+          <!-- Extra 3: Bilingüe ES/EN -->
+          <article class="addon-card reveal" style="--d:2">
+            <div class="addon-top">
+              <span class="tag tag-demo">Turismo Cancún</span>
+              <span class="addon-price">+$900 MXN</span>
+            </div>
+            <h3>Versión bilingüe Español / Inglés (ES / EN)</h3>
+            <p>Cambio de idioma instantáneo con precios en MXN/USD y metadatos para buscadores en inglés. Ideal para buceo, tours, clínicas dentales y restaurantes en zona turística.</p>
+            <button type="button" class="btn btn-ghost addon-toggle-btn" data-addon-trigger="bilingue">
+              Sumar versión ES/EN (+$900 MXN)
+            </button>
+          </article>
+
+          <!-- Extra 4: Google Maps + Correo -->
+          <article class="addon-card reveal" style="--d:3">
+            <div class="addon-top">
+              <span class="tag tag-demo">Presencia local</span>
+              <span class="addon-price">+$450 MXN</span>
+            </div>
+            <h3>Optimización de ficha Google Maps + enlace de correo</h3>
+            <p>Dejo tu perfil de Google Business alineado con tu nueva web (horarios, categoría, botón de sitio y WhatsApp) y configuro redirección o enlace a tu correo comercial.</p>
+            <button type="button" class="btn btn-ghost addon-toggle-btn" data-addon-trigger="maps">
+              Sumar Google Maps (+$450 MXN)
+            </button>
+          </article>
+        </div>
+
+        <p class="addons-footnote reveal">
+          <strong>¿Y si después quieres cambiar precios o fotos?</strong> No pagas iguala mensual obligatoria: cualquier actualización puntual posterior (cambiar lista de precios, promociones o galería) cuesta desde <strong>$350 MXN bajo demanda</strong>, solo cuando lo ocupes.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. BANDA AZUL BAHÍA: CÓMO TRABAJAMOS (ANTI-ESTAFA) -->
+    <section id="proceso" class="band band-navy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow eyebrow-light">Trato directo en Cancún · Cero riesgo</p>
+            <h2 class="section-title">Cómo trabajamos en 3 pasos</h2>
+          </div>
+          <p class="section-sub section-sub-light">Sin letras chiquitas ni pagos completos por adelantado: <strong>50 % al iniciar y 50 % únicamente cuando revises tu página funcionando en tu celular.</strong></p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step reveal" style="--d:0">
+            <span class="process-n">01</span>
+            <span class="process-kicker">Paso 1 · Día 1</span>
+            <h3>Plática de 15 min por WhatsApp o llamada</h3>
+            <p>Revisamos qué vendes, tus precios, fotos o logotipo, si ocupas que tramite tu dominio (+$500 MXN) y cerramos el presupuesto exacto por escrito.</p>
+          </li>
+          <li class="process-step reveal" style="--d:1">
+            <span class="process-n">02</span>
+            <span class="process-kicker">Paso 2 · Día 2</span>
+            <h3>Avance real en vivo para revisar en tu celular</h3>
+            <p>Te mando un enlace temporal real (no una imagen estática) para que pruebes botones, textos y flujo de WhatsApp, y ajustemos cualquier detalle.</p>
+          </li>
+          <li class="process-step reveal" style="--d:2">
+            <span class="process-n">03</span>
+            <span class="process-kicker">Paso 3 · 72 horas</span>
+            <h3>Publicación oficial y entrega de accesos</h3>
+            <p>Conectamos tu dominio con candado HTTPS, verificamos indexación para Google y te entrego todos los accesos a tu nombre.</p>
+          </li>
         </ol>
       </div>
     </section>
 
+    <!-- 5. CONTACTO DIRECTO + COTIZADOR INTERACTIVO A WHATSAPP -->
     <section id="contacto" class="contact">
       <div class="wrap contact-grid">
-        <div class="contact-copy">
-          <h2 class="section-title">Cuéntame qué necesita tu negocio</h2>
-          <p>Escribe tu mensaje aquí y ábrelo en WhatsApp o cópialo para enviarlo. Atiendo en Cancún y en todo México.</p>
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Contacto directo con quien construye tu sitio</p>
+          <h2 class="section-title">Arma tu cotización y envíala por WhatsApp</h2>
+          <p>Elige tu giro y los complementos que ocupes para ver un estimado al instante, o edita el mensaje libremente antes de abrir WhatsApp.</p>
+
           <dl class="contact-data">
-            <div><dt>WhatsApp y teléfono</dt><dd><a href="https://wa.me/529985330030" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a> · <a href="tel:+529985330030">998 533 0030</a></dd></div>
-            <div><dt>Ubicación</dt><dd>Cancún, Quintana Roo (presencial y remoto)</dd></div>
-            <div><dt>Proyecto real</dt><dd><a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">nkoit.com</a></dd></div>
-            <div><dt>Código</dt><dd><a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer">github.com/EliteSou1</a></dd></div>
+            <div>
+              <dt>WhatsApp y teléfono directo</dt>
+              <dd>
+                <a href="https://wa.me/529985330030" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+                <span aria-hidden="true"> · </span>
+                <a href="tel:+529985330030">998 533 0030</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Ubicación</dt>
+              <dd>Cancún, Quintana Roo (trato local y atención en todo México)</dd>
+            </div>
+            <div>
+              <dt>Proyecto corporativo en vivo</dt>
+              <dd><a href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">nkoit.com</a></dd>
+            </div>
+            <div>
+              <dt>Repositorio y código</dt>
+              <dd><a href="https://github.com/EliteSou1" target="_blank" rel="noopener noreferrer">github.com/EliteSou1</a></dd>
+            </div>
           </dl>
         </div>
 
-        <form id="contactForm" class="form" method="get" action="https://wa.me/529985330030" target="_blank" rel="noopener noreferrer">
-          <div class="field">
-            <label for="cNeed">¿En qué te puedo ayudar?</label>
-            <select id="cNeed">
-              <option>Página nueva para mi negocio</option>
-              <option>Arreglar mi página actual</option>
-              <option>Sistema o automatización</option>
-            </select>
+        <form id="contactForm" class="form reveal" method="get" action="https://wa.me/529985330030" target="_blank" rel="noopener noreferrer">
+          <!-- Chips rápidos por giro -->
+          <div class="quick-bar">
+            <span class="quick-label">Atajo rápido por giro (1 clic):</span>
+            <div class="quick-chips" role="group" aria-label="Seleccionar giro de negocio">
+              <button type="button" class="chip-btn" data-sector="Consultorio / Clínica" data-ref="">Consultorio / Clínica</button>
+              <button type="button" class="chip-btn" data-sector="Uñas / Estética" data-ref="Nails Nancy · Uñas">Uñas / Estética</button>
+              <button type="button" class="chip-btn" data-sector="Taquería / Restaurante" data-ref="Taquería">Taquería / Restaurante</button>
+              <button type="button" class="chip-btn" data-sector="Buceo / Tours" data-ref="Centro de buceo">Buceo / Tours</button>
+              <button type="button" class="chip-btn" data-sector="Taller / Servicios" data-ref="Taller de relojes">Taller / Servicios</button>
+            </div>
           </div>
+
           <div class="two">
             <div class="field">
-              <label for="cBusiness">Tu negocio</label>
-              <input id="cBusiness" type="text" maxlength="100" placeholder="Ej. Dental Caribe" autocomplete="organization">
+              <label for="cNeed">¿Qué necesitas?</label>
+              <select id="cNeed">
+                <option value="nueva">Página nueva ($4,900 MXN base)</option>
+                <option value="rescate">Arreglar / optimizar mi página actual</option>
+                <option value="sistema">Sistema o automatización a la medida</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cRef">Demo de referencia (opcional)</label>
+              <select id="cRef">
+                <option value="">Ninguna en específico</option>
+                <option value="Nails Nancy · Uñas">Estilo Nails Nancy · Uñas</option>
+                <option value="Centro de buceo">Estilo Centro de buceo</option>
+                <option value="Taquería">Estilo Taquería</option>
+                <option value="Taller de relojes">Estilo Taller de relojes</option>
+                <option value="NKO IT Consulting">Corporativo como NKO IT</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Selector de extras (activo cuando es Página nueva) -->
+          <fieldset id="addonsFieldset" class="addons-picker">
+            <legend>Complementos opcionales (marca si los ocupas)</legend>
+            <div class="addons-checks">
+              <label class="check-card">
+                <input type="checkbox" name="addon" value="dominio" data-price="500" data-label="trámite de dominio propio (+$500)">
+                <span>
+                  <strong>Tramitar mi dominio (.com / .com.mx)</strong>
+                  <small>+$500 MXN · 1er año y DNS a tu nombre</small>
+                </span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="addon" value="agenda" data-price="800" data-label="agenda o calculadora a WhatsApp (+$800)">
+                <span>
+                  <strong>Agenda o calculadora WhatsApp</strong>
+                  <small>+$800 MXN · Citas o pedido calculado</small>
+                </span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="addon" value="bilingue" data-price="900" data-label="versión bilingüe ES/EN (+$900)">
+                <span>
+                  <strong>Versión bilingüe ES / EN</strong>
+                  <small>+$900 MXN · Español e Inglés</small>
+                </span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="addon" value="maps" data-price="450" data-label="optimización Google Maps (+$450)">
+                <span>
+                  <strong>Ficha Google Maps + correo</strong>
+                  <small>+$450 MXN · Perfil local alineado</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="two">
+            <div class="field">
+              <label for="cBusiness">Nombre de tu negocio</label>
+              <input id="cBusiness" type="text" maxlength="100" placeholder="Ej. Clínica Dental Caribe" autocomplete="organization">
             </div>
             <div class="field">
               <label for="cName">Tu nombre</label>
-              <input id="cName" type="text" maxlength="80" placeholder="Ej. Carlos Gómez" autocomplete="name">
+              <input id="cName" type="text" maxlength="80" placeholder="Ej. Laura Gómez" autocomplete="name">
             </div>
           </div>
-          <div class="field">
-            <label for="cText">Mensaje</label>
-            <textarea id="cText" name="text" rows="4" maxlength="500" required>Hola Saúl, me interesa una página web para mi negocio en Cancún.</textarea>
+
+          <!-- Resumen en vivo de inversión -->
+          <div class="estimate-bar" aria-live="polite">
+            <div>
+              <span class="estimate-kicker">Estimado orientativo</span>
+              <strong id="estimateTotal">$4,900 MXN</strong>
+            </div>
+            <span id="estimateSplit" class="estimate-split">50 % al iniciar ($2,450) · 50 % al aprobar ($2,450)</span>
           </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="cText">Mensaje que se enviará a WhatsApp (puedes editarlo)</label>
+              <button type="button" id="btnResetText" class="reset-link" hidden>Restaurar texto automático</button>
+            </div>
+            <textarea id="cText" name="text" rows="3" maxlength="600" required>Hola Saúl, me interesa una página web nueva ($4,900 MXN base) para mi negocio en Cancún. ¿Podemos platicar?</textarea>
+          </div>
+
           <div class="form-actions">
-            <button type="submit" class="btn">Enviar por WhatsApp</button>
+            <button type="submit" class="btn">Enviar por WhatsApp <span class="arr" aria-hidden="true">→</span></button>
             <button type="button" id="btnCopy" class="btn btn-ghost">Copiar mensaje</button>
           </div>
           <p id="cFeedback" class="feedback" role="status" aria-live="polite"></p>
@@ -245,26 +613,46 @@
       </div>
     </section>
 
+    <!-- 6. PERFIL TÉCNICO BREVE AL FINAL -->
     <section id="tecnico" class="band tech">
       <div class="wrap">
-        <h2 class="section-title">Perfil técnico, en corto</h2>
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Respaldo de ingeniería</p>
+            <h2 class="section-title">Perfil técnico, en corto</h2>
+          </div>
+          <p class="section-sub">Si tu empresa crece y después necesitas conectar inventario, facturación, ERP o automatización, hablas con el mismo ingeniero.</p>
+        </div>
+
         <dl class="spec">
-          <div><dt>Backend y sistemas</dt><dd>Python, FastAPI, Odoo, PostgreSQL y SQLite. Automatización con Playwright e integraciones por API.</dd></div>
-          <div><dt>Frontend</dt><dd>HTML, CSS y JavaScript sin dependencias pesadas; Astro o Next.js cuando el proyecto lo pide.</dd></div>
-          <div><dt>Google y rendimiento</dt><dd>JSON-LD, canonical, sitemap, imágenes con dimensiones y Core Web Vitals (LCP, CLS, INP).</dd></div>
-          <div><dt>Accesibilidad</dt><dd>Contraste WCAG AA, uso con teclado y respeto a prefers-reduced-motion.</dd></div>
+          <div class="reveal" style="--d:0"><dt>Backend y sistemas</dt><dd>Python, FastAPI, Odoo ERP, PostgreSQL y SQLite. Automatización de procesos con Playwright e integraciones con APIs y webhooks.</dd></div>
+          <div class="reveal" style="--d:1"><dt>Frontend comercial</dt><dd>HTML, CSS y JavaScript limpios sin librerías infladas para máxima velocidad móvil; Next.js, TypeScript o Astro cuando la arquitectura lo requiere.</dd></div>
+          <div class="reveal" style="--d:2"><dt>Google y rendimiento</dt><dd>Datos estructurados JSON-LD LocalBusiness, canonical, sitemap, fuentes locales con swap y optimización real de Core Web Vitals (LCP, CLS, INP).</dd></div>
+          <div class="reveal" style="--d:3"><dt>Accesibilidad y calidad</dt><dd>Contraste verificado WCAG AA/AAA, navegación completa por teclado, formularios resilientes sin JS y respeto a prefers-reduced-motion.</dd></div>
         </dl>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <p><strong>Saúl Rendón</strong> · Desarrollo web en Cancún, Quintana Roo.</p>
-      <p>Las demos usan negocios de ejemplo. nkoit.com es un proyecto real en producción.</p>
+    <div class="wrap foot-in">
+      <div>
+        <p><strong>Saúl Rendón</strong> · Desarrollo web comercial y sistemas en Cancún, Quintana Roo.</p>
+        <p>nkoit.com es un proyecto corporativo real en producción; los otros cuatro sitios son demos comerciales funcionales.</p>
+      </div>
+      <a href="https://wa.me/529985330030" target="_blank" rel="noopener noreferrer" class="text-link">WhatsApp: 998 533 0030 →</a>
     </div>
   </footer>
 
-  <script src="portfolio.js?v=5" defer></script>
+  <!-- Barra flotante discreta en móvil para tener WhatsApp siempre alcanzable -->
+  <div class="mobile-dock" aria-label="Acceso rápido en móvil">
+    <div class="mobile-dock-copy">
+      <strong>Desde $4,900 MXN</strong>
+      <span>Dominio opcional +$500</span>
+    </div>
+    <a href="#contacto" class="btn mobile-dock-btn">Cotizar</a>
+  </div>
+
+  <script src="portfolio.js?v=6" defer></script>
 </body>
 </html>
