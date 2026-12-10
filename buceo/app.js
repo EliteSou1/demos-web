@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = ""; // shortcut: demo placeholder without client number; set 52998... on client handoff
+const WHATSAPP_PHONE = "529985330030"; // shortcut: demo placeholder without client number; set 52998... on client handoff
 
 const EXPERIENCES = [
   {
@@ -163,8 +163,8 @@ const I18N = {
     heroLead: "Salimos de Marina Zona Hotelera Km 8.5 con máximo 4 buzos por instructor, equipo Scubapro incluido y salidas diarias a MUSA, cenotes y Cozumel.",
     ctaBeginner: "Nunca he buceado",
     ctaCertified: "Ya estoy certificado",
-    trust1: "4.9 en Google (420+ reseñas)",
-    trust2: "Máximo 4 buzos por guía",
+    trust1: "Grupos pequeños con guía certificado",
+    trust2: "Equipo Scubapro incluido",
     trust3: "Reembolso 100% por clima",
     catTitle: "Elige tu salida o curso",
     catSub: "Tarifas directas de marina sin comisiones de agencias ni cobros sorpresa en muelle.",
@@ -181,10 +181,10 @@ const I18N = {
     story2Title: "Si es tu primera vez, empezamos en alberca tranquila",
     story2P1: "Para el programa Discover Scuba en MUSA dedicamos la mañana primero a explicar cómo respirar, compensar oídos y vaciar el visor en agua poco profunda hasta que te sientas cómodo.",
     story2P2: "Solo entramos al arrecife cuando tú das el visto bueno, acompañado siempre a distancia de brazo por tu instructor PADI.",
-    rev1Text: "\"Era nuestra primera vez buceando y tenía mucho miedo al regulador. Roberto nos dio calma en la alberca y en MUSA acabamos nadando junto a dos tortugas.\"",
-    rev1Meta: "Discover Scuba MUSA, Google 5/5",
-    rev2Text: "\"Los tanques ya estaban armados en la lancha bimotor cuando llegamos. En Cenote Dos Ojos entramos antes que todos los camiones turísticos.\"",
-    rev2Meta: "Cenote Dos Ojos, TripAdvisor 5/5",
+    prepTitle: "Briefing antes de entrar al agua",
+    prepDesc: "Revisa equipo, señales y recorrido con el guía.",
+    availabilityTitle: "Cupo por confirmar",
+    availabilityDesc: "Envía fecha y número de buzos para validar la salida.",
     locTitle: "Punto de encuentro y transparencia en muelle",
     locAddress: "Marina Zona Hotelera Km 8.5, Cancún, Quintana Roo. Salidas diarias 08:30 y 13:00 h.",
     locMapBtn: "Abrir en Google Maps",
@@ -247,8 +247,8 @@ const I18N = {
     heroLead: "Departing Hotel Zone Marina Km 8.5 with max 4 divers per instructor, Scubapro gear included, and daily trips to MUSA, cenotes, and Cozumel.",
     ctaBeginner: "Never dived before",
     ctaCertified: "Already certified",
-    trust1: "4.9 on Google (420+ reviews)",
-    trust2: "Max 4 divers per guide",
+    trust1: "Small groups with certified guides",
+    trust2: "Scubapro equipment included",
     trust3: "100% weather refund",
     catTitle: "Choose your dive trip or course",
     catSub: "Direct marina rates with zero OTA commissions and clear dock fee details upfront.",
@@ -265,10 +265,10 @@ const I18N = {
     story2Title: "If it is your first time, we start in a calm resort pool",
     story2P1: "On our Discover Scuba morning at MUSA, you practice breathing, ear equalizing, and mask clearing in waist-deep clear water at your own pace.",
     story2P2: "We head out to the shallow reef only once you feel completely relaxed, staying within arm's reach of your PADI instructor.",
-    rev1Text: "\"It was our first time diving and I was nervous about breathing underwater. Roberto walked us through pool skills calmly and we swam right beside two sea turtles at MUSA.\"",
-    rev1Meta: "Discover Scuba MUSA, Google 5/5",
-    rev2Text: "\"Our tanks were already rigged on the twin-engine boat when we walked onto the dock. At Cenote Dos Ojos we beat every tour bus.\"",
-    rev2Meta: "Cenote Dos Ojos, TripAdvisor 5/5",
+    prepTitle: "Briefing before entering the water",
+    prepDesc: "Review gear, hand signals, and the route with your guide.",
+    availabilityTitle: "Availability to confirm",
+    availabilityDesc: "Send your date and group size to check the departure.",
     locTitle: "Marina meeting point & transparent pricing",
     locAddress: "Hotel Zone Marina Km 8.5, Cancun, Mexico. Daily departures 08:30 and 13:00.",
     locMapBtn: "Open in Google Maps",
@@ -538,7 +538,7 @@ function updateDrawerTotals() {
   document.getElementById("bkBreakdown").innerHTML = lines.map((l) => `<div>${l}</div>`).join("");
   document.getElementById("bkTotalUsd").textContent = `$${totalUsd} USD`;
   document.getElementById("bkTotalMxn").textContent = `${currentLang === "es" ? "Aprox." : "Approx."} $${(totalUsd * 20).toLocaleString("es-MX")} MXN`;
-  bkWaBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildWhatsAppMessage(totalUsd))}`;
+  bkWaBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("[PRUEBA DE DEMO] " + buildWhatsAppMessage(totalUsd))}`;
 }
 
 function openDrawer(expId, triggerEl = null) {
@@ -654,3 +654,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+const depthValue=document.getElementById("depthValue");if(depthValue){let depthFrame=0;const updateDepth=()=>{depthFrame=0;const max=document.documentElement.scrollHeight-innerHeight;const depth=Math.min(30,Math.max(0,Math.round((scrollY/Math.max(1,max))*30)));depthValue.textContent=String(depth).padStart(2,"0")};addEventListener("scroll",()=>{if(!depthFrame)depthFrame=requestAnimationFrame(updateDepth)},{passive:true});updateDepth()}

@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = ""; // shortcut: demo placeholder without client number; set 52998... on client handoff
+const WHATSAPP_PHONE = "529985330030"; // shortcut: demo placeholder without client number; set 52998... on client handoff
 
 const MENU = [
   {
@@ -93,7 +93,7 @@ const MENU = [
 
 let activeCat = "all";
 let orderMode = "barra";
-const cart = new Map([["pastor", 3]]);
+const cart = new Map();
 
 const menuMount = document.getElementById("menuMount");
 const orderItemsEl = document.getElementById("orderItems");
@@ -279,7 +279,7 @@ function renderComanda(pulseTotal = false) {
   } else {
     btnSendOrder.classList.remove("is-disabled");
     btnSendOrder.setAttribute("aria-disabled", "false");
-    btnSendOrder.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildOrderMessage(total, count))}`;
+    btnSendOrder.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("[PRUEBA DE DEMO] " + buildOrderMessage(total, count))}`;
   }
 }
 
@@ -326,10 +326,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     try {
-      await navigator.clipboard.writeText(buildOrderMessage(total, count));
+      await navigator.clipboard.writeText("[PRUEBA DE DEMO] " + buildOrderMessage(total, count));
       orderFeedback.textContent = "Pedido copiado al portapapeles.";
     } catch {
       orderFeedback.textContent = "Usa Ctrl+C para copiar el pedido.";
     }
   });
 });
+
+const deliveryProgress=document.getElementById("deliveryProgress");const deliveryCopy=document.getElementById("deliveryCopy");if(deliveryProgress&&deliveryCopy){const updateDelivery=()=>{const raw=document.getElementById("topTotal")?.textContent||"$0";const total=Number(raw.replace(/[^0-9.]/g,""))||0;deliveryProgress.value=Math.min(total,380);deliveryCopy.textContent=total>=380?"¡Listo! Tu envío va por cuenta de la casa":"Te faltan $"+Math.max(0,380-total)+" MXN para envío gratis"};new MutationObserver(updateDelivery).observe(document.getElementById("topTotal"),{childList:true,subtree:true,characterData:true});updateDelivery()}

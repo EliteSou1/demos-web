@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = ""; // shortcut: demo placeholder without client number; set 52998... on client handoff
+const WHATSAPP_PHONE = "529985330030"; // shortcut: demo placeholder without client number; set 52998... on client handoff
 
 const SERVICES = [
   {
@@ -186,7 +186,7 @@ function buildWatchMessage() {
 }
 
 function updateWatchMessage() {
-  const msg = buildWatchMessage();
+  const msg = "[PRUEBA DE DEMO] " + buildWatchMessage();
   watchPreview.value = msg;
   btnSendWatch.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
 }
@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   watchPreview.addEventListener("input", () => {
-    btnSendWatch.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(watchPreview.value)}`;
+    btnSendWatch.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("[PRUEBA DE DEMO] " + watchPreview.value)}`;
   });
 
   document.getElementById("btnCopyWatch").addEventListener("click", async () => {
@@ -218,3 +218,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+const compareRange=document.getElementById("compareRange");compareRange?.addEventListener("input",()=>document.getElementById("compareAfter").style.clipPath=`inset(0 ${100-compareRange.value}% 0 0)`);

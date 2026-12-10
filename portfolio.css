@@ -600,6 +600,9 @@ h1 {
 .check-card span { display: grid; gap: 2px; }
 .check-card strong { font-size: 0.88rem; line-height: 1.25; }
 .check-card small { font-size: 0.78rem; color: var(--muted); }
+.style-picker { margin-block: 4px 6px; }
+.style-hint { color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+.style-checks .check-card { min-height: 68px; }
 
 /* Barra de estimado vivo */
 .estimate-bar {
@@ -759,3 +762,5 @@ html.js .reveal.is-in {
     transition-duration: 0.01ms !important;
   }
 }
+
+.demo-parts{display:block;margin-top:9px;color:#6f756a;font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1.5}.demo-card:nth-child(2) .demo-parts{color:#168190}.demo-card:nth-child(3) .demo-parts{color:#a23d2e}.demo-card:nth-child(4) .demo-parts{color:#a4762f}.demo-card:nth-child(5) .demo-parts{color:#79806b}.demo-card:nth-child(6) .demo-parts{color:#a57687}

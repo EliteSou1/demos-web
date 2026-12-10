@@ -16,11 +16,9 @@
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../shared/demo-bridge.css?v=2">
+<link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,10 +77,16 @@
         <a href="#ubicacion" data-i18n="navLocation">Ubicación</a>
         <a href="#preguntas" data-i18n="navFaq">Preguntas</a>
       </nav>
+      <details class="mobile-menu"><summary aria-label="Abrir navegación">Menú</summary><nav class="mobile-nav" aria-label="Navegación principal">
+        <a href="#experiencias" data-i18n="navExperiences">Experiencias</a>
+        <a href="#equipo" data-i18n="navTeam">Equipo y seguridad</a>
+        <a href="#ubicacion" data-i18n="navLocation">Ubicación</a>
+        <a href="#preguntas" data-i18n="navFaq">Preguntas</a>
+      </nav></details>
 
       <div class="header-actions">
         <a href="tel:+529980000000" class="phone-link">
-          <i class="ph ph-phone" aria-hidden="true"></i>
+          <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8h2.4l1.3 4-1.7 1.7a14 14 0 0 0 5.3 5.3l1.7-1.7 4 1.3v2.4a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5.2 6a2 2 0 0 1 2-2.2Z"/></svg>
           <span>998 000 0000</span>
         </a>
         <button type="button" id="langToggle" class="lang-btn" aria-label="Cambiar idioma / Switch language">
@@ -106,6 +110,8 @@
       >
       <div class="hero-scrim" aria-hidden="true"></div>
 
+      <aside class="depth-gauge" aria-label="Profundidad del recorrido"><span>PROFUNDIDAD</span><strong><b id="depthValue">00</b><small>m</small></strong><div class="depth-track" aria-hidden="true"><i></i></div><span class="depth-mark">— 30 m</span></aside>
+
       <div class="wrap hero-content">
         <div class="hero-copy">
           <span class="hero-kicker" data-i18n="heroKicker">PADI 5-Star Dive Center en Cancún</span>
@@ -124,8 +130,8 @@
           </div>
 
           <ul class="trust-strip" aria-label="Garantías del centro">
-            <li data-i18n="trust1">4.9 en Google (420+ reseñas)</li>
-            <li data-i18n="trust2">Máximo 4 buzos por guía</li>
+            <li data-i18n="trust1">Máximo 4 buzos por instructor</li>
+            <li data-i18n="trust2">Equipo incluido en cada salida</li>
             <li data-i18n="trust3">Reembolso 100% por clima</li>
           </ul>
         </div>
@@ -214,25 +220,9 @@
         </div>
 
         <div class="reviews-band">
-          <blockquote class="review-item">
-            <p data-i18n="rev1Text">
-              "Era nuestra primera vez buceando y tenía mucho miedo al regulador. Roberto nos dio calma en la alberca y en MUSA acabamos nadando junto a dos tortugas."
-            </p>
-            <footer>
-              <strong>Sofía y Andrés M.</strong>
-              <span data-i18n="rev1Meta">Discover Scuba MUSA, Google 5/5</span>
-            </footer>
-          </blockquote>
+          <div class="ops-note"><strong data-i18n="prepTitle">Briefing antes de entrar al agua</strong><p data-i18n="prepDesc">Revisa equipo, señales y recorrido con el guía.</p></div>
 
-          <blockquote class="review-item">
-            <p data-i18n="rev2Text">
-              "Los tanques ya estaban armados en la lancha bimotor cuando llegamos. En Cenote Dos Ojos entramos antes que todos los camiones turísticos."
-            </p>
-            <footer>
-              <strong>Daniel R.</strong>
-              <span data-i18n="rev2Meta">Cenote Dos Ojos, TripAdvisor 5/5</span>
-            </footer>
-          </blockquote>
+          <div class="ops-note"><strong data-i18n="availabilityTitle">Cupo por confirmar</strong><p data-i18n="availabilityDesc">Envía fecha y número de buzos para validar la salida.</p></div>
         </div>
       </div>
     </section>
@@ -243,7 +233,7 @@
         <div class="logistics-col">
           <h2 data-i18n="locTitle">Punto de encuentro y transparencia en muelle</h2>
           <p class="loc-address">
-            <i class="ph ph-map-pin" aria-hidden="true"></i>
+            <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
             <span data-i18n="locAddress">Marina Zona Hotelera Km 8.5, Cancún, Quintana Roo. Salidas diarias 08:30 y 13:00 h.</span>
           </p>
 
@@ -319,7 +309,7 @@
   <!-- Barra fija exclusiva móvil -->
   <div class="mobile-bar">
     <a href="tel:+529980000000" class="btn btn-outline">
-      <i class="ph ph-phone" aria-hidden="true"></i>
+      <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8h2.4l1.3 4-1.7 1.7a14 14 0 0 0 5.3 5.3l1.7-1.7 4 1.3v2.4a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5.2 6a2 2 0 0 1 2-2.2Z"/></svg>
       <span data-i18n="mobCall">Llamar</span>
     </a>
     <button type="button" id="mobileBookBtn" class="btn btn-coral" data-i18n="mobBook">Reservar salida</button>
@@ -341,7 +331,7 @@
         <p class="drawer-sub" data-i18n="drSub">Tarifa directa de marina sin intermediarios.</p>
       </div>
       <button type="button" id="closeDrawerBtn" class="close-btn" aria-label="Cerrar panel de reserva">
-        <i class="ph ph-x" aria-hidden="true"></i>
+        <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
 
@@ -422,7 +412,7 @@
 
       <div class="drawer-actions">
         <a id="bkWaBtn" href="#experiencias" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-full">
-          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+          <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.4a7.8 7.8 0 0 1-8 7.5 8.4 8.4 0 0 1-3.5-.8L4 19l1.2-3.7a7.2 7.2 0 0 1-1.2-3.9A7.8 7.8 0 0 1 12 3.9a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8 11.7h.1m3.8 0h.1m3.8 0h.1"/></svg>
           <span data-i18n="drWaBtn">Confirmar por WhatsApp</span>
         </a>
         <button type="button" id="bkCopyBtn" class="btn btn-outline btn-full" data-i18n="drCopyBtn">
@@ -436,6 +426,7 @@
     </form>
   </aside>
 
+  <script src="../shared/demo-bridge.js" data-demo-style="underwater-depth" data-demo-label="Profundímetro + cristal acuático" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

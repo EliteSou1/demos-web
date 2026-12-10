@@ -18,6 +18,8 @@ const addonsFieldset = document.getElementById("addonsFieldset");
 const estimateTotalEl = document.getElementById("estimateTotal");
 const estimateSplitEl = document.getElementById("estimateSplit");
 const addonCheckboxes = Array.from(document.querySelectorAll('input[name="addon"]'));
+const styleFieldset = document.getElementById("styleFieldset");
+const styleCheckboxes = Array.from(document.querySelectorAll('input[name="stylePiece"]'));
 const addonSectionButtons = Array.from(document.querySelectorAll("[data-addon-trigger]"));
 const sectorButtons = Array.from(document.querySelectorAll(".chip-btn"));
 
@@ -25,6 +27,20 @@ form.action = `https://wa.me/${WHATSAPP_PHONE}`;
 
 let manualEdit = false;
 let selectedSector = "";
+const legoCatalog = {
+  "thermal-ticket": { ref: "Taquería" },
+  "before-after": { ref: "Taller de relojes" },
+  "underwater-depth": { ref: "Centro de buceo" },
+  "glaze-booking": { ref: "Nails Nancy · Uñas" },
+  "liquid-glass-triaje": { ref: "Clínica Dental Alba" }
+};
+const requestedStyle = new URLSearchParams(window.location.search).get("lego");
+if (requestedStyle && legoCatalog[requestedStyle]) {
+  refEl.value = legoCatalog[requestedStyle].ref;
+  const selectedStyle = styleCheckboxes.find((checkbox) => checkbox.value === requestedStyle);
+  if (selectedStyle) selectedStyle.checked = true;
+  needEl.value = "nueva";
+}
 
 textEl.addEventListener("input", () => {
   manualEdit = textEl.value.trim().length > 0;
@@ -63,9 +79,13 @@ function syncQuote() {
   const mode = needEl.value;
   const isNewSite = mode === "nueva";
   addonsFieldset.hidden = !isNewSite;
+  styleFieldset.hidden = !isNewSite;
 
   const activeAddons = isNewSite
     ? addonCheckboxes.filter((cb) => cb.checked)
+    : [];
+  const activeStyles = isNewSite
+    ? styleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.getAttribute("data-label"))
     : [];
 
   let total = BASE_PRICE;
@@ -110,8 +130,9 @@ function syncQuote() {
       ? ` para mi negocio (${selectedSector})`
       : " para mi negocio en Cancún";
   const refPart = ref ? `, tomando como referencia "${ref}"` : "";
+  const stylePart = activeStyles.length ? `; quiero combinar estas piezas visuales e interactivas: ${activeStyles.join("; ")}` : "";
 
-  textEl.value = `${intro} ${needPhrase}${bizPart}${refPart}. ¿Podemos platicar por aquí?`;
+  textEl.value = `${intro} ${needPhrase}${bizPart}${refPart}${stylePart}. ¿Podemos platicar por aquí?`;
 }
 
 [needEl, refEl, bizEl, nameEl].forEach((el) => {
@@ -119,6 +140,13 @@ function syncQuote() {
   el.addEventListener("change", syncQuote);
 });
 addonCheckboxes.forEach((cb) => cb.addEventListener("change", syncQuote));
+styleCheckboxes.forEach((cb) => cb.addEventListener("change", () => {
+  if (cb.checked && styleCheckboxes.filter((option) => option.checked).length > 4) {
+    cb.checked = false;
+    feedbackEl.textContent = "Puedes combinar hasta cuatro piezas de diseño e interacción.";
+  }
+  syncQuote();
+}));
 
 // Botones de tarjetas de complementos (#extras -> marcan checkbox y actualizan cotizador)
 addonSectionButtons.forEach((btn) => {

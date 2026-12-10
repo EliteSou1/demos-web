@@ -1,3 +1,4 @@
+@font-face{font-family:'Plus Jakarta Sans';src:url('../fonts/plus-jakarta-sans-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Plus Jakarta Sans';src:url('../fonts/plus-jakarta-sans-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
 :root {
   --bg: #FFFFFF;
   --bg-soft: #F4F8FA;
@@ -1105,3 +1106,9 @@ section[id] {
     animation: none;
   }
 }
+
+.mobile-menu{display:none}.icon-fallback{font-style:normal;margin-right:6px}@media(max-width:960px){.main-nav{display:none!important}.mobile-menu{display:block;position:relative}.mobile-menu summary{list-style:none;padding:10px 14px;border:1px solid currentColor;border-radius:999px;cursor:pointer}.mobile-nav{display:grid!important;position:absolute;right:0;top:45px;min-width:210px;padding:12px;background:#f4f8fa;box-shadow:0 8px 24px #102a3830;z-index:20}.mobile-nav a{padding:10px}}
+
+.depth-gauge{position:fixed;right:22px;top:42%;z-index:25;display:grid;grid-template-columns:auto 16px;column-gap:8px;align-items:center;padding:12px 10px;background:#0d2935a8;color:#eafffb;border:1px solid #c7f5ee55;backdrop-filter:blur(12px) saturate(135%);border-radius:2px;font:8px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;writing-mode:horizontal-tb}.depth-gauge>span:first-child,.depth-mark{grid-column:1;white-space:nowrap}.depth-gauge strong{grid-column:1;grid-row:2;font:32px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.06em}.depth-gauge strong small{font-size:11px;margin-left:3px}.depth-track{grid-column:2;grid-row:1/4;height:100px;width:2px;background:#d7ffff55;position:relative}.depth-track i{position:absolute;top:0;left:-3px;width:8px;height:8px;background:#b5fff2;border-radius:50%;box-shadow:0 0 12px #a4fff5}.depth-mark{font-size:7px;opacity:.72}@media(max-width:640px){.depth-gauge{right:9px;top:auto;bottom:94px;transform:scale(.88);transform-origin:right bottom}}
+
+.icon-inline{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
