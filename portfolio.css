@@ -715,6 +715,7 @@ html.js .reveal.is-in {
     aspect-ratio: auto;
     min-height: 280px;
   }
+  .lead-shot img { object-position: left top; }
   .lead-body { padding: 13px 18px 14px; gap: 4px; }
   .lead-body h2 { font-size: 1.35rem; }
   .demos-grid { gap: 12px; }
