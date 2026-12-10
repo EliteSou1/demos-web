@@ -1,4 +1,70 @@
 (() => {
+  let scrollMotionObserver;
+  const addScrollMotion = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (!scrollMotionObserver) {
+      scrollMotionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('nn-entered');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    }
+    const sections = [...document.querySelectorAll('#contenido-principal > div > section:not(#inicio)')];
+    const cards = [...document.querySelectorAll('#lookbook article, #contenido-principal section article, #contenido-principal section a.group')];
+    [...new Set([...sections, ...cards])].forEach((element, index) => {
+      if (element.dataset.nnMotion) return;
+      element.dataset.nnMotion = 'ready';
+      element.classList.add('nn-scroll-enter');
+      element.style.setProperty('--nn-delay', `${(index % 4) * 90}ms`);
+      scrollMotionObserver.observe(element);
+    });
+  };
+  const addMobileLookbook = () => {
+    const lookbook = document.querySelector('#lookbook');
+    const gallery = lookbook?.querySelector(':scope > .grid');
+    if (!gallery || gallery.dataset.nnCarousel) return;
+    const cards = [...gallery.querySelectorAll(':scope > article')];
+    if (cards.length < 2) return;
+    gallery.dataset.nnCarousel = 'ready';
+    const controls = document.createElement('nav');
+    controls.className = 'nn-lookbook-controls';
+    controls.setAttribute('aria-label', 'Recorrer los diseños');
+    controls.innerHTML = `<span class="nn-lookbook-hint">DESLIZA PARA DESCUBRIR</span><div class="nn-lookbook-nav"><button type="button" data-step="-1" aria-label="Ver diseño anterior">←</button><div class="nn-lookbook-dots">${cards.map((_, index) => `<button type="button" data-look="${index}" aria-label="Ver diseño ${index + 1}" aria-current="${index === 0 ? 'true' : 'false'}"></button>`).join('')}</div><button type="button" data-step="1" aria-label="Ver siguiente diseño">→</button></div>`;
+    gallery.after(controls);
+    const dots = [...controls.querySelectorAll('[data-look]')];
+    const setActive = (index) => {
+      const active = Math.max(0, Math.min(cards.length - 1, index));
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === active)));
+      controls.dataset.active = String(active);
+    };
+    const goTo = (index) => {
+      const active = Math.max(0, Math.min(cards.length - 1, index));
+      gallery.scrollTo({ left: cards[active].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+      setActive(active);
+    };
+    controls.addEventListener('click', (event) => {
+      const dot = event.target.closest('[data-look]');
+      const step = event.target.closest('[data-step]');
+      if (dot) goTo(Number(dot.dataset.look));
+      if (step) goTo(Number(controls.dataset.active || 0) + Number(step.dataset.step));
+    });
+    let frame = 0;
+    gallery.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const offset = gallery.scrollLeft + cards[0].offsetLeft;
+        const active = cards.reduce((best, card, index) => Math.abs(card.offsetLeft - offset) < Math.abs(cards[best].offsetLeft - offset) ? index : best, 0);
+        setActive(active);
+      });
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => entries.forEach(({target, intersectionRatio}) => target.classList.toggle('nn-card-active', intersectionRatio > 0.72)), {root:gallery,threshold:[0,.72,1]});
+      cards.forEach((card) => observer.observe(card));
+    }
+  };
   const addSignature = () => {
     const hero = document.querySelector('#inicio');
     const frame = hero?.querySelector('.order-1');
@@ -52,7 +118,13 @@
   };
   const start = () => window.setTimeout(() => {
     addSignature();
-    const observer = new MutationObserver(addSignature);
+    addMobileLookbook();
+    addScrollMotion();
+    const observer = new MutationObserver(() => {
+      addSignature();
+      addMobileLookbook();
+      addScrollMotion();
+    });
     observer.observe(document.body, { childList: true, subtree: true });
   }, 180);
   if (document.readyState === 'complete') start();
