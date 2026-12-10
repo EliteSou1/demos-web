@@ -20,7 +20,7 @@
   <link rel="preload" href="fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="portfolio.css?v=6">
+  <link rel="stylesheet" href="portfolio.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,21 +48,7 @@
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <!-- Barra superior de especificaciones del estudio -->
-  <div class="ledger-strip" aria-label="Resumen de condiciones comerciales">
-    <div class="wrap ledger-strip-in">
-      <span>CANCÚN, QUINTANA ROO · ESTUDIO WEB COMERCIAL</span>
-      <div class="ledger-strip-meta">
-        <strong>DESDE $4,900 MXN</strong>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>DOMINIO OPCIONAL +$500 MXN</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span class="accent-text">ENTREGA EN 72 H (50 % / 50 %)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cabecera fija arquitectónica -->
+  <!-- Cabecera única limpia y fija -->
   <header class="top">
     <div class="wrap top-bar">
       <a href="#inicio" class="brand">
@@ -73,13 +59,12 @@
       <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#inicio">Sitios</a>
         <a href="#servicios">Qué incluye</a>
-        <a href="#extras">Extras (+$500)</a>
+        <a href="#extras">Dominio y extras</a>
         <a href="#proceso">Proceso</a>
-        <a href="#contacto">Cotizar</a>
         <a href="#tecnico">Perfil técnico</a>
       </nav>
 
-      <a href="#contacto" class="btn top-cta">Cotizar proyecto</a>
+      <a href="#contacto" class="btn top-cta">Cotizar</a>
 
       <details class="menu">
         <summary aria-label="Abrir menú de navegación">Menú</summary>
@@ -96,183 +81,129 @@
   </header>
 
   <main id="contenido">
-    <!-- 1. HERO + MESA DE TRABAJO INTERACTIVA -->
-    <section id="inicio" class="hero stone-grid">
+    <!-- 1. HERO EDITORIAL LIMPIO + VITRINA DE 5 SITIOS -->
+    <section id="inicio" class="hero">
       <div class="wrap">
         <div class="hero-head">
-          <div class="hero-title-col">
-            <p class="eyebrow">Desarrollo web directo · Sin agencias intermediarias</p>
-            <h1>Sitios web para negocios <em>de Cancún</em></h1>
+          <div class="hero-title-group">
+            <h1>Páginas web para negocios de Cancún</h1>
+            <p class="hero-lead">Abre cualquiera y mírala funcionando: <strong>1 proyecto real en producción</strong> y <strong>4 demos comerciales</strong> listas para adaptar a tu giro.</p>
           </div>
-          <div class="hero-copy-col">
-            <p>Abre cualquiera y pruébalo funcionando: <strong>1 sitio corporativo real en producción</strong> y <strong>4 demos comerciales</strong> pensadas para convertir visitas de Google en citas y pedidos por WhatsApp.</p>
-            <div class="hero-inline-actions">
-              <a href="#contacto" class="btn">Cotizar por WhatsApp <span class="arr" aria-hidden="true">→</span></a>
-              <a href="#extras" class="text-link">Ver paquete $4,900 + dominio ($500)</a>
-            </div>
-          </div>
+          <ul class="hero-facts" aria-label="Condiciones principales">
+            <li><strong>Desde $4,900 MXN</strong><span>Pago único · Sin renta de hosting</span></li>
+            <li><strong>Entrega en 72 h</strong><span>50 % al iniciar · 50 % al aprobar</span></li>
+          </ul>
         </div>
 
-        <!-- Mesa de trabajo: visor 16:10 a la izquierda + índice de 5 proyectos a la derecha -->
-        <div class="workbench" aria-label="Vitrina interactiva de sitios web">
-          <!-- Visor principal (Proyecto activo, siempre visible en HTML para LCP inmediato) -->
-          <article class="stage" id="liveStage" aria-live="polite">
-            <div class="stage-bar">
-              <div class="stage-url-wrap">
-                <span class="stage-square" aria-hidden="true"></span>
-                <span id="stageUrl" class="stage-url">nkoit.com</span>
-              </div>
-              <span id="stageBadge" class="tag tag-real">Proyecto real en producción</span>
-            </div>
-
-            <a id="stageViewportLink" class="stage-viewport" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir sitio activo en vivo: NKO IT Consulting">
-              <figure class="shot stage-shot">
+        <div class="showcase" aria-label="Proyectos y demos funcionando">
+          <!-- Proyecto real protagonista (columna izquierda en escritorio, tarjeta grande arriba en móvil) -->
+          <article class="work-lead-card" style="--i:0">
+            <a class="work-lead-link" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer">
+              <figure class="shot lead-shot">
                 <img
-                  id="stageImg"
                   src="img/preview-nkoit-1280.jpg"
                   srcset="img/preview-nkoit-480.jpg 480w, img/preview-nkoit-1280.jpg 1280w"
-                  sizes="(min-width: 960px) 680px, calc(100vw - 40px)"
+                  sizes="(min-width: 960px) 620px, calc(100vw - 40px)"
                   width="1280"
                   height="800"
                   alt="Captura real de nkoit.com, sitio corporativo de NKO IT Consulting"
                   fetchpriority="high"
                 >
-                <!-- Capa arquitectónica: se traza una sola vez sobre la captura sin ocultar el LCP -->
-                <span class="plan" id="stagePlan" aria-hidden="true">
-                  <i></i><i></i><i></i><i></i><i></i>
-                </span>
-                <span class="shutter" id="stageShutter" aria-hidden="true"></span>
+                <span class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
               </figure>
-            </a>
-
-            <div class="stage-foot">
-              <div class="stage-info">
-                <div class="stage-title-row">
-                  <h2 id="stageTitle">NKO IT Consulting</h2>
-                  <span id="stagePrice" class="stage-price">Producción real</span>
+              <div class="lead-body">
+                <div class="lead-meta-top">
+                  <span class="tag tag-real">Proyecto real en producción</span>
+                  <span class="work-domain">nkoit.com ↗</span>
                 </div>
-                <p id="stageDesc">Sitio corporativo B2B en producción, desarrollado junto con mi socio en NKO IT.</p>
-                <ul id="stageChips" class="chip-list" aria-label="Características del sitio mostrado">
-                  <li>Arquitectura a medida</li>
-                  <li>SEO técnico</li>
-                  <li>Carga inmediata</li>
-                </ul>
+                <h2>NKO IT Consulting</h2>
+                <p>Sitio corporativo B2B en operación real, desarrollado junto con mi socio en NKO IT.</p>
               </div>
-              <div class="stage-actions">
-                <a id="stageOpenBtn" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" class="btn">
-                  <span id="stageOpenLabel">Abrir nkoit.com</span> <span class="arr" aria-hidden="true">↗</span>
-                </a>
-                <button type="button" id="stageQuoteBtn" class="btn btn-ghost" data-quote-ref="NKO IT Consulting">
-                  Cotizar algo similar
-                </button>
-              </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Índice lateral en escritorio / Lista vertical debajo en móvil (nunca 2x2 en móvil) -->
-          <div class="project-index">
-            <div class="index-bar">
-              <span>ÍNDICE DE SITIOS (TOCA PARA PREVISUALIZAR O ABRIR)</span>
-              <strong>05</strong>
-            </div>
-
-            <ol class="index-list">
-              <!-- 00: NKO IT -->
-              <li class="index-row is-active" data-project-row="nko" style="--i:0">
-                <div class="index-select" role="button" tabindex="0" aria-pressed="true" data-select-project="nko">
-                  <span class="index-num">00</span>
-                  <figure class="shot index-thumb">
-                    <img src="img/preview-nkoit-480.jpg" srcset="img/preview-nkoit-480.jpg 480w, img/preview-nkoit-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura NKO IT Consulting">
-                  </figure>
-                  <div class="index-meta">
-                    <div class="index-top">
-                      <h3>NKO IT Consulting</h3>
-                      <span class="mini-tag mini-tag-real">Proyecto real</span>
-                    </div>
-                    <p>Consultoría TI en producción real.</p>
+          <!-- 4 demos comerciales (cuadrícula 2x2 alineada al alto exacto en escritorio; lista vertical compacta en móvil) -->
+          <div class="demos-grid">
+            <article class="demo-card" style="--i:1">
+              <a class="demo-card-link" href="nails-nancy/">
+                <figure class="shot demo-shot">
+                  <img src="img/preview-nails-nancy-480.jpg" srcset="img/preview-nails-nancy-480.jpg 480w, img/preview-nails-nancy-1280.jpg 1280w" sizes="(min-width: 960px) 260px, 112px" width="1280" height="800" alt="Captura de la demo Nails Nancy, estudio de uñas">
+                  <span class="plan" aria-hidden="true"><i></i><i></i><i></i></span>
+                </figure>
+                <div class="demo-body">
+                  <span class="demo-kicker">Demo · Estudio de uñas</span>
+                  <h2>Nails Nancy</h2>
+                  <p>Lookbook y agenda por WhatsApp.</p>
+                  <div class="demo-foot">
+                    <strong>Desde $4,900</strong>
+                    <span class="demo-go">Abrir demo →</span>
                   </div>
                 </div>
-                <a class="index-open" href="https://nkoit.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir nkoit.com en nueva pestaña">Abrir ↗</a>
-              </li>
+              </a>
+            </article>
 
-              <!-- 01: Nails Nancy -->
-              <li class="index-row" data-project-row="nails" style="--i:1">
-                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="nails">
-                  <span class="index-num">01</span>
-                  <figure class="shot index-thumb">
-                    <img src="img/preview-nails-nancy-480.jpg" srcset="img/preview-nails-nancy-480.jpg 480w, img/preview-nails-nancy-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Nails Nancy">
-                  </figure>
-                  <div class="index-meta">
-                    <div class="index-top">
-                      <h3>Nails Nancy · Uñas</h3>
-                      <span class="mini-tag">Demo · $4,900</span>
-                    </div>
-                    <p>Lookbook, menú modular y agenda a WhatsApp.</p>
+            <article class="demo-card" style="--i:2">
+              <a class="demo-card-link" href="buceo/">
+                <figure class="shot demo-shot">
+                  <img src="img/preview-buceo-480.jpg" srcset="img/preview-buceo-480.jpg 480w, img/preview-buceo-1280.jpg 1280w" sizes="(min-width: 960px) 260px, 112px" width="1280" height="800" alt="Captura de la demo Centro de buceo">
+                  <span class="plan" aria-hidden="true"><i></i><i></i><i></i></span>
+                </figure>
+                <div class="demo-body">
+                  <span class="demo-kicker">Demo · Turismo y tours</span>
+                  <h2>Centro de buceo</h2>
+                  <p>Salidas por nivel y pase a WhatsApp.</p>
+                  <div class="demo-foot">
+                    <strong>Desde $4,900</strong>
+                    <span class="demo-go">Abrir demo →</span>
                   </div>
                 </div>
-                <a class="index-open" href="nails-nancy/" aria-label="Abrir demo Nails Nancy">Abrir →</a>
-              </li>
+              </a>
+            </article>
 
-              <!-- 02: Buceo -->
-              <li class="index-row" data-project-row="buceo" style="--i:2">
-                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="buceo">
-                  <span class="index-num">02</span>
-                  <figure class="shot index-thumb">
-                    <img src="img/preview-buceo-480.jpg" srcset="img/preview-buceo-480.jpg 480w, img/preview-buceo-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Centro de buceo">
-                  </figure>
-                  <div class="index-meta">
-                    <div class="index-top">
-                      <h3>Centro de buceo</h3>
-                      <span class="mini-tag">Demo · $4,900</span>
-                    </div>
-                    <p>Inmersiones por nivel y pase a WhatsApp.</p>
+            <article class="demo-card" style="--i:3">
+              <a class="demo-card-link" href="taqueria/">
+                <figure class="shot demo-shot">
+                  <img src="img/preview-taqueria-480.jpg" srcset="img/preview-taqueria-480.jpg 480w, img/preview-taqueria-1280.jpg 1280w" sizes="(min-width: 960px) 260px, 112px" width="1280" height="800" alt="Captura de la demo Taquería">
+                  <span class="plan" aria-hidden="true"><i></i><i></i><i></i></span>
+                </figure>
+                <div class="demo-body">
+                  <span class="demo-kicker">Demo · Restaurante</span>
+                  <h2>Taquería</h2>
+                  <p>Menú vivo y pedidos sin comisiones.</p>
+                  <div class="demo-foot">
+                    <strong>Desde $4,900</strong>
+                    <span class="demo-go">Abrir demo →</span>
                   </div>
                 </div>
-                <a class="index-open" href="buceo/" aria-label="Abrir demo Centro de buceo">Abrir →</a>
-              </li>
+              </a>
+            </article>
 
-              <!-- 03: Taquería -->
-              <li class="index-row" data-project-row="taqueria" style="--i:3">
-                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="taqueria">
-                  <span class="index-num">03</span>
-                  <figure class="shot index-thumb">
-                    <img src="img/preview-taqueria-480.jpg" srcset="img/preview-taqueria-480.jpg 480w, img/preview-taqueria-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Taquería">
-                  </figure>
-                  <div class="index-meta">
-                    <div class="index-top">
-                      <h3>Taquería</h3>
-                      <span class="mini-tag">Demo · $4,900</span>
-                    </div>
-                    <p>Menú con precios netos y comanda sin apps.</p>
+            <article class="demo-card" style="--i:4">
+              <a class="demo-card-link" href="taller-relojes/">
+                <figure class="shot demo-shot">
+                  <img src="img/preview-taller-480.jpg" srcset="img/preview-taller-480.jpg 480w, img/preview-taller-1280.jpg 1280w" sizes="(min-width: 960px) 260px, 112px" width="1280" height="800" alt="Captura de la demo Taller de relojes">
+                  <span class="plan" aria-hidden="true"><i></i><i></i><i></i></span>
+                </figure>
+                <div class="demo-body">
+                  <span class="demo-kicker">Demo · Servicio técnico</span>
+                  <h2>Taller de relojes</h2>
+                  <p>Tarifario y diagnóstico directo.</p>
+                  <div class="demo-foot">
+                    <strong>Desde $4,900</strong>
+                    <span class="demo-go">Abrir demo →</span>
                   </div>
                 </div>
-                <a class="index-open" href="taqueria/" aria-label="Abrir demo Taquería">Abrir →</a>
-              </li>
-
-              <!-- 04: Taller de relojes -->
-              <li class="index-row" data-project-row="taller" style="--i:4">
-                <div class="index-select" role="button" tabindex="0" aria-pressed="false" data-select-project="taller">
-                  <span class="index-num">04</span>
-                  <figure class="shot index-thumb">
-                    <img src="img/preview-taller-480.jpg" srcset="img/preview-taller-480.jpg 480w, img/preview-taller-1280.jpg 1280w" sizes="112px" width="1280" height="800" alt="Miniatura demo Taller de relojes">
-                  </figure>
-                  <div class="index-meta">
-                    <div class="index-top">
-                      <h3>Taller de relojes</h3>
-                      <span class="mini-tag">Demo · $4,900</span>
-                    </div>
-                    <p>Servicios técnicos y solicitud de diagnóstico.</p>
-                  </div>
-                </div>
-                <a class="index-open" href="taller-relojes/" aria-label="Abrir demo Taller de relojes">Abrir →</a>
-              </li>
-            </ol>
-
-            <div class="index-foot">
-              <span>Sin plantillas clonadas: cada giro tiene estructura propia.</span>
-              <a href="#contacto" class="text-link">Pedir propuesta →</a>
-            </div>
+              </a>
+            </article>
           </div>
+        </div>
+
+        <div class="hero-bar">
+          <div class="hero-bar-actions">
+            <a href="#contacto" class="btn">Cotizar por WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+            <a href="#extras" class="btn btn-ghost">Dominio propio (+$500) y extras</a>
+          </div>
+          <p class="hero-bar-note">Si aún no tienes dominio <code>.com</code> o <code>.com.mx</code>, lo tramito y configuro a tu nombre por <strong>+$500 MXN</strong>.</p>
         </div>
       </div>
     </section>
@@ -653,6 +584,6 @@
     <a href="#contacto" class="btn mobile-dock-btn">Cotizar</a>
   </div>
 
-  <script src="portfolio.js?v=6" defer></script>
+  <script src="portfolio.js?v=7" defer></script>
 </body>
 </html>

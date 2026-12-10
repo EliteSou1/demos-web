@@ -1,185 +1,11 @@
 const WHATSAPP_PHONE = "529985330030";
 const BASE_PRICE = 4900;
 
-const PROJECTS = {
-  nko: {
-    isReal: true,
-    url: "nkoit.com",
-    badge: "Proyecto real en producción",
-    badgeClass: "tag tag-real",
-    title: "NKO IT Consulting",
-    price: "Producción real",
-    desc: "Sitio corporativo B2B en producción, desarrollado junto con mi socio en NKO IT.",
-    img1280: "img/preview-nkoit-1280.jpg",
-    img480: "img/preview-nkoit-480.jpg",
-    alt: "Captura real de nkoit.com, sitio corporativo de NKO IT Consulting",
-    href: "https://nkoit.com/",
-    external: true,
-    openLabel: "Abrir nkoit.com",
-    quoteRef: "NKO IT Consulting",
-    chips: ["Arquitectura a medida", "SEO técnico", "Carga inmediata"]
-  },
-  nails: {
-    isReal: false,
-    url: "demos-web/nails-nancy",
-    badge: "Demo comercial · Estudio de uñas",
-    badgeClass: "tag tag-demo",
-    title: "Nails Nancy · Uñas",
-    price: "Desde $4,900 MXN",
-    desc: "Lookbook editorial, menú modular con precios/duración y agenda directa a WhatsApp.",
-    img1280: "img/preview-nails-nancy-1280.jpg",
-    img480: "img/preview-nails-nancy-480.jpg",
-    alt: "Captura real de la demo Nails Nancy, estudio de uñas",
-    href: "nails-nancy/",
-    external: false,
-    openLabel: "Abrir demo en vivo",
-    quoteRef: "Nails Nancy · Uñas",
-    chips: ["Lookbook interactivo", "Citas sin login", "WhatsApp prellenado"]
-  },
-  buceo: {
-    isReal: false,
-    url: "demos-web/buceo",
-    badge: "Demo comercial · Turismo y buceo",
-    badgeClass: "tag tag-demo",
-    title: "Centro de buceo",
-    price: "Desde $4,900 MXN",
-    desc: "Salidas filtradas por profundidad/certificación y configurador de pase a WhatsApp.",
-    img1280: "img/preview-buceo-1280.jpg",
-    img480: "img/preview-buceo-480.jpg",
-    alt: "Captura real de la demo de centro de buceo en Cancún",
-    href: "buceo/",
-    external: false,
-    openLabel: "Abrir demo en vivo",
-    quoteRef: "Centro de buceo",
-    chips: ["Selector ES / EN", "Filtro por nivel", "0 % comisión agencias"]
-  },
-  taqueria: {
-    isReal: false,
-    url: "demos-web/taqueria",
-    badge: "Demo comercial · Restaurante",
-    badgeClass: "tag tag-demo",
-    title: "Taquería",
-    price: "Desde $4,900 MXN",
-    desc: "Menú vivo con precios netos y comanda calculada directo a WhatsApp sin pagar 30 % a apps.",
-    img1280: "img/preview-taqueria-1280.jpg",
-    img480: "img/preview-taqueria-480.jpg",
-    alt: "Captura real de la demo de taquería en Cancún",
-    href: "taqueria/",
-    external: false,
-    openLabel: "Abrir demo en vivo",
-    quoteRef: "Taquería",
-    chips: ["Comanda rápida", "Sin comisión de apps", "Móvil primero"]
-  },
-  taller: {
-    isReal: false,
-    url: "demos-web/taller-relojes",
-    badge: "Demo comercial · Servicio técnico",
-    badgeClass: "tag tag-demo",
-    title: "Taller de relojes",
-    price: "Desde $4,900 MXN",
-    desc: "Catálogo claro de reparaciones, garantías y solicitud inmediata de diagnóstico por WhatsApp.",
-    img1280: "img/preview-taller-1280.jpg",
-    img480: "img/preview-taller-480.jpg",
-    alt: "Captura real de la demo de taller de relojería",
-    href: "taller-relojes/",
-    external: false,
-    openLabel: "Abrir demo en vivo",
-    quoteRef: "Taller de relojes",
-    chips: ["Tarifario transparente", "Solicitud diagnóstico", "Confianza local"]
-  }
-};
-
 function formatMXN(amount) {
   return "$" + amount.toLocaleString("es-MX") + " MXN";
 }
 
-// 1. MESA DE TRABAJO INTERACTIVA (Visor 16:10 + Índice 00..04)
-const stageUrl = document.getElementById("stageUrl");
-const stageBadge = document.getElementById("stageBadge");
-const stageViewportLink = document.getElementById("stageViewportLink");
-const stageImg = document.getElementById("stageImg");
-const stageShutter = document.getElementById("stageShutter");
-const stageTitle = document.getElementById("stageTitle");
-const stagePrice = document.getElementById("stagePrice");
-const stageDesc = document.getElementById("stageDesc");
-const stageChips = document.getElementById("stageChips");
-const stageOpenBtn = document.getElementById("stageOpenBtn");
-const stageOpenLabel = document.getElementById("stageOpenLabel");
-const stageQuoteBtn = document.getElementById("stageQuoteBtn");
-
-let currentProjectKey = "nko";
-
-function selectProject(key) {
-  const proj = PROJECTS[key];
-  if (!proj || key === currentProjectKey) return;
-  currentProjectKey = key;
-
-  if (stageShutter) {
-    stageShutter.classList.remove("is-switching");
-    void stageShutter.offsetWidth;
-    stageShutter.classList.add("is-switching");
-  }
-
-  stageUrl.textContent = proj.url;
-  stageBadge.textContent = proj.badge;
-  stageBadge.className = proj.badgeClass;
-  stageTitle.textContent = proj.title;
-  stagePrice.textContent = proj.price;
-  stageDesc.textContent = proj.desc;
-
-  stageImg.src = proj.img1280;
-  stageImg.srcset = `${proj.img480} 480w, ${proj.img1280} 1280w`;
-  stageImg.alt = proj.alt;
-
-  stageChips.innerHTML = "";
-  proj.chips.forEach((chipText) => {
-    const li = document.createElement("li");
-    li.textContent = chipText;
-    stageChips.appendChild(li);
-  });
-
-  [stageViewportLink, stageOpenBtn].forEach((anchor) => {
-    anchor.href = proj.href;
-    if (proj.external) {
-      anchor.setAttribute("target", "_blank");
-      anchor.setAttribute("rel", "noopener noreferrer");
-    } else {
-      anchor.removeAttribute("target");
-      anchor.removeAttribute("rel");
-    }
-  });
-  stageViewportLink.setAttribute("aria-label", `Abrir sitio activo en vivo: ${proj.title}`);
-  stageOpenLabel.textContent = proj.openLabel;
-  const arrEl = stageOpenBtn.querySelector(".arr");
-  if (arrEl) arrEl.textContent = proj.external ? "↗" : "→";
-  stageQuoteBtn.setAttribute("data-quote-ref", proj.quoteRef);
-
-  document.querySelectorAll("[data-project-row]").forEach((row) => {
-    const isMatch = row.getAttribute("data-project-row") === key;
-    row.classList.toggle("is-active", isMatch);
-    const trigger = row.querySelector("[data-select-project]");
-    if (trigger) trigger.setAttribute("aria-pressed", isMatch ? "true" : "false");
-  });
-}
-
-document.querySelectorAll("[data-select-project]").forEach((trigger) => {
-  const key = trigger.getAttribute("data-select-project");
-  trigger.addEventListener("click", () => {
-    selectProject(key);
-    if (window.innerWidth < 960) {
-      const stageEl = document.getElementById("liveStage");
-      if (stageEl) stageEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  });
-  trigger.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      selectProject(key);
-    }
-  });
-});
-
-// 2. COTIZADOR INTERACTIVO + ESTIMADO EN VIVO + EXTRAS (+$500 DOMINIO, ETC.)
+// 1. COTIZADOR INTERACTIVO + ESTIMADO EN VIVO + EXTRAS (+$500 DOMINIO, ETC.)
 const form = document.getElementById("contactForm");
 const needEl = document.getElementById("cNeed");
 const refEl = document.getElementById("cRef");
@@ -294,18 +120,7 @@ function syncQuote() {
 });
 addonCheckboxes.forEach((cb) => cb.addEventListener("change", syncQuote));
 
-// Botón "Cotizar algo similar" en el visor principal
-stageQuoteBtn.addEventListener("click", () => {
-  const quoteRef = stageQuoteBtn.getAttribute("data-quote-ref") || "";
-  needEl.value = "nueva";
-  refEl.value = quoteRef;
-  manualEdit = false;
-  resetTextBtn.hidden = true;
-  syncQuote();
-  document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
-});
-
-// Botones de tarjetas de complementos (#extras -> marcan checkbox y bajan o actualizan)
+// Botones de tarjetas de complementos (#extras -> marcan checkbox y actualizan cotizador)
 addonSectionButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const addonKey = btn.getAttribute("data-addon-trigger");
@@ -354,7 +169,7 @@ document.getElementById("btnCopy").addEventListener("click", async () => {
   }
 });
 
-// 3. MENÚ MÓVIL (<details> funciona sin JS; cerramos al navegar o con Escape)
+// 2. MENÚ MÓVIL (<details> funciona sin JS; cerramos al navegar o con Escape)
 const menu = document.querySelector(".menu");
 if (menu) {
   menu.addEventListener("click", (e) => {
@@ -369,7 +184,7 @@ if (menu) {
   });
 }
 
-// 4. REVELADO ARQUITECTÓNICO AL HACER SCROLL + OCULTAR DOCK MÓVIL EN CONTACTO
+// 3. REVELADO ARQUITECTÓNICO AL HACER SCROLL + DOCK MÓVIL INTELIGENTE
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealItems = document.querySelectorAll(".reveal");
 
