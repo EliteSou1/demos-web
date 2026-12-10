@@ -60,15 +60,15 @@ function syncAddonButtonsUI() {
     const checked = Boolean(box && box.checked);
     btn.classList.toggle("is-selected", checked);
     const defaultLabels = {
-      dominio: "Sumar dominio (+$500 MXN) a mi cotización",
-      agenda: "Sumar agenda/calculadora (+$800 MXN)",
-      bilingue: "Sumar versión ES/EN (+$900 MXN)",
-      maps: "Sumar Google Maps (+$450 MXN)"
+      dominio: "Agregar dirección web (+$500 MXN) a mi cotización",
+      agenda: "Agregar agenda o pedido calculado (+$800 MXN)",
+      bilingue: "Sumar página en español e inglés (+$900 MXN)",
+      maps: "Sumar actualización de Google Maps (+$450 MXN)"
     };
     const activeLabels = {
-      dominio: "Dominio (+$500 MXN) agregado ✓",
-      agenda: "Agenda/calculadora (+$800 MXN) agregada ✓",
-      bilingue: "Versión ES/EN (+$900 MXN) agregada ✓",
+      dominio: "Dirección web (+$500 MXN) agregada ✓",
+      agenda: "Agenda o pedido calculado (+$800 MXN) agregado ✓",
+      bilingue: "Página en español e inglés (+$900 MXN) agregada ✓",
       maps: "Google Maps (+$450 MXN) agregado ✓"
     };
     btn.textContent = checked ? activeLabels[addonKey] : defaultLabels[addonKey];
@@ -102,7 +102,7 @@ function syncQuote() {
     estimateSplitEl.textContent = "Reviso tu sitio actual y te doy precio cerrado antes de mover nada";
   } else {
     estimateTotalEl.textContent = "Cotización a medida";
-    estimateSplitEl.textContent = "Definimos alcance técnico en una llamada de 15 minutos";
+    estimateSplitEl.textContent = "Platicamos 15 minutos para entender lo que necesitas y darte un precio claro.";
   }
 
   syncAddonButtonsUI();
@@ -119,9 +119,9 @@ function syncQuote() {
     const extrasList = activeAddons.map((cb) => cb.getAttribute("data-label")).join(", ");
     needPhrase = `Me interesa una página web nueva${extrasList ? ` con ${extrasList}` : ""} (estimado ${formatMXN(total)})`;
   } else if (mode === "rescate") {
-    needPhrase = "Necesito revisar y rescatar/optimizar mi página web actual";
+    needPhrase = "Quiero poner al día mi página web actual";
   } else {
-    needPhrase = "Me interesa cotizar un sistema o automatización a la medida";
+    needPhrase = "Me interesa una herramienta para organizar mejor mi negocio";
   }
 
   const bizPart = biz
@@ -130,7 +130,7 @@ function syncQuote() {
       ? ` para mi negocio (${selectedSector})`
       : " para mi negocio en Cancún";
   const refPart = ref ? `, tomando como referencia "${ref}"` : "";
-  const stylePart = activeStyles.length ? `; quiero combinar estas piezas visuales e interactivas: ${activeStyles.join("; ")}` : "";
+  const stylePart = activeStyles.length ? `; me gustaría combinar estas ideas: ${activeStyles.join("; ")}` : "";
 
   textEl.value = `${intro} ${needPhrase}${bizPart}${refPart}${stylePart}. ¿Podemos platicar por aquí?`;
 }
@@ -160,7 +160,7 @@ addonSectionButtons.forEach((btn) => {
     resetTextBtn.hidden = true;
     syncQuote();
     if (box.checked) {
-      feedbackEl.textContent = `Complemento actualizado en tu cotización (${estimateTotalEl.textContent}).`;
+      feedbackEl.textContent = `Se agregó a tu cotización (${estimateTotalEl.textContent}).`;
     }
   });
 });
