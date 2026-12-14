@@ -44,7 +44,7 @@ button{font-family:inherit}
 .hero-art{position:relative;min-height:660px;overflow:hidden;background:#dfd4c6}
 .hero-art>img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
 .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(55,58,52,.06),rgba(55,58,52,.22));pointer-events:none}
-.glass-card{position:absolute;z-index:2;top:19%;left:14%;width:min(340px,76%);padding:28px 30px 30px;background:rgba(255,251,246,.56);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);border:1px solid #ffffffc4;border-radius:20px;box-shadow:inset 0 1px 1px #fff,0 25px 70px #373a3430;filter:url(#liquid-glass);animation:dental-float 7s ease-in-out infinite}
+.glass-card{position:absolute;z-index:2;top:19%;left:14%;width:min(340px,76%);padding:28px 30px 30px;background:rgba(255,251,246,.68);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.78);border-radius:20px;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 24px 60px rgba(55,58,52,.18);animation:dental-float 7s ease-in-out infinite}
 .glass-card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(130deg,#ffffff66,transparent 35%,transparent 70%,#ffffff30);pointer-events:none}
 .glass-card span,.eyebrow{font-size:9px;letter-spacing:.16em;color:#596051;font-weight:600}
 .glass-card strong{display:block;margin:18px 0;font:50px/.95 var(--serif);font-weight:400;color:var(--ink)}
