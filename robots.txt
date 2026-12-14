@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elitesou1.github.io/demos-web/sitemap.xml
+Sitemap: https://pymes.nkoit.com/sitemap.xml
