@@ -60,13 +60,13 @@ function syncAddonButtonsUI() {
     const checked = Boolean(box && box.checked);
     btn.classList.toggle("is-selected", checked);
     const defaultLabels = {
-      dominio: "Agregar dirección web (+$500 MXN) a mi cotización",
+      dominio: "Incluir cotización de dirección propia",
       agenda: "Agregar agenda o pedido calculado (+$800 MXN)",
       bilingue: "Sumar página en español e inglés (+$900 MXN)",
       maps: "Sumar actualización de Google Maps (+$450 MXN)"
     };
     const activeLabels = {
-      dominio: "Dirección web (+$500 MXN) agregada ✓",
+      dominio: "Cotización de dirección propia incluida ✓",
       agenda: "Agenda o pedido calculado (+$800 MXN) agregado ✓",
       bilingue: "Página en español e inglés (+$900 MXN) agregada ✓",
       maps: "Google Maps (+$450 MXN) agregado ✓"
@@ -89,20 +89,23 @@ function syncQuote() {
     : [];
 
   let total = BASE_PRICE;
+  const wantsDomainQuote = activeAddons.some((cb) => cb.value === "dominio");
   activeAddons.forEach((cb) => {
     total += Number(cb.getAttribute("data-price") || 0);
   });
 
   if (isNewSite) {
     const half = Math.round(total / 2);
-    estimateTotalEl.textContent = formatMXN(total);
-    estimateSplitEl.textContent = `50 % al iniciar ($${half.toLocaleString("es-MX")}) · 50 % al aprobar ($${(total - half).toLocaleString("es-MX")})`;
+    estimateTotalEl.textContent = wantsDomainQuote ? `${formatMXN(total)} + dominio` : formatMXN(total);
+    estimateSplitEl.textContent = wantsDomainQuote
+      ? `50 % al iniciar ($${half.toLocaleString("es-MX")}) · 50 % al aprobar ($${(total - half).toLocaleString("es-MX")}) · dominio según cotización`
+      : `50 % al iniciar ($${half.toLocaleString("es-MX")}) · 50 % al aprobar ($${(total - half).toLocaleString("es-MX")})`;
   } else if (mode === "rescate") {
     estimateTotalEl.textContent = "Diagnóstico previo";
-    estimateSplitEl.textContent = "Reviso tu sitio actual y te doy precio cerrado antes de mover nada";
+    estimateSplitEl.textContent = "Auditamos tu sitio actual y te damos precio cerrado antes de mover nada";
   } else {
     estimateTotalEl.textContent = "Cotización a medida";
-    estimateSplitEl.textContent = "Platicamos 15 minutos para entender lo que necesitas y darte un precio claro.";
+    estimateSplitEl.textContent = "Platicamos 15 minutos con el equipo de NKO IT para darte un diagnóstico claro.";
   }
 
   syncAddonButtonsUI();
@@ -113,22 +116,23 @@ function syncQuote() {
   const biz = bizEl.value.trim();
   const ref = refEl.value;
 
-  const intro = who ? `Hola Saúl, soy ${who}.` : "Hola Saúl.";
+  const intro = who ? `Hola equipo de NKO PyMEs, soy ${who}.` : "Hola equipo de NKO PyMEs.";
   let needPhrase = "";
   if (isNewSite) {
     const extrasList = activeAddons.map((cb) => cb.getAttribute("data-label")).join(", ");
-    needPhrase = `Me interesa una página web nueva${extrasList ? ` con ${extrasList}` : ""} (estimado ${formatMXN(total)})`;
+    const estLabel = wantsDomainQuote ? `${formatMXN(total)} + dominio por cotizar` : formatMXN(total);
+    needPhrase = `Me interesa una página web comercial nueva${extrasList ? ` con ${extrasList}` : ""} (estimado ${estLabel})`;
   } else if (mode === "rescate") {
-    needPhrase = "Quiero poner al día mi página web actual";
+    needPhrase = "Quiero rescatar o actualizar la página web actual";
   } else {
-    needPhrase = "Me interesa una herramienta para organizar mejor mi negocio";
+    needPhrase = "Me interesa una solución a la medida o automatización con NKO IT";
   }
 
   const bizPart = biz
     ? ` para ${biz}`
     : selectedSector
       ? ` para mi negocio (${selectedSector})`
-      : " para mi negocio en Cancún";
+      : " para mi negocio";
   const refPart = ref ? `, tomando como referencia "${ref}"` : "";
   const stylePart = activeStyles.length ? `; me gustaría combinar estas ideas: ${activeStyles.join("; ")}` : "";
 

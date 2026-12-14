@@ -1,4 +1,4 @@
-/* Puente universal discreto en todas las demos comerciales de Saúl Rendón */
+/* Puente universal NKO PyMEs — coherente con sistema "Signal" de nkoit.com */
 .sr-demo-bridge {
   position: fixed;
   left: 14px;
@@ -6,60 +6,102 @@
   z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px 6px 12px;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
   border-radius: 999px;
-  background: rgba(20, 24, 23, 0.88);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  font: 600 12.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #F6F4EE;
+  background: rgba(8, 8, 11, 0.90);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font: 500 12.5px/1.2 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #F5F5F7;
+}
+.sr-demo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 0;
+  color: #9CA0AC;
+  font: 500 10px/1 "Geist Mono", ui-monospace, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sr-demo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+  flex-shrink: 0;
 }
 .sr-demo-bridge a {
-  color: #F6F4EE;
+  color: #F5F5F7;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: 30px;
-  padding: 4px 8px;
+  padding: 5px 10px;
   border-radius: 999px;
-  transition: background-color 0.16s ease, color 0.16s ease;
-}
-.sr-demo-label {
-  padding: 0 3px;
-  color: rgba(246, 244, 238, 0.68);
-  font: 700 9px/1 "JetBrains Mono", ui-monospace, monospace;
-  letter-spacing: 0.12em;
+  transition: background-color 0.18s cubic-bezier(.22,.61,.36,1), color 0.18s ease, border-color 0.18s ease;
 }
 .sr-demo-bridge a:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+.sr-demo-bridge a:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 2px;
+}
+.sr-demo-bridge .sr-nko-link {
+  color: #9CA0AC;
+  font-size: 11.5px;
+}
+.sr-demo-bridge .sr-nko-link:hover {
+  color: #A78BFA;
 }
 .sr-demo-bridge .sr-pick {
-  background: #F6F4EE;
-  color: #144A66;
-  font-weight: 700;
-  padding: 5px 11px;
+  background: #FFFFFF;
+  color: #0A0A0F;
+  font-weight: 600;
+  padding: 5px 13px;
 }
 .sr-demo-bridge .sr-pick:hover {
-  background: #FFFFFF;
-  color: #0D354A;
+  background: #A78BFA;
+  color: #08080B;
 }
 .sr-demo-bridge .sr-sep {
   width: 1px;
   height: 14px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
 }
 @media (max-width: 680px) {
-  /* En móvil se coloca arriba-derecha o compacto arriba para no chocar con barras inferiores de reserva */
   .sr-demo-bridge {
     top: auto;
     bottom: 76px;
     left: 10px;
-    padding: 4px 6px 4px 10px;
+    right: 10px;
+    max-width: calc(100vw - 20px);
+    justify-content: space-between;
+    padding: 4px 6px 4px 8px;
     font-size: 11.5px;
+    gap: 4px;
+  }
+  .sr-demo-bridge .sr-demo-label,
+  .sr-demo-bridge .sr-nko-link,
+  .sr-demo-bridge .sr-sep-nko {
+    display: none;
+  }
+  .sr-demo-bridge a {
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .sr-demo-bridge .sr-pick {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 5px 10px;
   }
 }
 @media print {
