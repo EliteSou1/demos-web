@@ -205,12 +205,20 @@ const PRODUCTS = [
     priceMxn: 9900,
     inStock: false,
     featured: false,
-    badge: { es: 'Bajo pedido · 48h', en: 'Made to order · 48h' },
+    badge: { es: 'Temporada: dic – jun', en: 'Season: Dec – Jun' },
     desc: {
-      es: 'Pieza monumental de peonías y alta floristería disponible con 48 h de anticipación.',
-      en: 'Monumental couture peony & floral statement available with 48-hour advance notice.'
+      es: 'Disponible en temporada: diciembre–junio. Ramo de 10 peonías rosas seleccionadas especialmente bajo pedido.',
+      en: 'Seasonal availability: December–June. Hand-tied bouquet of 10 pink peonies curated specially to order.'
     },
-    img: 'https://static.wixstatic.com/media/61b994_d1f864eef766434ba0fe8213d02db088~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/61b994_d1f864eef766434ba0fe8213d02db088~mv2.jpg'
+    deliveryAccordion: {
+      es: 'Las peonías son flores de temporada que se piden especialmente para ti. Por este motivo, la entrega comienza a partir de los 15 días hábiles después de realizada la compra. Te notificaremos por correo electrónico o mensaje de WhatsApp para acordar fecha de envío.',
+      en: 'Peonies are seasonal blooms ordered specially for you. Delivery begins 15 business days after purchase; we will contact you via email or WhatsApp to coordinate your exact delivery date.'
+    },
+    img: 'https://static.wixstatic.com/media/61b994_d1f864eef766434ba0fe8213d02db088~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/61b994_d1f864eef766434ba0fe8213d02db088~mv2.jpg',
+    gallery: [
+      'https://static.wixstatic.com/media/61b994_d1f864eef766434ba0fe8213d02db088~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/61b994_d1f864eef766434ba0fe8213d02db088~mv2.jpg',
+      'https://static.wixstatic.com/media/61b994_04c7a380f604431e861a27b9367dfba8~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/61b994_04c7a380f604431e861a27b9367dfba8~mv2.jpg'
+    ]
   }
 ];
 
@@ -309,6 +317,11 @@ const I18N = {
     pdpBuyNow: 'Comprar ahora →',
     pdpRelatedTitle: 'También te puede gustar',
     viewProductCta: 'Ver y pedir',
+    pdpAccDeliveryTitle: 'Tiempos de entrega',
+    pdpAccDeliveryDefault: 'Entregamos el mismo día en Cancún y Riviera Maya en tres bloques horarios (9:00–12:00, 12:00–16:00 y 16:00–19:00). Confirmamos salida y entrega con foto real por WhatsApp.',
+    pdpAccCareTitle: 'Cuidados del arreglo',
+    pdpAccCareText: 'Mantén tu arreglo en un espacio fresco, lejos del sol directo y corrientes fuertes de aire acondicionado. Si incluye espuma floral, añade medio vaso de agua fría al centro cada dos días sin retirar los tallos.',
+    pdpShareLabel: 'Compartir:',
     skipToContent: 'Ir al contenido principal',
     utilityDelivery: 'Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h',
     utilityShort: 'Cancún · Riviera Maya',
@@ -586,6 +599,11 @@ const I18N = {
     pdpBuyNow: 'Buy now →',
     pdpRelatedTitle: 'You may also like',
     viewProductCta: 'View & order',
+    pdpAccDeliveryTitle: 'Delivery times',
+    pdpAccDeliveryDefault: 'Same-day delivery across Cancún and the Riviera Maya in three windows (9–12, 12–4, and 4–7 PM). We send live photo confirmation via WhatsApp upon delivery.',
+    pdpAccCareTitle: 'Floral care tips',
+    pdpAccCareText: 'Keep your blooms in a cool spot away from direct sunlight and harsh AC vents. For foam-based arrangements, gently pour half a cup of cool water into the center every two days without pulling out the stems.',
+    pdpShareLabel: 'Share:',
     skipToContent: 'Skip to main content',
     utilityDelivery: 'Same-day delivery in Cancún & Riviera Maya · Windows: 9–12 · 12–4 · 4–7 PM',
     utilityShort: 'Cancún · Riviera Maya',
@@ -1804,11 +1822,46 @@ function renderProductDetail() {
   const soldOutBox = document.getElementById('pdpSoldOutActions');
   const waBtn = document.getElementById('pdCustomWaBtn');
   const relatedEl = document.getElementById('pdRelatedGrid');
+  const thumbsEl = document.getElementById('pdThumbs');
+  const deliveryAccEl = document.getElementById('pdDeliveryAccordionText');
 
   if (imgEl) {
     imgEl.src = product.img;
     imgEl.alt = product.name;
   }
+  if (thumbsEl) {
+    const gallery = Array.isArray(product.gallery) && product.gallery.length > 1 ? product.gallery : [];
+    if (gallery.length > 1) {
+      thumbsEl.hidden = false;
+      thumbsEl.innerHTML = gallery
+        .map(
+          (src, idx) => `
+          <button type="button" class="pdp-thumb ${idx === 0 ? 'is-active' : ''}" data-thumb-src="${src}" aria-label="${product.name} ${idx + 1}">
+            <img src="${src}" alt="${product.name} ${idx + 1}" />
+          </button>`
+        )
+        .join('');
+    } else {
+      thumbsEl.hidden = true;
+      thumbsEl.innerHTML = '';
+    }
+  }
+  if (deliveryAccEl) {
+    deliveryAccEl.textContent = product.deliveryAccordion
+      ? product.deliveryAccordion[state.lang]
+      : t('pdpAccDeliveryDefault');
+  }
+  const pageUrl = encodeURIComponent(window.location.href);
+  const shareText = encodeURIComponent(`${product.name} — Todo Florece Cancún ${window.location.href}`);
+  const shareWa = document.getElementById('shareWa');
+  const sharePin = document.getElementById('sharePin');
+  const shareFb = document.getElementById('shareFb');
+  const shareX = document.getElementById('shareX');
+  if (shareWa) shareWa.href = `https://api.whatsapp.com/send?text=${shareText}`;
+  if (sharePin) sharePin.href = `https://pinterest.com/pin/create/button/?url=${pageUrl}&media=${encodeURIComponent(product.img)}&description=${encodeURIComponent(product.name)}`;
+  if (shareFb) shareFb.href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+  if (shareX) shareX.href = `https://twitter.com/intent/tweet?text=${shareText}`;
+  syncFavButtons(product.id);
   if (crumbEl) crumbEl.textContent = product.name;
   if (titleEl) titleEl.textContent = product.name;
   if (priceEl) priceEl.textContent = formatPrice(product.priceMxn);
@@ -1865,6 +1918,49 @@ function renderProductDetail() {
       .join('');
   }
 }
+
+function getFavs() {
+  try {
+    return JSON.parse(localStorage.getItem('tf_favs_v1') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function toggleFav(id) {
+  const favs = getFavs();
+  const next = favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id];
+  try {
+    localStorage.setItem('tf_favs_v1', JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+  syncFavButtons(id);
+}
+
+function syncFavButtons(id) {
+  const isFav = getFavs().includes(id);
+  ['pdFavBtn', 'pdFavBtnSoldOut'].forEach((btnId) => {
+    const el = document.getElementById(btnId);
+    if (!el) return;
+    el.classList.toggle('is-fav', isFav);
+    el.setAttribute('aria-pressed', String(isFav));
+  });
+}
+
+document.getElementById('pdThumbs')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-thumb-src]');
+  if (!btn) return;
+  const imgEl = document.getElementById('pdImg');
+  if (imgEl) imgEl.src = btn.dataset.thumbSrc;
+  document.querySelectorAll('.pdp-thumb').forEach((tEl) => tEl.classList.toggle('is-active', tEl === btn));
+});
+
+['pdFavBtn', 'pdFavBtnSoldOut'].forEach((btnId) => {
+  document.getElementById(btnId)?.addEventListener('click', () => {
+    toggleFav(getCurrentProduct().id);
+  });
+});
 
 const pdCardInput = document.getElementById('pdCardInput');
 const pdCharCount = document.getElementById('pdCharCount');
