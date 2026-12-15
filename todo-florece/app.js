@@ -23,10 +23,10 @@ const PRODUCTS = [
     priceMxn: 3200,
     inStock: true,
     featured: true,
-    badge: { es: 'Favorito de temporada', en: 'Seasonal Favorite' },
+    badge: { es: 'Favorito', en: 'Favorite' },
     desc: {
-      es: 'Composición arquitectónica de temporada en tonos suaves y follaje orgánico, ideal para celebraciones y aniversarios en Cancún.',
-      en: 'Architectural seasonal composition with organic foliage and soft blooms, crafted for celebrations and anniversaries in Cancún.'
+      es: 'Arreglo de temporada con flores en tonos suaves y follaje fresco. Incluye tarjeta dedicatoria.',
+      en: 'Seasonal arrangement with soft-toned blooms and fresh foliage. Gift card included.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_cb76c4f15d56473391a8dccced8a7cc3~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_cb76c4f15d56473391a8dccced8a7cc3~mv2.jpg'
   },
@@ -39,8 +39,8 @@ const PRODUCTS = [
     featured: false,
     badge: { es: 'Nuevo', en: 'New' },
     desc: {
-      es: 'Rosas rojas de tallo largo seleccionadas una a una para declaraciones inolvidables en Cancún y Riviera Maya.',
-      en: 'Hand-selected long-stem crimson roses designed for unforgettable gestures in Cancún and the Riviera Maya.'
+      es: 'Ramo grande de rosas rojas frescas, ideal para aniversarios y ocasiones especiales.',
+      en: 'Generous bouquet of fresh red roses, ideal for anniversaries and special occasions.'
     },
     img: 'https://static.wixstatic.com/media/61b994_b9c3ecf56143489a84c3a9b3e7eaf75a~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/61b994_b9c3ecf56143489a84c3a9b3e7eaf75a~mv2.jpg'
   },
@@ -53,8 +53,8 @@ const PRODUCTS = [
     featured: false,
     badge: { es: 'Entrega hoy', en: 'Same-Day' },
     desc: {
-      es: 'Paleta blanca y crema de inspiración nupcial con rosas y textura botánica delicada.',
-      en: 'Bridal-inspired ivory and cream palette with garden roses and delicate botanical texture.'
+      es: 'Arreglo en tonos blancos y crema con rosas frescas y follaje verde.',
+      en: 'White and cream arrangement with fresh roses and green foliage.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_badb546e88644b4eb518ad7cb59fd6d2~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_badb546e88644b4eb518ad7cb59fd6d2~mv2.jpg'
   },
@@ -67,8 +67,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Caja floral de autor en tonos rosados y lavanda armada en espuma hidratada de larga duración.',
-      en: 'Signature blush and lavender flower box arranged in hydrated floral foam for lasting freshness.'
+      es: 'Caja floral en tonos rosas armada en espuma hidratada, lista para regalar.',
+      en: 'Pink flower box arranged in hydrated floral foam, ready to gift.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_1f3af6f2a79149f9a0bf928f29f717ec~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_1f3af6f2a79149f9a0bf928f29f717ec~mv2.jpg'
   },
@@ -81,8 +81,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Tonos borgoña, ciruela y rubor diseñados para veladas románticas en la Riviera Maya.',
-      en: 'Deep burgundy, plum, and blush tones curated for romantic evenings in the Riviera Maya.'
+      es: 'Flores frescas en tonos vino, morado y rosa suave con tarjeta incluida.',
+      en: 'Fresh blooms in wine, plum, and soft pink tones with a gift card included.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_dab3094f09744df9b519ce44b4532545~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_dab3094f09744df9b519ce44b4532545~mv2.jpg'
   },
@@ -95,8 +95,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Caja en forma de corazón con rosas inglesas y detalles botánicos de temporada.',
-      en: 'Heart-shaped keepsake box overflowing with English garden roses and seasonal foliage.'
+      es: 'Caja en forma de corazón llena de rosas frescas y follaje de temporada.',
+      en: 'Heart-shaped box filled with fresh roses and seasonal foliage.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_42507f6d04944c49a9b5cf2c56bc7ece~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_42507f6d04944c49a9b5cf2c56bc7ece~mv2.jpg'
   },
@@ -109,8 +109,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Diseño en caja corazón con flores frescas de tonos cálidos y tarjeta dedicatoria incluida.',
-      en: 'Heart-shaped floral composition in warm romantic tones with a printed gift card included.'
+      es: 'Caja corazón con flores frescas en tonos cálidos y tarjeta dedicatoria.',
+      en: 'Heart box with fresh warm-toned flowers and a gift card.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_32f757ddbdb84b56adbca2a8f259011b~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_32f757ddbdb84b56adbca2a8f259011b~mv2.jpg'
   },
@@ -123,8 +123,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Arreglo romántico en base corazón con mezcla de rosas y acentos de temporada.',
-      en: 'Romantic heart arrangement blending fresh roses with delicate seasonal accents.'
+      es: 'Arreglo en caja corazón con rosas y flores frescas de temporada.',
+      en: 'Heart box arrangement with roses and fresh seasonal flowers.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_c71e5de39a74496185b0eca1149e38c1~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_c71e5de39a74496185b0eca1149e38c1~mv2.jpg'
   },
@@ -137,8 +137,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Gerberas vibrantes en caja corazón, perfecto para cumpleaños y detalles llenos de color.',
-      en: 'Vibrant gerberas arranged in a heart box, perfect for birthdays and joyful celebrations.'
+      es: 'Caja corazón con gerberas de colores alegres, ideal para cumpleaños.',
+      en: 'Heart box with bright gerberas, great for birthdays.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_31f6d433b51348fdaa52f59b4a0fe20b~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_31f6d433b51348fdaa52f59b4a0fe20b~mv2.jpg'
   },
@@ -151,8 +151,8 @@ const PRODUCTS = [
     featured: false,
     badge: { es: 'Flores amarillas', en: 'Yellow Blooms' },
     desc: {
-      es: 'Selección luminosa en tonos solares y follaje fresco para celebrar nuevos comienzos.',
-      en: 'Radiant sunlit yellow blooms paired with crisp green foliage to celebrate new beginnings.'
+      es: 'Ramo de flores amarillas frescas con follaje verde.',
+      en: 'Fresh yellow flowers bouquet with green foliage.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_b8204a9d6c5b4f07b3df26218ff12303~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_b8204a9d6c5b4f07b3df26218ff12303~mv2.jpg'
   },
@@ -165,8 +165,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Tulipanes frescos seleccionados cada mañana y envueltos en papel artesanal.',
-      en: 'Fresh morning-selected tulips wrapped in artisanal botanical paper.'
+      es: 'Ramo de tulipanes frescos envueltos en papel artesanal.',
+      en: 'Fresh tulips bouquet wrapped in craft paper.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_30a850694f47495b9ac3d28eb7e76913~mv2.png/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_30a850694f47495b9ac3d28eb7e76913~mv2.png'
   },
@@ -179,8 +179,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Detalle romántico equilibrado con tarjeta dedicatoria impresa incluida.',
-      en: 'Balanced romantic bouquet including a printed keepsake message card.'
+      es: 'Ramo romántico de flores frescas con tarjeta dedicatoria incluida.',
+      en: 'Romantic fresh flower bouquet with a printed gift card included.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_37b2665cce034aecb3a77e435f4064ae~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_37b2665cce034aecb3a77e435f4064ae~mv2.jpg'
   },
@@ -193,8 +193,8 @@ const PRODUCTS = [
     featured: false,
     badge: null,
     desc: {
-      es: 'Arreglo delicado y fresco de temporada, ideal para escritorio, agradecer o sorprender sin motivo.',
-      en: 'Delicate seasonal tabletop arrangement, ideal for thank-you notes or spontaneous surprises.'
+      es: 'Arreglo pequeño y fresco de temporada, ideal para agradecer o sorprender.',
+      en: 'Fresh seasonal tabletop arrangement, great for thank-you gifts.'
     },
     img: 'https://static.wixstatic.com/media/bb018c_da465526356f444f9a05093af6c3c8fa~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_da465526356f444f9a05093af6c3c8fa~mv2.jpg'
   },
@@ -207,8 +207,8 @@ const PRODUCTS = [
     featured: false,
     badge: { es: 'Temporada: dic – jun', en: 'Season: Dec – Jun' },
     desc: {
-      es: 'Disponible en temporada: diciembre–junio. Ramo de 10 peonías rosas seleccionadas especialmente bajo pedido.',
-      en: 'Seasonal availability: December–June. Hand-tied bouquet of 10 pink peonies curated specially to order.'
+      es: 'Disponible en temporada: diciembre–junio. Ramo de 10 peonias rosas.',
+      en: 'Available in season: December–June. Bouquet of 10 pink peonies.'
     },
     deliveryAccordion: {
       es: 'Las peonías son flores de temporada que se piden especialmente para ti. Por este motivo, la entrega comienza a partir de los 15 días hábiles después de realizada la compra. Te notificaremos por correo electrónico o mensaje de WhatsApp para acordar fecha de envío.',
@@ -334,10 +334,10 @@ const I18N = {
     navPetalos: 'Pétalos',
     navQuote: 'Cotizar Boda',
     heroEyebrow: 'Cancún · Puerto Morelos · Riviera Maya',
-    heroTitle: 'Arte floral que <em>florece hoy</em> en Cancún y en tu boda destino.',
-    heroLead: 'Más de 10 años diseñando arreglos de temporada con entrega el mismo día y bodas destino a medida para parejas de todo el mundo.',
-    heroCtaShop: 'Ir a la tienda online',
-    heroCtaWedding: 'Explorar bodas destino',
+    heroTitle: 'Florería y <em>bodas</em> en Cancún y Riviera Maya.',
+    heroLead: 'Arreglos hechos el mismo día con flor fresca y diseño floral para bodas destino. Más de 10 años trabajando en Cancún.',
+    heroCtaShop: 'Ver tienda',
+    heroCtaWedding: 'Cotizar mi boda',
     metricExpLabel: 'Trayectoria',
     metricExpVal: '10+ años en Cancún',
     metricClientsLabel: 'Parejas destino',
@@ -385,13 +385,13 @@ const I18N = {
     emptyTitle: 'Sin arreglos con ese filtro',
     emptyText: 'Prueba otra categoría o limpia tu búsqueda para ver toda la colección de hoy.',
     emptyReset: 'Ver todos los arreglos',
-    atelierEyebrow: 'El Estudio · Arte Floral en Cancún',
-    atelierTitle: 'Cada paleta nace como una acuarela hecha a mano para tu momento.',
-    atelierText: 'En Todo Florece no trabajamos con catálogos rígidos. Seleccionamos tallos frescos resistentes al clima del Caribe y diseñamos cada ramo o boda cuidando la luz, la textura botánica y la armonía de color.',
-    atelierPillar1: 'Flor fresca armada cada mañana en nuestro estudio de Av. Kohunlich.',
-    atelierPillar2: 'Atención bilingüe directa para parejas en EE. UU., Canadá, Europa y México.',
-    atelierPillar3: 'Seguimiento fotográfico y confirmación real por WhatsApp en cada entrega.',
-    atelierCta: 'Conocer nuestro servicio de bodas →',
+    atelierEyebrow: 'Nuestro estudio en Cancún',
+    atelierTitle: 'Flores frescas hechas el mismo día en Av. Kohunlich.',
+    atelierText: 'Armamos cada ramo y arreglo al momento con flores seleccionadas para el clima de Cancún. Te enviamos confirmación por WhatsApp cuando tu pedido sale y cuando llega.',
+    atelierPillar1: 'Entregas en Cancún, Puerto Morelos y Riviera Maya.',
+    atelierPillar2: 'Atención en español e inglés para bodas destino.',
+    atelierPillar3: 'Pagos en pesos, dólares o euros.',
+    atelierCta: 'Ver bodas destino →',
     portalsEyebrow: 'Explora Todo Florece',
     portalsTitle: 'Cada experiencia en su propio espacio',
     portalWeddingsTag: 'Bodas Destino',
@@ -535,7 +535,7 @@ const I18N = {
     footerContact: 'Contacto directo',
     footerQuoteLink: 'Cotizar boda destino',
     footerInfo: 'Secciones',
-    footerCopy: '© 2026 Todo Florece Cancún. Propuesta de rediseño multipágina.',
+    footerCopy: '© 2026 Todo Florece Cancún.',
     footerLangNote: 'Disponible en Español · English',
     cartTitle: 'Tu pedido floral',
     cartEmpty: 'Aún no agregas arreglos a tu pedido.',
@@ -616,10 +616,10 @@ const I18N = {
     navPetalos: 'Pétalos',
     navQuote: 'Quote Wedding',
     heroEyebrow: 'Cancún · Puerto Morelos · Riviera Maya',
-    heroTitle: 'Botanical art that <em>blooms today</em> in Cancún & at your destination wedding.',
-    heroLead: 'Over 10 years designing seasonal same-day arrangements and bespoke destination weddings for couples from around the world.',
-    heroCtaShop: 'Visit online shop',
-    heroCtaWedding: 'Explore destination weddings',
+    heroTitle: 'Cancún <em>flower shop</em> & destination weddings.',
+    heroLead: 'Fresh same-day flower delivery and custom wedding florals across Cancún and the Riviera Maya. Over 10 years of experience.',
+    heroCtaShop: 'Shop flowers',
+    heroCtaWedding: 'Quote my wedding',
     metricExpLabel: 'Experience',
     metricExpVal: '10+ years in Cancún',
     metricClientsLabel: 'Destination couples',
@@ -667,13 +667,13 @@ const I18N = {
     emptyTitle: 'No arrangements match that filter',
     emptyText: 'Try another category or clear your search to explore today’s full collection.',
     emptyReset: 'Show all arrangements',
-    atelierEyebrow: 'The Studio · Floral Art in Cancún',
-    atelierTitle: 'Every palette begins like a hand-painted watercolor for your moment.',
-    atelierText: 'At Todo Florece we never rely on rigid templates. We curate fresh, Caribbean-resilient stems and compose every bouquet or wedding around natural light, botanical texture, and color harmony.',
-    atelierPillar1: 'Fresh stems arranged every morning at our Av. Kohunlich studio in Cancún.',
-    atelierPillar2: 'Direct bilingual care for couples across the US, Canada, Europe, and Mexico.',
-    atelierPillar3: 'Live photo confirmation and real WhatsApp tracking on every delivery.',
-    atelierCta: 'Explore our destination weddings →',
+    atelierEyebrow: 'Our studio in Cancún',
+    atelierTitle: 'Fresh flowers arranged daily at our Av. Kohunlich studio.',
+    atelierText: 'Every bouquet is made to order with fresh flowers suited for Cancún’s warm weather. We send WhatsApp updates when your order leaves and arrives.',
+    atelierPillar1: 'Delivery in Cancún, Puerto Morelos, and the Riviera Maya.',
+    atelierPillar2: 'Direct bilingual service in English and Spanish.',
+    atelierPillar3: 'Payments accepted in MXN, USD, or EUR.',
+    atelierCta: 'Explore weddings →',
     portalsEyebrow: 'Explore Todo Florece',
     portalsTitle: 'Every experience in its own space',
     portalWeddingsTag: 'Destination Weddings',
@@ -817,7 +817,7 @@ const I18N = {
     footerContact: 'Direct contact',
     footerQuoteLink: 'Quote destination wedding',
     footerInfo: 'Pages',
-    footerCopy: '© 2026 Todo Florece Cancún. Multi-page redesign prototype.',
+    footerCopy: '© 2026 Todo Florece Cancún.',
     footerLangNote: 'Available in Español · English',
     cartTitle: 'Your floral order',
     cartEmpty: 'You haven’t added any arrangements yet.',
