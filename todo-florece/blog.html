@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog y Cuidados Florales | Todo Florece</title>
+  <meta name="description" content="Consejos de cuidado floral para clima cálido, historia de flores y detrás de cámaras de bodas en Cancún por el equipo de Todo Florece." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir al contenido principal</a>
+
+  <div class="sticky-chrome" id="top">
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__text" data-i18n="utilityDelivery">Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h</p>
+        <p class="utility-bar__short" data-i18n="utilityShort">Cancún · Riviera Maya</p>
+        <div class="utility-bar__controls">
+          <div class="segmented" role="group" aria-label="Currency">
+            <button type="button" class="segmented__btn is-active" data-currency="MXN" aria-pressed="true">MXN</button>
+            <button type="button" class="segmented__btn" data-currency="USD" aria-pressed="false">USD</button>
+            <button type="button" class="segmented__btn" data-currency="EUR" aria-pressed="false">EUR</button>
+          </div>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Language">
+            <button type="button" class="segmented__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="segmented__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand" aria-label="Todo Florece inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M14 6.5C15.8 9.8 18.2 12.2 21.5 14C18.2 15.8 15.8 18.2 14 21.5C12.2 18.2 9.8 15.8 6.5 14C9.8 12.2 12.2 9.8 14 6.5Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="14" cy="14" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">TODO FLORECE</span>
+            <span class="brand__sub" data-i18n="brandSub">Arte Floral y Bodas · Cancún</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="index.html" class="main-nav__link" data-i18n="navHome">Inicio</a>
+          <a href="tienda.html" class="main-nav__link" data-i18n="navShop">Tienda</a>
+          <a href="bodas.html" class="main-nav__link" data-i18n="navWeddings">Bodas</a>
+          <a href="talleres.html" class="main-nav__link" data-i18n="navWorkshops">Talleres</a>
+          <a href="blog.html" class="main-nav__link is-current" aria-current="page" data-i18n="navBlog">Blog</a>
+          <a href="petalos.html" class="main-nav__link" data-i18n="navPetalos">Pétalos</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="Abrir carrito" aria-controls="cartDrawer" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-trigger__count" id="cartCount">0</span>
+          </button>
+          <a href="bodas.html#cotizar-boda" class="btn btn--primary btn--sm header-cta" data-i18n="navQuote">Cotizar Boda</a>
+          <button type="button" class="icon-btn menu-toggle" id="openMenuBtn" aria-label="Abrir menú" aria-controls="mobileDrawer" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <section
+      class="subhero subhero--photo"
+      style="background-image: url('https://static.wixstatic.com/media/bbe19a_9bd8143230c740849d113f65af1a0986~mv2.jpg/v1/fill/w_1108,h_657,q_90,enc_avif,quality_auto/bbe19a_9bd8143230c740849d113f65af1a0986~mv2.jpg');"
+      aria-labelledby="blog-title"
+    >
+      <div class="subhero__scrim" aria-hidden="true"></div>
+      <div class="container subhero__inner">
+        <p class="eyebrow eyebrow--light" data-i18n="blogHeroEyebrow">Blog &amp; Cuidados · Todo Florece</p>
+        <h1 id="blog-title" class="subhero__title" data-i18n="blogHeroTitle">Guías florales desde nuestro estudio en Cancún</h1>
+        <p class="subhero__lead" data-i18n="blogHeroLead">
+          Consejos prácticos escritos por nuestro equipo (Iris, Ricardo y Lu) para cuidar tus arreglos y conocer cómo preparamos cada boda.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar catalog-toolbar--sticky">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar artículos">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-blog-filter="all" data-i18n="blogFilterAll">Todos</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-blog-filter="tips" data-i18n="blogFilterTips">Cuidados</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-blog-filter="weddings" data-i18n="blogFilterWeddings">Bodas</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-blog-filter="flowers" data-i18n="blogFilterFlowers">Flores</button>
+          </div>
+        </div>
+
+        <div id="blogGrid" class="blog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">TODO FLORECE</p>
+        <p class="footer-tagline" data-i18n="footerTagline">Arte floral y diseño de bodas destino en Cancún, Puerto Morelos y Riviera Maya.</p>
+        <div class="social-links" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/todoflorececancun/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+          <a href="https://www.facebook.com/Todoflorececancun/" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+          <a href="https://www.todoflorece.com/" target="_blank" rel="noopener noreferrer" class="social-link">todoflorece.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerStudio">Estudio Cancún</h3>
+        <address class="footer-address">Av. Kohunlich 266, SM 50<br />77533 Cancún, Q.R., México</address>
+        <p class="footer-hours" data-i18n="footerHours">Lun – Sáb: 8:00 – 20:00<br />Dom: 10:00 – 18:00</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerContact">Contacto directo</h3>
+        <ul class="footer-list">
+          <li><a href="https://wa.me/5219982404598" target="_blank" rel="noopener noreferrer">WhatsApp: +52 998 240 4598</a></li>
+          <li><a href="tel:+529982418641">Tel: +52 998 241 8641</a></li>
+          <li><a href="bodas.html#cotizar-boda" data-i18n="footerQuoteLink">Cotizar boda destino</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerInfo">Secciones</h3>
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="navHome">Inicio</a></li>
+          <li><a href="tienda.html" data-i18n="navShop">Tienda</a></li>
+          <li><a href="bodas.html" data-i18n="navWeddings">Bodas</a></li>
+          <li><a href="talleres.html" data-i18n="navWorkshops">Talleres</a></li>
+          <li><a href="petalos.html" data-i18n="navPetalos">Pétalos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footerCopy">© 2026 Todo Florece Cancún. Propuesta de rediseño multipágina.</p>
+      <p data-i18n="footerLangNote">Disponible en Español · English</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <aside class="drawer drawer--left" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="mobileDrawerTitle" hidden>
+    <div class="drawer__head">
+      <span id="mobileDrawerTitle" class="brand__name">TODO FLORECE</span>
+      <button type="button" class="icon-btn" id="closeMenuBtn" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Menú móvil">
+      <a href="index.html" class="mobile-nav__link" data-i18n="navHome">Inicio</a>
+      <a href="tienda.html" class="mobile-nav__link" data-i18n="navShop">Tienda</a>
+      <a href="bodas.html" class="mobile-nav__link" data-i18n="navWeddings">Bodas</a>
+      <a href="talleres.html" class="mobile-nav__link" data-i18n="navWorkshops">Talleres</a>
+      <a href="blog.html" class="mobile-nav__link" data-i18n="navBlog">Blog</a>
+      <a href="petalos.html" class="mobile-nav__link" data-i18n="navPetalos">Pétalos</a>
+    </nav>
+    <div class="drawer__foot">
+      <a href="bodas.html#cotizar-boda" class="btn btn--primary btn--full mobile-nav__cta" data-i18n="navQuote">Cotizar Boda</a>
+      <p class="drawer__meta">WhatsApp: +52 998 240 4598</p>
+    </div>
+  </aside>
+
+  <aside class="drawer drawer--right" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer__head">
+      <h2 id="cartDrawerTitle" class="drawer__title" data-i18n="cartTitle">Tu pedido floral</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Cerrar carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFooter">
+      <div class="cart-delivery-summary" id="cartDeliverySummary"></div>
+      <div class="cart-summary">
+        <span data-i18n="cartSubtotal">Subtotal</span>
+        <strong id="cartSubtotal">$0 MXN</strong>
+      </div>
+      <a href="checkout.html" id="cartCheckoutBtn" class="btn btn--primary btn--full" data-i18n="cartCheckout">Finalizar compra →</a>
+      <a href="#" id="cartWaQuickLink" class="cart-wa-secondary" target="_blank" rel="noopener noreferrer" data-i18n="cartWaQuick" hidden>O pedir rápido por WhatsApp</a>
+    </div>
+  </aside>
+
+  <!-- Blog Article Reader Modal -->
+  <div class="modal-wrap" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogReaderTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="icon-btn modal-card__close" id="closeBlogModalBtn" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <p class="blog-reader__meta" id="blogReaderMeta"></p>
+      <h2 id="blogReaderTitle" class="modal-card__title"></h2>
+      <div class="blog-reader__content" id="blogReaderBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

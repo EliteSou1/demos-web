@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Pétalos · Programa de Recompensas | Todo Florece</title>
+  <meta name="description" content="Únete al Club Pétalos de Todo Florece Cancún: recibe 250 Pétalos de bienvenida, gana 1 Pétalo por cada $1 MXN y canjea descuentos flexibles del 10%." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="petalos">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir al contenido principal</a>
+
+  <div class="sticky-chrome" id="top">
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__text" data-i18n="utilityDelivery">Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h</p>
+        <p class="utility-bar__short" data-i18n="utilityShort">Cancún · Riviera Maya</p>
+        <div class="utility-bar__controls">
+          <div class="segmented" role="group" aria-label="Currency">
+            <button type="button" class="segmented__btn is-active" data-currency="MXN" aria-pressed="true">MXN</button>
+            <button type="button" class="segmented__btn" data-currency="USD" aria-pressed="false">USD</button>
+            <button type="button" class="segmented__btn" data-currency="EUR" aria-pressed="false">EUR</button>
+          </div>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Language">
+            <button type="button" class="segmented__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="segmented__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand" aria-label="Todo Florece inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M14 6.5C15.8 9.8 18.2 12.2 21.5 14C18.2 15.8 15.8 18.2 14 21.5C12.2 18.2 9.8 15.8 6.5 14C9.8 12.2 12.2 9.8 14 6.5Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="14" cy="14" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">TODO FLORECE</span>
+            <span class="brand__sub" data-i18n="brandSub">Arte Floral y Bodas · Cancún</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="index.html" class="main-nav__link" data-i18n="navHome">Inicio</a>
+          <a href="tienda.html" class="main-nav__link" data-i18n="navShop">Tienda</a>
+          <a href="bodas.html" class="main-nav__link" data-i18n="navWeddings">Bodas</a>
+          <a href="talleres.html" class="main-nav__link" data-i18n="navWorkshops">Talleres</a>
+          <a href="blog.html" class="main-nav__link" data-i18n="navBlog">Blog</a>
+          <a href="petalos.html" class="main-nav__link is-current" aria-current="page" data-i18n="navPetalos">Pétalos</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="Abrir carrito" aria-controls="cartDrawer" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-trigger__count" id="cartCount">0</span>
+          </button>
+          <a href="bodas.html#cotizar-boda" class="btn btn--primary btn--sm header-cta" data-i18n="navQuote">Cotizar Boda</a>
+          <button type="button" class="icon-btn menu-toggle" id="openMenuBtn" aria-label="Abrir menú" aria-controls="mobileDrawer" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <!-- Botanical Framed Editorial Banner -->
+    <section class="petalos-hero" aria-labelledby="petalos-title">
+      <img src="assets/hero-botanical.jpg" alt="" class="petalos-hero__bg" aria-hidden="true" />
+      <div class="petalos-hero__scrim" aria-hidden="true"></div>
+      <div class="container petalos-hero__inner">
+        <p class="hero-sky__eyebrow" style="margin-bottom: 0.5rem;" data-i18n="petalosHeroEyebrow">Programa de Fidelización · 10% en recompensas</p>
+        <h1 id="petalos-title" class="petalos-hero__title" data-i18n="petalosHeroTitle">Club Pétalos</h1>
+        <span class="petalos-hero__rule" aria-hidden="true"></span>
+        <p class="petalos-hero__lead" data-i18n="petalosCompactLead">
+          Gana puntos en cada compra o taller y conviértelos en descuentos directos en tus próximas flores.
+        </p>
+        <div class="petalos-hero__cta-row">
+          <button type="button" class="btn btn--primary" id="openAuthBtnHero" data-open-auth data-i18n="petalosBecomeMember">Hazte miembro</button>
+          <div class="member-pill" id="memberStatusPill" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Editorial Atelier Sheet (NO boxed SaaS cards — fine hairline dividers + watercolor watermark) -->
+    <section class="petalos-atelier" aria-label="Programa Club Pétalos">
+      <img src="assets/atelier-watercolor.jpg" alt="" class="petalos-atelier__watermark" aria-hidden="true" />
+
+      <div class="container petalos-atelier__grid">
+        <!-- 01 · Embossed Physical Membership Pass + Quick Social Sign-In -->
+        <div class="atelier-col">
+          <header class="atelier-col__head">
+            <span class="atelier-col__num">01</span>
+            <h2 class="atelier-col__title" data-i18n="pStep1Title">Hazte miembro</h2>
+          </header>
+
+          <!-- Embossed Foil Membership Pass -->
+          <div class="foil-pass">
+            <div class="foil-pass__top">
+              <span class="foil-pass__brand">TODO FLORECE</span>
+              <span class="foil-pass__tag">CLUB PÉTALOS</span>
+            </div>
+            <div class="foil-pass__mid">
+              <span class="foil-pass__pts">+250</span>
+              <span class="foil-pass__pts-label">PÉTALOS</span>
+            </div>
+            <div class="foil-pass__foot">
+              <span data-i18n="pWay4Sub">Bono de bienvenida</span>
+              <span>Cancún · Q.R.</span>
+            </div>
+          </div>
+
+          <div class="petalos-auth-inline" id="petalosAuthBox">
+            <button type="button" class="auth-pill" data-social-login="Google">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/>
+                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/>
+              </svg>
+              <span data-i18n="authGoogle">Continuar con Google</span>
+            </button>
+            <button type="button" class="auth-pill" data-social-login="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+                <path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1C0 18.1 4.4 23.1 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/>
+              </svg>
+              <span data-i18n="authFacebook">Continuar con Facebook</span>
+            </button>
+            <button type="button" class="auth-link" data-open-auth data-i18n="authEmailBtn">
+              Continuar con correo electrónico →
+            </button>
+          </div>
+
+          <div class="member-card-active" id="memberCardActive" hidden>
+            <p class="member-card-active__hello" id="memberHelloText"></p>
+            <p class="member-card-active__balance" id="memberBalanceText"></p>
+            <div class="member-card-active__actions">
+              <a href="tienda.html" class="btn btn--primary btn--sm" data-i18n="memberShopCta">Usar en Tienda</a>
+              <button type="button" class="btn btn--ghost btn--sm" id="logoutMemberBtn" data-i18n="memberLogout">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 · Fine Editorial Ledger of Ways to Earn -->
+        <div class="atelier-col atelier-col--ruled">
+          <header class="atelier-col__head">
+            <span class="atelier-col__num">02</span>
+            <h2 class="atelier-col__title" data-i18n="pStep2Title">Gana Pétalos</h2>
+          </header>
+
+          <dl class="ledger">
+            <div class="ledger__row">
+              <dt>
+                <span data-i18n="pWay1Title">Comprar un arreglo</span>
+                <small data-i18n="pWay1Sub">Tienda en línea</small>
+              </dt>
+              <dd>1 Pétalo / $1</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>
+                <span data-i18n="pWay2Title">Entradas a talleres</span>
+                <small data-i18n="pWay2Sub">Flores &amp; Vino</small>
+              </dt>
+              <dd>1 Pétalo / $1</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>
+                <span data-i18n="pWay3Title">Confirmar asistencia</span>
+                <small data-i18n="pWay3Sub">RSVP a eventos</small>
+              </dt>
+              <dd>+100 Pétalos</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>
+                <span data-i18n="pWay4Title">Registro en la web</span>
+                <small data-i18n="pWay4Sub">Bono de bienvenida</small>
+              </dt>
+              <dd>+250 Pétalos</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 03 · Display 10% Reward + Seamless On-Paper Slider -->
+        <div class="atelier-col atelier-col--ruled">
+          <header class="atelier-col__head">
+            <span class="atelier-col__num">03</span>
+            <h2 class="atelier-col__title" data-i18n="pStep3Title">Canjea recompensas</h2>
+          </header>
+
+          <div class="reward-display">
+            <span class="reward-display__figure">10%</span>
+            <div>
+              <p class="reward-display__rate" data-i18n="petalosFlexRate">10 Pétalos = $1 MXN de descuento</p>
+              <p class="reward-display__sub" data-i18n="petalosFlexSub">Recompensa flexible aplicable directo en tu siguiente pedido.</p>
+            </div>
+          </div>
+
+          <div class="paper-calc">
+            <div class="paper-calc__top">
+              <label for="petalosRange" data-i18n="petalosCalcLabel">Si pides:</label>
+              <strong id="petalosSpendOut">$2,500 MXN</strong>
+            </div>
+            <input type="range" id="petalosRange" class="petalos-range" min="500" max="10000" step="250" value="2500" aria-label="Monto del pedido" />
+            <div class="paper-calc__bottom">
+              <strong id="petalosPointsOut">2,500 Pétalos</strong>
+              <span id="petalosDiscountOut">Descuento equivalente (10%): $250 MXN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">TODO FLORECE</p>
+        <p class="footer-tagline" data-i18n="footerTagline">Arte floral y diseño de bodas destino en Cancún, Puerto Morelos y Riviera Maya.</p>
+        <div class="social-links" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/todoflorececancun/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+          <a href="https://www.facebook.com/Todoflorececancun/" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+          <a href="https://www.todoflorece.com/" target="_blank" rel="noopener noreferrer" class="social-link">todoflorece.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerStudio">Estudio Cancún</h3>
+        <address class="footer-address">Av. Kohunlich 266, SM 50<br />77533 Cancún, Q.R., México</address>
+        <p class="footer-hours" data-i18n="footerHours">Lun – Sáb: 8:00 – 20:00<br />Dom: 10:00 – 18:00</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerContact">Contacto directo</h3>
+        <ul class="footer-list">
+          <li><a href="https://wa.me/5219982404598" target="_blank" rel="noopener noreferrer">WhatsApp: +52 998 240 4598</a></li>
+          <li><a href="tel:+529982418641">Tel: +52 998 241 8641</a></li>
+          <li><a href="bodas.html#cotizar-boda" data-i18n="footerQuoteLink">Cotizar boda destino</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerInfo">Secciones</h3>
+        <ul class="footer-list">
+          <li><a href="index.html" data-i18n="navHome">Inicio</a></li>
+          <li><a href="tienda.html" data-i18n="navShop">Tienda</a></li>
+          <li><a href="bodas.html" data-i18n="navWeddings">Bodas</a></li>
+          <li><a href="talleres.html" data-i18n="navWorkshops">Talleres</a></li>
+          <li><a href="blog.html" data-i18n="navBlog">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footerCopy">© 2026 Todo Florece Cancún. Propuesta de rediseño multipágina.</p>
+      <p data-i18n="footerLangNote">Disponible en Español · English</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <aside class="drawer drawer--left" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="mobileDrawerTitle" hidden>
+    <div class="drawer__head">
+      <span id="mobileDrawerTitle" class="brand__name">TODO FLORECE</span>
+      <button type="button" class="icon-btn" id="closeMenuBtn" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Menú móvil">
+      <a href="index.html" class="mobile-nav__link" data-i18n="navHome">Inicio</a>
+      <a href="tienda.html" class="mobile-nav__link" data-i18n="navShop">Tienda</a>
+      <a href="bodas.html" class="mobile-nav__link" data-i18n="navWeddings">Bodas</a>
+      <a href="talleres.html" class="mobile-nav__link" data-i18n="navWorkshops">Talleres</a>
+      <a href="blog.html" class="mobile-nav__link" data-i18n="navBlog">Blog</a>
+      <a href="petalos.html" class="mobile-nav__link" data-i18n="navPetalos">Pétalos</a>
+    </nav>
+    <div class="drawer__foot">
+      <a href="bodas.html#cotizar-boda" class="btn btn--primary btn--full mobile-nav__cta" data-i18n="navQuote">Cotizar Boda</a>
+      <p class="drawer__meta">WhatsApp: +52 998 240 4598</p>
+    </div>
+  </aside>
+
+  <aside class="drawer drawer--right" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer__head">
+      <h2 id="cartDrawerTitle" class="drawer__title" data-i18n="cartTitle">Tu pedido floral</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Cerrar carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFooter">
+      <div class="cart-delivery-summary" id="cartDeliverySummary"></div>
+      <div class="cart-summary">
+        <span data-i18n="cartSubtotal">Subtotal</span>
+        <strong id="cartSubtotal">$0 MXN</strong>
+      </div>
+      <a href="checkout.html" id="cartCheckoutBtn" class="btn btn--primary btn--full" data-i18n="cartCheckout">Finalizar compra →</a>
+      <a href="#" id="cartWaQuickLink" class="cart-wa-secondary" target="_blank" rel="noopener noreferrer" data-i18n="cartWaQuick" hidden>O pedir rápido por WhatsApp</a>
+    </div>
+  </aside>
+
+  <!-- Member Login / Signup Modal -->
+  <div class="modal-wrap" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-card modal-card--sm">
+      <button type="button" class="icon-btn modal-card__close" id="closeAuthModalBtn" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <p class="eyebrow" style="padding-right: 2.5rem;" data-i18n="authModalEyebrow">Club Pétalos · +250 Pétalos de bienvenida</p>
+      <h2 id="authModalTitle" class="modal-card__title" data-i18n="authModalTitle">Inicia sesión o regístrate</h2>
+
+      <div class="auth-modal__providers">
+        <button type="button" class="auth-pill" data-social-login="Google">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/>
+          </svg>
+          <span data-i18n="authGoogle">Continuar con Google</span>
+        </button>
+
+        <button type="button" class="auth-pill" data-social-login="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+            <path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1C0 18.1 4.4 23.1 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/>
+          </svg>
+          <span data-i18n="authFacebook">Continuar con Facebook</span>
+        </button>
+      </div>
+
+      <div class="auth-divider"><span data-i18n="authOr">o con tu correo</span></div>
+
+      <form id="authEmailForm" class="modal-form" novalidate>
+        <div class="field">
+          <label for="authNameInput" class="field__label" data-i18n="fieldName">Nombre completo *</label>
+          <input type="text" id="authNameInput" class="input" required placeholder="Ana López" />
+        </div>
+        <div class="field">
+          <label for="authEmailInput" class="field__label" data-i18n="clubEmailLabel">Tu correo electrónico</label>
+          <input type="email" id="authEmailInput" class="input" required placeholder="tu@correo.com" data-i18n-placeholder="phClubEmail" />
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" data-i18n="authSubmitEmail">Crear cuenta y recibir 250 Pétalos</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finalización de compra | Todo Florece</title>
+  <meta name="description" content="Finaliza tu pedido floral en Cancún y Riviera Maya. Elige horario de entrega, aplica tus puntos del Club Pétalos y paga en MXN, USD o EUR." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir al contenido principal</a>
+
+  <div class="sticky-chrome" id="top">
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__text" data-i18n="utilityDelivery">Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h</p>
+        <p class="utility-bar__short" data-i18n="utilityShort">Cancún · Riviera Maya</p>
+        <div class="utility-bar__controls">
+          <div class="segmented" role="group" aria-label="Currency">
+            <button type="button" class="segmented__btn is-active" data-currency="MXN" aria-pressed="true">MXN</button>
+            <button type="button" class="segmented__btn" data-currency="USD" aria-pressed="false">USD</button>
+            <button type="button" class="segmented__btn" data-currency="EUR" aria-pressed="false">EUR</button>
+          </div>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Language">
+            <button type="button" class="segmented__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="segmented__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand" aria-label="Todo Florece inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M14 6.5C15.8 9.8 18.2 12.2 21.5 14C18.2 15.8 15.8 18.2 14 21.5C12.2 18.2 9.8 15.8 6.5 14C9.8 12.2 12.2 9.8 14 6.5Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="14" cy="14" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">TODO FLORECE</span>
+            <span class="brand__sub" data-i18n="brandSub">Arte Floral y Bodas · Cancún</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="index.html" class="main-nav__link" data-i18n="navHome">Inicio</a>
+          <a href="tienda.html" class="main-nav__link" data-i18n="navShop">Tienda</a>
+          <a href="bodas.html" class="main-nav__link" data-i18n="navWeddings">Bodas</a>
+          <a href="talleres.html" class="main-nav__link" data-i18n="navWorkshops">Talleres</a>
+          <a href="blog.html" class="main-nav__link" data-i18n="navBlog">Blog</a>
+          <a href="petalos.html" class="main-nav__link" data-i18n="navPetalos">Pétalos</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="tienda.html" class="btn btn--ghost btn--sm checkout-back-btn">← <span data-i18n="navShop">Tienda</span></a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content" class="checkout-page">
+    <div class="container">
+      <header class="checkout-head">
+        <p class="eyebrow" data-i18n="checkoutEyebrow">Compra segura · Cancún y Riviera Maya</p>
+        <h1 class="section-title" data-i18n="checkoutTitle">Finalización de compra</h1>
+      </header>
+
+      <!-- Empty Cart Fallback -->
+      <div id="checkoutEmptyState" class="state-panel" hidden>
+        <h2 class="state-panel__title" data-i18n="checkoutEmptyTitle">Tu carrito está vacío</h2>
+        <p class="state-panel__text" data-i18n="checkoutEmptyText">Explora nuestra selección de temporada y agrega un arreglo con dedicatoria antes de finalizar tu compra.</p>
+        <a href="tienda.html" class="btn btn--primary" data-i18n="heroCtaShop">Ir a la tienda online</a>
+      </div>
+
+      <!-- Order Confirmation Receipt -->
+      <div id="checkoutSuccessState" class="checkout-receipt" hidden>
+        <p class="eyebrow" data-i18n="receiptEyebrow">Pedido confirmado</p>
+        <h2 class="section-title" id="receiptTitle">¡Gracias por tu pedido!</h2>
+        <p class="checkout-receipt__meta" id="receiptOrderNumber"></p>
+        <p class="checkout-receipt__desc" id="receiptSummaryText"></p>
+        <div class="checkout-receipt__actions">
+          <a href="#" id="receiptWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-i18n="receiptWaCta">Enviar comprobante por WhatsApp</a>
+          <a href="tienda.html" class="btn btn--outline" data-i18n="checkoutBackShop">← Volver a la tienda</a>
+        </div>
+      </div>
+
+      <!-- Main Editorial 2-Column Checkout -->
+      <div id="checkoutLayout" class="checkout-grid">
+        <form id="checkoutForm" class="checkout-steps" novalidate>
+          <!-- Step 01: Sender & Recipient -->
+          <section class="checkout-section">
+            <div class="atelier-col__head">
+              <span class="atelier-col__num">01</span>
+              <h2 class="atelier-col__title" data-i18n="coStep1Title">Quién envía y quién recibe</h2>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="coSenderName" class="field__label" data-i18n="coSenderName">Tu nombre *</label>
+                <input type="text" id="coSenderName" class="input" required autocomplete="name" />
+                <span class="field__error" id="errCoSender" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="coSenderPhone" class="field__label" data-i18n="coSenderPhone">Tu WhatsApp o correo *</label>
+                <input type="text" id="coSenderPhone" class="input" required placeholder="+52 998... / tu@correo.com" />
+                <span class="field__error" id="errCoPhone" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="coRecipientName" class="field__label" data-i18n="coRecipientName">Nombre de quien recibe *</label>
+                <input type="text" id="coRecipientName" class="input" required />
+                <span class="field__error" id="errCoRecipient" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="coRecipientPhone" class="field__label" data-i18n="coRecipientPhone">Teléfono de quien recibe</label>
+                <input type="tel" id="coRecipientPhone" class="input" placeholder="+52..." />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="coAddress" class="field__label" data-i18n="coAddress">Dirección de entrega o Hotel + Habitación *</label>
+              <input type="text" id="coAddress" class="input" required placeholder="Calle, Supermanzana, o nombre del resort y habitación..." data-i18n-placeholder="phCoAddress" />
+              <span class="field__error" id="errCoAddress" role="alert"></span>
+            </div>
+          </section>
+
+          <!-- Step 02: Delivery Schedule & Zone -->
+          <section class="checkout-section">
+            <div class="atelier-col__head">
+              <span class="atelier-col__num">02</span>
+              <h2 class="atelier-col__title" data-i18n="coStep2Title">Fecha, horario y zona</h2>
+            </div>
+
+            <div class="delivery-planner__fields">
+              <div class="field">
+                <label for="deliveryDate" class="field__label" data-i18n="deliveryDateLabel">Fecha de entrega</label>
+                <input type="date" id="deliveryDate" class="input" />
+              </div>
+              <div class="field">
+                <label for="deliveryWindow" class="field__label" data-i18n="deliveryWindowLabel">Bloque horario</label>
+                <select id="deliveryWindow" class="input">
+                  <option value="9:00 – 12:00">9:00 – 12:00</option>
+                  <option value="12:00 – 16:00">12:00 – 16:00</option>
+                  <option value="16:00 – 19:00">16:00 – 19:00</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="deliveryZone" class="field__label" data-i18n="deliveryZoneLabel">Zona de entrega</label>
+                <select id="deliveryZone" class="input">
+                  <option value="cancun-centro" data-i18n="zoneCancunCentro">Cancún Centro / SM</option>
+                  <option value="zona-hotelera" data-i18n="zoneHotelera">Zona Hotelera Cancún</option>
+                  <option value="puerto-morelos" data-i18n="zonePuertoMorelos">Puerto Morelos</option>
+                  <option value="playa-del-carmen" data-i18n="zonePlaya">Playa del Carmen / Riviera Maya</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 03: Payment Method -->
+          <section class="checkout-section">
+            <div class="atelier-col__head">
+              <span class="atelier-col__num">03</span>
+              <h2 class="atelier-col__title" data-i18n="coStep3Title">Método de pago</h2>
+            </div>
+
+            <div class="payment-options" role="radiogroup" aria-label="Método de pago">
+              <label class="payment-option">
+                <input type="radio" name="payMethod" value="card" checked />
+                <span>
+                  <strong data-i18n="payCardTitle">Tarjeta de crédito o débito</strong>
+                  <small data-i18n="payCardSub">Visa · Mastercard · American Express</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payMethod" value="paypal" />
+                <span>
+                  <strong>PayPal</strong>
+                  <small data-i18n="payPaypalSub">Ideal para pagos en USD o EUR</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payMethod" value="spei" />
+                <span>
+                  <strong data-i18n="paySpeiTitle">Transferencia bancaria (SPEI)</strong>
+                  <small data-i18n="paySpeiSub">Te enviamos CLABE al confirmar</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payMethod" value="whatsapp" />
+                <span>
+                  <strong data-i18n="payWaTitle">Confirmar y pagar por WhatsApp</strong>
+                  <small data-i18n="payWaSub">Atención directa con el estudio</small>
+                </span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full checkout-submit" data-i18n="coSubmitBtn">
+              Finalizar pedido
+            </button>
+          </section>
+        </form>
+
+        <!-- Right Sticky Summary Column -->
+        <aside class="checkout-summary" aria-label="Resumen del pedido">
+          <h2 class="checkout-summary__title" data-i18n="coSummaryTitle">Resumen de tu pedido</h2>
+          <div id="coItemsList" class="co-items-list"></div>
+
+          <!-- Pétalos Redemption Strip -->
+          <div class="co-petalos-box">
+            <label class="co-petalos-toggle">
+              <input type="checkbox" id="coApplyPetalos" />
+              <span>
+                <strong data-i18n="coPetalosToggle">Canjear 250 Pétalos de bienvenida</strong>
+                <small id="coPetalosValueHint">Descuento inmediato: -$25 MXN</small>
+              </span>
+            </label>
+            <p class="co-petalos-earn" id="coPetalosEarnText"></p>
+          </div>
+
+          <dl class="co-totals">
+            <div class="co-totals__row">
+              <dt data-i18n="cartSubtotal">Subtotal</dt>
+              <dd id="coSubtotal">$0 MXN</dd>
+            </div>
+            <div class="co-totals__row">
+              <dt data-i18n="coShippingLabel">Envío</dt>
+              <dd id="coShipping">$0 MXN</dd>
+            </div>
+            <div class="co-totals__row co-totals__row--discount" id="coDiscountRow" hidden>
+              <dt data-i18n="coPetalosDiscount">Club Pétalos (-250)</dt>
+              <dd id="coDiscount">-$25 MXN</dd>
+            </div>
+            <div class="co-totals__row co-totals__row--total">
+              <dt data-i18n="coTotalLabel">Total</dt>
+              <dd id="coTotal">$0 MXN</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p data-i18n="footerCopy">© 2026 Todo Florece Cancún. Propuesta de rediseño multipágina.</p>
+      <p>WhatsApp: +52 998 240 4598 · Av. Kohunlich 266, Cancún</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

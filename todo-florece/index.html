@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Florece — Arte Floral y Bodas en Cancún y Riviera Maya</title>
+  <meta name="description" content="Florería boutique y diseño floral para bodas destino en Cancún, Puerto Morelos y Riviera Maya. Entregas el mismo día y cotización en MXN, USD o EUR." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir al contenido principal</a>
+
+  <!-- Sticky Chrome: Always-visible MXN/USD/EUR + ES/EN + Multi-page Nav -->
+  <div class="sticky-chrome" id="top">
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__text" data-i18n="utilityDelivery">Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h</p>
+        <p class="utility-bar__short" data-i18n="utilityShort">Cancún · Riviera Maya</p>
+        <div class="utility-bar__controls">
+          <div class="segmented" role="group" aria-label="Currency">
+            <button type="button" class="segmented__btn is-active" data-currency="MXN" aria-pressed="true">MXN</button>
+            <button type="button" class="segmented__btn" data-currency="USD" aria-pressed="false">USD</button>
+            <button type="button" class="segmented__btn" data-currency="EUR" aria-pressed="false">EUR</button>
+          </div>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Language">
+            <button type="button" class="segmented__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="segmented__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand" aria-label="Todo Florece inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M14 6.5C15.8 9.8 18.2 12.2 21.5 14C18.2 15.8 15.8 18.2 14 21.5C12.2 18.2 9.8 15.8 6.5 14C9.8 12.2 12.2 9.8 14 6.5Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="14" cy="14" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">TODO FLORECE</span>
+            <span class="brand__sub" data-i18n="brandSub">Arte Floral y Bodas · Cancún</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="index.html" class="main-nav__link is-current" aria-current="page" data-i18n="navHome">Inicio</a>
+          <a href="tienda.html" class="main-nav__link" data-i18n="navShop">Tienda</a>
+          <a href="bodas.html" class="main-nav__link" data-i18n="navWeddings">Bodas</a>
+          <a href="talleres.html" class="main-nav__link" data-i18n="navWorkshops">Talleres</a>
+          <a href="blog.html" class="main-nav__link" data-i18n="navBlog">Blog</a>
+          <a href="petalos.html" class="main-nav__link" data-i18n="navPetalos">Pétalos</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="Abrir carrito" aria-controls="cartDrawer" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-trigger__count" id="cartCount">0</span>
+          </button>
+          <a href="bodas.html#cotizar-boda" class="btn btn--primary btn--sm header-cta" data-i18n="navQuote">Cotizar Boda</a>
+          <button type="button" class="icon-btn menu-toggle" id="openMenuBtn" aria-label="Abrir menú" aria-controls="mobileDrawer" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero: High-Detail Botanical Opening -->
+    <section class="hero-sky" id="heroSky" aria-labelledby="hero-title">
+      <div class="hero-sky__art" aria-hidden="true">
+        <img src="assets/hero-botanical.jpg" alt="" class="hero-sky__art-img" loading="eager" decoding="async" />
+        <div class="hero-sky__vignette"></div>
+      </div>
+
+      <div class="pollen-layer" aria-hidden="true">
+        <span class="pollen" style="--x:12%;--d:11s;--delay:0s;--s:4px"></span>
+        <span class="pollen" style="--x:24%;--d:14s;--delay:-3s;--s:3px"></span>
+        <span class="pollen" style="--x:37%;--d:12s;--delay:-6s;--s:5px"></span>
+        <span class="pollen" style="--x:52%;--d:15s;--delay:-2s;--s:3px"></span>
+        <span class="pollen" style="--x:66%;--d:13s;--delay:-8s;--s:4px"></span>
+        <span class="pollen" style="--x:79%;--d:11s;--delay:-4s;--s:5px"></span>
+        <span class="pollen" style="--x:88%;--d:16s;--delay:-7s;--s:3px"></span>
+      </div>
+
+      <div class="container hero-sky__inner">
+        <p class="hero-sky__eyebrow" data-i18n="heroEyebrow">Cancún · Puerto Morelos · Riviera Maya</p>
+        <h1 id="hero-title" class="hero-sky__title" data-i18n="heroTitle">
+          Arte floral que <em>florece hoy</em> en Cancún y en tu boda destino.
+        </h1>
+        <p class="hero-sky__lead" data-i18n="heroLead">
+          Más de 10 años diseñando arreglos de temporada con entrega el mismo día y bodas destino a medida para parejas de todo el mundo.
+        </p>
+
+        <!-- Direct Redirections to Dedicated Pages -->
+        <div class="hero-sky__paths">
+          <a href="tienda.html" class="btn btn--primary hero-sky__btn" data-i18n="heroCtaShop">Ir a la tienda online</a>
+          <a href="bodas.html" class="btn btn--gold-outline hero-sky__btn" data-i18n="heroCtaWedding">Explorar bodas destino</a>
+        </div>
+
+        <dl class="hero-sky__metrics">
+          <div class="sky-metric">
+            <dt data-i18n="metricExpLabel">Trayectoria</dt>
+            <dd data-i18n="metricExpVal">10+ años en Cancún</dd>
+          </div>
+          <div class="sky-metric">
+            <dt data-i18n="metricClientsLabel">Parejas destino</dt>
+            <dd data-i18n="metricClientsVal">80% clientes internacionales</dd>
+          </div>
+          <div class="sky-metric">
+            <dt data-i18n="metricPayLabel">Facilidad</dt>
+            <dd data-i18n="metricPayVal">Pagos en MXN, USD &amp; EUR</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Featured Seasonal Selection (Preview + Link to full Tienda) -->
+    <section class="section catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="catalogEyebrow">Florería en línea · Entrega el mismo día</p>
+            <h2 id="catalog-title" class="section-title" data-i18n="catalogTitle">Selección de temporada</h2>
+          </div>
+          <p class="section-desc" data-i18n="catalogDesc">
+            Cada arreglo se arma la misma mañana con flor fresca de estación. Confirmamos tu entrega en tiempo real por WhatsApp.
+          </p>
+        </div>
+
+        <div id="catalogStatus" class="sr-only" aria-live="polite"></div>
+        <div id="catalogGrid" class="editorial-grid" aria-busy="false"></div>
+
+        <div class="catalog-more">
+          <a href="tienda.html" class="btn btn--outline" data-i18n="viewFullShop">Ver tienda completa (14 arreglos) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier Watercolor Reveal Section -->
+    <section class="section atelier-watercolor" id="filosofia" aria-labelledby="atelier-title">
+      <div class="container atelier-watercolor__grid">
+        <div class="watercolor-stage" id="watercolorStage">
+          <div class="watercolor-artwork">
+            <img src="assets/atelier-watercolor.jpg" alt="" class="watercolor-artwork__sketch" loading="lazy" aria-hidden="true" />
+            <img src="assets/atelier-watercolor.jpg" alt="Ilustración botánica fina en tinta y acuarela de Todo Florece" class="watercolor-artwork__paint" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="atelier-watercolor__copy">
+          <p class="eyebrow" data-i18n="atelierEyebrow">El Estudio · Arte Floral en Cancún</p>
+          <h2 id="atelier-title" class="section-title" data-i18n="atelierTitle">
+            Cada paleta nace como una acuarela hecha a mano para tu momento.
+          </h2>
+          <p class="atelier-watercolor__text" data-i18n="atelierText">
+            En Todo Florece no trabajamos con catálogos rígidos. Seleccionamos tallos frescos resistentes al clima del Caribe y diseñamos cada ramo o boda cuidando la luz, la textura botánica y la armonía de color.
+          </p>
+          <ul class="atelier-pillars">
+            <li data-i18n="atelierPillar1">Flor fresca armada cada mañana en nuestro estudio de Av. Kohunlich.</li>
+            <li data-i18n="atelierPillar2">Atención bilingüe directa para parejas en EE. UU., Canadá, Europa y México.</li>
+            <li data-i18n="atelierPillar3">Seguimiento fotográfico y confirmación real por WhatsApp en cada entrega.</li>
+          </ul>
+          <a href="bodas.html" class="btn btn--primary" data-i18n="atelierCta">Conocer nuestro servicio de bodas →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Page Portals: Dedicated Pages for Weddings, Workshops & Blog -->
+    <section class="section" aria-labelledby="portals-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="portalsEyebrow">Explora Todo Florece</p>
+            <h2 id="portals-title" class="section-title" data-i18n="portalsTitle">Cada experiencia en su propio espacio</h2>
+          </div>
+        </div>
+
+        <div class="portal-grid">
+          <a href="bodas.html" class="portal-card">
+            <div class="portal-card__media">
+              <img src="https://static.wixstatic.com/media/bb018c_b377507f5faa40af9503cacd661d7b28~mv2.jpg/v1/fill/w_1108,h_574,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC8881-Master-2.jpg" alt="Bodas destino en Cancún por Todo Florece" loading="lazy" />
+            </div>
+            <div class="portal-card__body">
+              <span class="meta-pill" data-i18n="portalWeddingsTag">Bodas Destino</span>
+              <h3 class="portal-card__title" data-i18n="portalWeddingsTitle">Diseño floral para bodas en el Caribe</h3>
+              <p class="portal-card__desc" data-i18n="portalWeddingsDesc">Portafolio de arcos, centros de mesa, tendencias 2026, preguntas frecuentes y cotización personalizada en MXN, USD o EUR.</p>
+              <span class="portal-card__link" data-i18n="portalWeddingsLink">Ir a Bodas Destino →</span>
+            </div>
+          </a>
+
+          <a href="talleres.html" class="portal-card">
+            <div class="portal-card__media">
+              <img src="https://static.wixstatic.com/media/bbe19a_ac4bd9ca0f984d5e9aec1392dd9cb663~mv2.jpg/v1/fill/w_1108,h_657,q_90,enc_avif,quality_auto/bbe19a_ac4bd9ca0f984d5e9aec1392dd9cb663~mv2.jpg" alt="Talleres Flores y Vino en Cancún" loading="lazy" />
+            </div>
+            <div class="portal-card__body">
+              <span class="meta-pill" data-i18n="portalWorkshopsTag">Experiencias</span>
+              <h3 class="portal-card__title" data-i18n="portalWorkshopsTitle">Talleres Flores &amp; Vino</h3>
+              <p class="portal-card__desc" data-i18n="portalWorkshopsDesc">Aprende arte floral en nuestro estudio de Cancún o reserva un taller privado para despedidas de soltera y grupos.</p>
+              <span class="portal-card__link" data-i18n="portalWorkshopsLink">Ver Talleres →</span>
+            </div>
+          </a>
+
+          <a href="blog.html" class="portal-card">
+            <div class="portal-card__media">
+              <img src="https://static.wixstatic.com/media/bb018c_badb546e88644b4eb518ad7cb59fd6d2~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,enc_avif,quality_auto/bb018c_badb546e88644b4eb518ad7cb59fd6d2~mv2.jpg" alt="Blog de cuidados florales Todo Florece" loading="lazy" />
+            </div>
+            <div class="portal-card__body">
+              <span class="meta-pill" data-i18n="portalBlogTag">Guías &amp; Cuidados</span>
+              <h3 class="portal-card__title" data-i18n="portalBlogTitle">Blog del estudio</h3>
+              <p class="portal-card__desc" data-i18n="portalBlogDesc">Consejos reales de nuestro equipo para hacer durar más tus flores en clima cálido y conocer el detrás de cámaras.</p>
+              <span class="portal-card__link" data-i18n="portalBlogLink">Leer el Blog →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentic Reviews -->
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="reviewsEyebrow">Parejas reales · Bodas destino</p>
+            <h2 id="reviews-title" class="section-title" data-i18n="reviewsTitle">Lo que dicen quienes celebraron con nosotros</h2>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <blockquote class="review-quote review-quote--featured">
+            <p class="review-quote__text" data-i18n="rev1Text">
+              “Planear nuestra boda destino desde Reino Unido sin wedding planner nos daba nervios, pero Sebastián y el equipo de Todo Florece captaron nuestra paleta desde la primera conversación por WhatsApp.”
+            </p>
+            <footer class="review-quote__meta">
+              <strong>Riley Jones</strong> · <span data-i18n="rev1Place">Boda destino en Riviera Maya</span>
+            </footer>
+          </blockquote>
+
+          <div class="reviews-stack">
+            <blockquote class="review-quote">
+              <p class="review-quote__text" data-i18n="rev2Text">
+                “Alex y todo el equipo lograron flores impecables a pesar del calor de Cancún, comunicación clarísima y montaje puntual sin que tuviéramos que preocuparnos por nada.”
+              </p>
+              <footer class="review-quote__meta">
+                <strong>Ashiie S.</strong> · <span data-i18n="rev2Place">Cancún, Q.R.</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-quote">
+              <p class="review-quote__text" data-i18n="rev3Text">
+                “Flexibles con nuestro presupuesto, transparentes y con un gusto botánico extraordinario en Haven Riviera. Recomendados al 1000%.”
+              </p>
+              <footer class="review-quote__meta">
+                <strong>Tyler Brandt &amp; Naire</strong> · <span data-i18n="rev3Place">Haven Riviera · Cancún</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pétalos Club & Workshops Waitlist -->
+    <section class="section club" aria-labelledby="club-title">
+      <div class="container">
+        <div class="club-banner">
+          <div class="club-banner__copy">
+            <p class="eyebrow" data-i18n="clubEyebrow">Talleres presenciales &amp; Programa Pétalos</p>
+            <h2 id="club-title" class="club-banner__title" data-i18n="clubTitle">
+              Recibe la próxima fecha de Flores &amp; Vino y acumula puntos Pétalos.
+            </h2>
+            <p class="club-banner__desc" data-i18n="clubDesc">
+              Abrimos grupos reducidos cada temporada en Cancún. Déjanos tu correo para enterarte antes que nadie.
+            </p>
+          </div>
+          <form id="newsletterForm" class="club-form" novalidate>
+            <label for="clubEmail" class="sr-only" data-i18n="clubEmailLabel">Tu correo electrónico</label>
+            <div class="club-form__row">
+              <input type="email" id="clubEmail" class="input" placeholder="tu@correo.com" data-i18n-placeholder="phClubEmail" required autocomplete="email" />
+              <button type="submit" class="btn btn--primary" data-i18n="clubSubmit">Unirme</button>
+            </div>
+            <p id="clubFeedback" class="club-form__feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">TODO FLORECE</p>
+        <p class="footer-tagline" data-i18n="footerTagline">Arte floral y diseño de bodas destino en Cancún, Puerto Morelos y Riviera Maya.</p>
+        <div class="social-links" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/todoflorececancun/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+          <a href="https://www.facebook.com/Todoflorececancun/" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+          <a href="https://www.todoflorece.com/" target="_blank" rel="noopener noreferrer" class="social-link">todoflorece.com</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerStudio">Estudio Cancún</h3>
+        <address class="footer-address">Av. Kohunlich 266, SM 50<br />77533 Cancún, Q.R., México</address>
+        <p class="footer-hours" data-i18n="footerHours">Lun – Sáb: 8:00 – 20:00<br />Dom: 10:00 – 18:00</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerContact">Contacto directo</h3>
+        <ul class="footer-list">
+          <li><a href="https://wa.me/5219982404598" target="_blank" rel="noopener noreferrer">WhatsApp: +52 998 240 4598</a></li>
+          <li><a href="tel:+529982418641">Tel: +52 998 241 8641</a></li>
+          <li><a href="bodas.html#cotizar-boda" data-i18n="footerQuoteLink">Cotizar boda destino</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading" data-i18n="footerInfo">Secciones</h3>
+        <ul class="footer-list">
+          <li><a href="tienda.html" data-i18n="navShop">Tienda</a></li>
+          <li><a href="bodas.html" data-i18n="navWeddings">Bodas</a></li>
+          <li><a href="talleres.html" data-i18n="navWorkshops">Talleres</a></li>
+          <li><a href="blog.html" data-i18n="navBlog">Blog</a></li>
+          <li><a href="petalos.html" data-i18n="navPetalos">Pétalos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footerCopy">© 2026 Todo Florece Cancún. Propuesta de rediseño multipágina.</p>
+      <p data-i18n="footerLangNote">Disponible en Español · English</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <aside class="drawer drawer--left" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="mobileDrawerTitle" hidden>
+    <div class="drawer__head">
+      <span id="mobileDrawerTitle" class="brand__name">TODO FLORECE</span>
+      <button type="button" class="icon-btn" id="closeMenuBtn" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Menú móvil">
+      <a href="index.html" class="mobile-nav__link" data-i18n="navHome">Inicio</a>
+      <a href="tienda.html" class="mobile-nav__link" data-i18n="navShop">Tienda</a>
+      <a href="bodas.html" class="mobile-nav__link" data-i18n="navWeddings">Bodas</a>
+      <a href="talleres.html" class="mobile-nav__link" data-i18n="navWorkshops">Talleres</a>
+      <a href="blog.html" class="mobile-nav__link" data-i18n="navBlog">Blog</a>
+      <a href="petalos.html" class="mobile-nav__link" data-i18n="navPetalos">Pétalos</a>
+    </nav>
+    <div class="drawer__foot">
+      <a href="bodas.html#cotizar-boda" class="btn btn--primary btn--full mobile-nav__cta" data-i18n="navQuote">Cotizar Boda</a>
+      <p class="drawer__meta">WhatsApp: +52 998 240 4598</p>
+    </div>
+  </aside>
+
+  <aside class="drawer drawer--right" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer__head">
+      <h2 id="cartDrawerTitle" class="drawer__title" data-i18n="cartTitle">Tu pedido floral</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Cerrar carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFooter">
+      <div class="cart-delivery-summary" id="cartDeliverySummary"></div>
+      <div class="cart-summary">
+        <span data-i18n="cartSubtotal">Subtotal</span>
+        <strong id="cartSubtotal">$0 MXN</strong>
+      </div>
+      <a href="checkout.html" id="cartCheckoutBtn" class="btn btn--primary btn--full" data-i18n="cartCheckout">Finalizar compra →</a>
+      <a href="#" id="cartWaQuickLink" class="cart-wa-secondary" target="_blank" rel="noopener noreferrer" data-i18n="cartWaQuick" hidden>O pedir rápido por WhatsApp</a>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="icon-btn modal-card__close" id="closeModalBtn" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-card__grid">
+        <div class="modal-card__media"><img id="modalProductImg" src="" alt="" class="modal-card__img" /></div>
+        <div class="modal-card__body">
+          <p class="eyebrow" id="modalProductBadge"></p>
+          <h2 id="modalProductTitle" class="modal-card__title"></h2>
+          <p id="modalProductPrice" class="modal-card__price"></p>
+          <p id="modalProductDesc" class="modal-card__desc"></p>
+          <div class="modal-delivery-pill" id="modalDeliverySummary"></div>
+          <form id="modalOrderForm" class="modal-form">
+            <div class="field">
+              <div class="field__label-row">
+                <label for="cardMessageInput" class="field__label" data-i18n="cardMessageLabel">Mensaje para la tarjeta dedicatoria (incluida)</label>
+                <span class="char-count" id="cardCharCount">0 / 220</span>
+              </div>
+              <textarea id="cardMessageInput" rows="3" maxlength="220" class="input" placeholder="Escribe tu dedicatoria y cómo deseas firmarla (opcional)..." data-i18n-placeholder="phCardMessage"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" id="modalAddBtn" data-i18n="modalAddToOrder">Agregar al pedido con tarjeta</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
