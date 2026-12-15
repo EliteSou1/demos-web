@@ -206,6 +206,41 @@ textarea {
   border-color: rgba(250, 247, 252, 0.38);
 }
 
+/* ---------- Mobile 1-Tap Quick-Nav Strip (EnviaFlores Style) ---------- */
+.mobile-quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.45rem 0.75rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-quick-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-quick-nav__link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.mobile-quick-nav__link.is-current {
+  background: var(--brand-orchid);
+  border-color: var(--brand-orchid);
+  color: #ffffff;
+}
+
 /* ---------- Navigation Header ---------- */
 .site-header {
   background: rgba(250, 247, 252, 0.95);
@@ -734,12 +769,7 @@ textarea {
 }
 
 .catalog-toolbar--sticky {
-  position: sticky;
-  top: var(--sticky-offset, 96px);
-  z-index: 30;
   background: rgba(250, 247, 252, 0.96);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 6px 16px rgba(35, 20, 40, 0.04);
 }
 
 .filter-tabs {
@@ -1339,44 +1369,162 @@ textarea {
 }
 
 @media (max-width: 639px) {
-  .catalog-toolbar--sticky .catalog-controls-right {
+  /* Compact Mobile Header & Utility Bar */
+  .utility-bar__inner { padding-block: 0.3rem; }
+  .site-header__inner { min-height: 3.25rem; padding-block: 0.25rem; }
+  .brand__sub { display: none; }
+
+  /* Compact Hero so Flowers Appear Fast */
+  .hero-sky {
+    padding-block: 1.65rem 2.25rem;
+  }
+  .hero-sky__eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sky__title {
+    font-size: 1.9rem;
+    margin-bottom: 0.65rem;
+  }
+  .hero-sky__lead {
+    font-size: 0.86rem;
+    margin-bottom: 1.15rem;
+    line-height: 1.45;
+  }
+  .hero-sky__paths {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-bottom: 1.15rem;
+  }
+  .hero-sky__btn {
+    padding: 0.68rem 0.55rem;
+    font-size: 0.78rem;
+  }
+  .hero-sky__metrics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+    padding-top: 0.85rem;
+  }
+  .sky-metric dt { display: none; }
+  .sky-metric dd {
+    font-size: 0.72rem;
+    color: #E3C2EB;
+    font-weight: 500;
+  }
+
+  /* Compact Section Padding on Mobile */
+  .section { padding-block: 2rem; }
+  .section-head { margin-bottom: 1.15rem; gap: 0.45rem; }
+  .section-title { font-size: 1.7rem; }
+  .section-desc { font-size: 0.86rem; }
+  .subhero { padding-block: 1.75rem; }
+  .subhero__title { font-size: 1.8rem; margin-bottom: 0.45rem; }
+  .subhero__lead { font-size: 0.86rem; margin-bottom: 1rem; }
+
+  /* Compact Delivery Planner on Mobile */
+  .delivery-planner {
+    padding: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .delivery-planner__head { margin-bottom: 0.6rem; }
+  .delivery-planner__fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  .delivery-planner__fields .field:last-child {
+    grid-column: 1 / -1;
+  }
+  .delivery-planner .input {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  /* EnviaFlores-Style 2-Column Mobile Product Grid */
+  .editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .floral-item__body {
+    padding: 0.65rem;
+    gap: 0.35rem;
+  }
+  .floral-item__meta {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .floral-item__title {
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+  .floral-item__price {
+    font-size: 0.88rem;
+    color: var(--brand-orchid);
+  }
+  .floral-item__desc {
+    display: none;
+  }
+  .floral-badge {
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.18rem 0.42rem;
+    font-size: 0.6rem;
+  }
+  .floral-item__footer {
+    grid-template-columns: 1fr;
+    padding-top: 0.35rem;
+  }
+  .floral-item__footer [data-add-id] {
+    display: none;
+  }
+  .floral-item__footer .btn {
+    width: 100%;
+    padding: 0.48rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  /* Compact Catalog Toolbar on Mobile (Scrolls naturally — zero screen-eating double sticky) */
+  .catalog-toolbar {
+    padding-block: 0.5rem 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+  .catalog-toolbar .catalog-controls-right {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
   }
-
-  .catalog-toolbar--sticky .price-select,
-  .catalog-toolbar--sticky .catalog-search {
+  .catalog-toolbar .price-select,
+  .catalog-toolbar .catalog-search {
     min-width: 0;
     max-width: none;
     width: 100%;
   }
-
-  .catalog-toolbar--sticky .input {
-    padding: 0.52rem 0.65rem;
-    font-size: 0.82rem;
+  .catalog-toolbar .input {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
   }
+
+  /* Compact Modal on Mobile */
+  .modal-card { padding: 1rem; }
+  .modal-card__media { aspect-ratio: 16 / 10; }
+  .modal-card__title { font-size: 1.55rem; }
 }
 @media (max-width: 480px) {
   .container { width: min(100% - 1.25rem, var(--container)); }
   .utility-bar__short { display: none; }
   .utility-bar__controls { margin-inline: auto; gap: 0.45rem; }
-  .site-header__inner { padding-block: 0.4rem; gap: 0.5rem; min-height: 3.9rem; }
   .brand { gap: 0.45rem; min-width: 0; }
   .brand__mark svg { width: 22px; height: 22px; }
   .brand__name { font-size: 1.05rem; letter-spacing: 0.07em; }
-  .brand__sub { font-size: 0.56rem; letter-spacing: 0.05em; white-space: nowrap; }
   .header-actions { gap: 0.4rem; flex-shrink: 0; }
-  .icon-btn { width: 2.25rem; height: 2.25rem; }
-  .hero-sky__art-img { object-fit: contain; object-position: center bottom; }
+  .icon-btn { width: 2.2rem; height: 2.2rem; }
+  .hero-sky__art-img { object-fit: cover; object-position: center bottom; }
   .hero-sky__vignette {
-    background: radial-gradient(ellipse 85% 70% at 50% 40%, rgba(35, 20, 40, 0.72) 0%, rgba(35, 20, 40, 0.25) 75%, rgba(35, 20, 40, 0) 100%);
+    background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(35, 20, 40, 0.78) 0%, rgba(35, 20, 40, 0.45) 75%, rgba(35, 20, 40, 0.25) 100%);
   }
-  .hero-sky__paths { flex-direction: column; }
-  .hero-sky__btn { width: 100%; }
-  .hero-sky__metrics { grid-template-columns: 1fr; gap: 0.55rem; text-align: left; }
-  .sky-metric { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-  .sky-metric dt { margin-bottom: 0; }
 }
 
 /* ---------- Tablet & Desktop Breakpoints ---------- */
@@ -1394,13 +1542,22 @@ textarea {
 }
 
 @media (min-width: 960px) {
+  .mobile-quick-nav { display: none; }
   .main-nav { display: flex; }
   .btn.header-cta { display: inline-flex; }
   .menu-toggle { display: none; }
 
   .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .catalog-toolbar { flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
-  .catalog-toolbar--sticky { margin-inline: 0; padding-inline: 0; }
+  .catalog-toolbar--sticky {
+    position: sticky;
+    top: var(--sticky-offset, 108px);
+    z-index: 30;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 16px rgba(35, 20, 40, 0.04);
+    margin-inline: 0;
+    padding-inline: 0;
+  }
   .filter-tabs { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; }
 
   .atelier-watercolor__grid {
