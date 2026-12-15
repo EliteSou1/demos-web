@@ -206,29 +206,25 @@ textarea {
   border-color: rgba(250, 247, 252, 0.38);
 }
 
-/* ---------- Mobile 1-Tap Quick-Nav Strip (EnviaFlores Style) ---------- */
+/* ---------- Mobile 1-Tap Quick-Nav Strip (Centered, No Horizontal Scroll) ---------- */
 .mobile-quick-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 0.45rem 0.75rem;
+  justify-content: center;
+  gap: 0.3rem;
+  overflow-x: hidden;
+  padding: 0.4rem 0.5rem;
   background: #ffffff;
   border-bottom: 1px solid var(--border-subtle);
-}
-
-.mobile-quick-nav::-webkit-scrollbar {
-  display: none;
 }
 
 .mobile-quick-nav__link {
   flex: 0 0 auto;
   white-space: nowrap;
-  padding: 0.32rem 0.75rem;
+  padding: 0.26rem 0.52rem;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-canvas);
