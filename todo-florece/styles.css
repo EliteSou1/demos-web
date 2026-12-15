@@ -2544,3 +2544,144 @@ textarea {
     top: calc(var(--sticky-offset, 110px) + 1.25rem);
   }
 }
+
+/* ---------- Dedicated Product Detail Page (producto.html) ---------- */
+.product-page {
+  padding-block: 1.25rem 3.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.breadcrumb a {
+  color: var(--brand-orchid);
+  font-weight: 600;
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.pdp-media {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-surface);
+  aspect-ratio: 1 / 1;
+}
+
+.pdp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.pdp-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.pdp-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.pdp-price {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand-orchid);
+}
+
+.pdp-petalos-pill {
+  padding: 0.22rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--brand-orchid);
+  border-radius: 999px;
+}
+
+.pdp-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.pdp-block {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+}
+
+.pdp-block__title {
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.pdp-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.pdp-buy-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.pdp-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.pdp-btn-buy {
+  grid-column: 1 / -1;
+}
+
+.pdp-related {
+  margin-top: 3.25rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 960px) {
+  .pdp-grid {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .pdp-media {
+    position: sticky;
+    top: calc(var(--sticky-offset, 110px) + 1.25rem);
+  }
+
+  .pdp-related .editorial-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

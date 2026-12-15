@@ -304,6 +304,11 @@ const I18N = {
     pageTitleBlog: 'Blog y Cuidados Florales | Todo Florece',
     pageTitlePetalos: 'Club Pétalos · Programa de Recompensas | Todo Florece',
     pageTitleCheckout: 'Finalización de compra | Todo Florece',
+    pageTitleProduct: 'Arreglo Floral | Todo Florece',
+    pdpAddToCart: 'Agregar al carrito',
+    pdpBuyNow: 'Comprar ahora →',
+    pdpRelatedTitle: 'También te puede gustar',
+    viewProductCta: 'Ver y pedir',
     skipToContent: 'Ir al contenido principal',
     utilityDelivery: 'Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h',
     utilityShort: 'Cancún · Riviera Maya',
@@ -576,6 +581,11 @@ const I18N = {
     pageTitleBlog: 'Floral Care & Studio Blog | Todo Florece',
     pageTitlePetalos: 'Pétalos Rewards Club · Loyalty Program | Todo Florece',
     pageTitleCheckout: 'Checkout | Todo Florece',
+    pageTitleProduct: 'Floral Arrangement | Todo Florece',
+    pdpAddToCart: 'Add to cart',
+    pdpBuyNow: 'Buy now →',
+    pdpRelatedTitle: 'You may also like',
+    viewProductCta: 'View & order',
     skipToContent: 'Skip to main content',
     utilityDelivery: 'Same-day delivery in Cancún & Riviera Maya · Windows: 9–12 · 12–4 · 4–7 PM',
     utilityShort: 'Cancún · Riviera Maya',
@@ -1015,7 +1025,8 @@ function applyTranslations() {
     workshops: 'pageTitleWorkshops',
     blog: 'pageTitleBlog',
     petalos: 'pageTitlePetalos',
-    checkout: 'pageTitleCheckout'
+    checkout: 'pageTitleCheckout',
+    product: 'pageTitleProduct'
   };
   document.title = t(titleMap[pageType] || 'pageTitleHome');
 
@@ -1115,26 +1126,23 @@ function renderCatalog() {
       const badgeHtml = p.badge
         ? `<span class="floral-badge ${p.inStock ? '' : 'floral-badge--soldout'}">${p.badge[state.lang]}</span>`
         : '';
+      const productHref = `producto.html?id=${encodeURIComponent(p.id)}`;
       const actionHtml = p.inStock
-        ? `<button type="button" class="btn btn--primary btn--sm" data-open-id="${p.id}">${t('viewSheetAndCard')}</button>
+        ? `<a href="${productHref}" class="btn btn--primary btn--sm">${t('viewProductCta')}</a>
            <button type="button" class="btn btn--ghost btn--sm" data-add-id="${p.id}">${t('addToCart')}</button>`
-        : `<a href="https://wa.me/5219982404598?text=${encodeURIComponent(
-            state.lang === 'es'
-              ? `Hola Todo Florece, me interesa encargar ${p.name} para ${getDeliverySummaryText()}`
-              : `Hello Todo Florece, I would like to custom-order ${p.name} for ${getDeliverySummaryText()}`
-          )}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" style="grid-column: 1 / -1;">${t('soldOutAction')}</a>`;
+        : `<a href="${productHref}" class="btn btn--ghost btn--sm" style="grid-column: 1 / -1;">${t('soldOutAction')}</a>`;
 
       return `
         <article class="floral-item">
           <div class="floral-item__media">
-            <button type="button" class="floral-item__media-btn" data-open-id="${p.id}" aria-label="${p.name}">
+            <a href="${productHref}" class="floral-item__media-btn" aria-label="${p.name}">
               <img src="${p.img}" alt="${p.name}" class="floral-item__img" loading="lazy" decoding="async" />
-            </button>
+            </a>
             ${badgeHtml}
           </div>
           <div class="floral-item__body">
             <div class="floral-item__meta">
-              <h3 class="floral-item__title">${p.name}</h3>
+              <h3 class="floral-item__title"><a href="${productHref}">${p.name}</a></h3>
               <span class="floral-item__price">${formatPrice(p.priceMxn)}</span>
             </div>
             <p class="floral-item__desc">${p.desc[state.lang]}</p>
@@ -1324,6 +1332,7 @@ document.querySelectorAll('[data-lang]').forEach((btn) => {
     applyTranslations();
     updatePetalosCalc();
     renderCheckout();
+    renderProductDetail();
   });
 });
 
@@ -1336,6 +1345,7 @@ document.querySelectorAll('[data-currency]').forEach((btn) => {
     renderCart();
     updatePetalosCalc();
     renderCheckout();
+    renderProductDetail();
   });
 });
 
@@ -1769,11 +1779,142 @@ document.getElementById('checkoutForm')?.addEventListener('submit', (e) => {
   renderCart();
 });
 
+/* ---------- Dedicated Product Detail Page (producto.html) ---------- */
+let pdQty = 1;
+
+function getCurrentProduct() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  return PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+}
+
+function renderProductDetail() {
+  if (pageType !== 'product') return;
+  const product = getCurrentProduct();
+  document.title = `${product.name} | Todo Florece`;
+
+  const imgEl = document.getElementById('pdImg');
+  const badgeEl = document.getElementById('pdBadge');
+  const crumbEl = document.getElementById('pdBreadcrumbName');
+  const titleEl = document.getElementById('pdTitle');
+  const priceEl = document.getElementById('pdPrice');
+  const petalosEl = document.getElementById('pdPetalosHint');
+  const descEl = document.getElementById('pdDesc');
+  const inStockBox = document.getElementById('pdpInStockActions');
+  const soldOutBox = document.getElementById('pdpSoldOutActions');
+  const waBtn = document.getElementById('pdCustomWaBtn');
+  const relatedEl = document.getElementById('pdRelatedGrid');
+
+  if (imgEl) {
+    imgEl.src = product.img;
+    imgEl.alt = product.name;
+  }
+  if (crumbEl) crumbEl.textContent = product.name;
+  if (titleEl) titleEl.textContent = product.name;
+  if (priceEl) priceEl.textContent = formatPrice(product.priceMxn);
+  if (petalosEl) {
+    petalosEl.textContent =
+      state.lang === 'es'
+        ? `+${product.priceMxn.toLocaleString('es-MX')} Pétalos`
+        : `+${product.priceMxn.toLocaleString('en-US')} Pétalos`;
+  }
+  if (descEl) descEl.textContent = product.desc[state.lang];
+  if (badgeEl) {
+    if (product.badge) {
+      badgeEl.hidden = false;
+      badgeEl.textContent = product.badge[state.lang];
+      badgeEl.className = `floral-badge ${product.inStock ? '' : 'floral-badge--soldout'}`;
+    } else {
+      badgeEl.hidden = true;
+    }
+  }
+  if (inStockBox && soldOutBox) {
+    inStockBox.hidden = !product.inStock;
+    soldOutBox.hidden = product.inStock;
+  }
+  if (waBtn) {
+    const waText =
+      state.lang === 'es'
+        ? `Hola Todo Florece, me interesa encargar ${product.name} para ${getDeliverySummaryText()}`
+        : `Hello Todo Florece, I would like to custom-order ${product.name} for ${getDeliverySummaryText()}`;
+    waBtn.href = `https://wa.me/5219982404598?text=${encodeURIComponent(waText)}`;
+  }
+
+  if (relatedEl) {
+    const related = PRODUCTS.filter((p) => p.id !== product.id && p.inStock).slice(0, 4);
+    relatedEl.innerHTML = related
+      .map(
+        (p) => `
+        <article class="floral-item">
+          <div class="floral-item__media">
+            <a href="producto.html?id=${encodeURIComponent(p.id)}" class="floral-item__media-btn" aria-label="${p.name}">
+              <img src="${p.img}" alt="${p.name}" class="floral-item__img" loading="lazy" />
+            </a>
+          </div>
+          <div class="floral-item__body">
+            <div class="floral-item__meta">
+              <h3 class="floral-item__title"><a href="producto.html?id=${encodeURIComponent(p.id)}">${p.name}</a></h3>
+              <span class="floral-item__price">${formatPrice(p.priceMxn)}</span>
+            </div>
+            <div class="floral-item__footer">
+              <a href="producto.html?id=${encodeURIComponent(p.id)}" class="btn btn--primary btn--sm" style="grid-column: 1 / -1;">${t('viewProductCta')}</a>
+            </div>
+          </div>
+        </article>`
+      )
+      .join('');
+  }
+}
+
+const pdCardInput = document.getElementById('pdCardInput');
+const pdCharCount = document.getElementById('pdCharCount');
+const pdQtyVal = document.getElementById('pdQtyVal');
+
+pdCardInput?.addEventListener('input', (e) => {
+  if (pdCharCount) pdCharCount.textContent = `${e.target.value.length} / 220`;
+});
+
+document.getElementById('pdQtyMinus')?.addEventListener('click', () => {
+  pdQty = Math.max(1, pdQty - 1);
+  if (pdQtyVal) pdQtyVal.textContent = String(pdQty);
+});
+
+document.getElementById('pdQtyPlus')?.addEventListener('click', () => {
+  pdQty = Math.min(10, pdQty + 1);
+  if (pdQtyVal) pdQtyVal.textContent = String(pdQty);
+});
+
+function addCurrentProductToCart() {
+  const product = getCurrentProduct();
+  const note = pdCardInput?.value.trim() || '';
+  const key = `${product.id}::${note}`;
+  const existing = state.cart.find((item) => item.key === key);
+  if (existing) {
+    existing.qty += pdQty;
+  } else {
+    state.cart.push({ key, id: product.id, qty: pdQty, cardMessage: note });
+  }
+  saveState();
+  renderCart();
+}
+
+document.getElementById('pdpForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  addCurrentProductToCart();
+  openDrawer(dom.cartDrawer, dom.openCartBtn);
+});
+
+document.getElementById('pdBuyNowBtn')?.addEventListener('click', () => {
+  addCurrentProductToCart();
+  window.location.href = 'checkout.html';
+});
+
 /* ---------- Initial Render ---------- */
 applyTranslations();
 updatePetalosCalc();
 renderMemberUI();
 renderCheckout();
+renderProductDetail();
 if (dom.catalogGrid) {
   renderSkeletons();
   setTimeout(renderCatalog, 160);
