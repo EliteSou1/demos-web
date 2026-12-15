@@ -16,7 +16,7 @@
   <div class="sticky-chrome" id="top">
     <div class="utility-bar">
       <div class="container utility-bar__inner">
-        <p class="utility-bar__text" data-i18n="utilityDelivery">Entregas hoy en Cancún y Riviera Maya · Bloques: 9�12h · 12�16h · 16�19h</p>
+        <p class="utility-bar__text" data-i18n="utilityDelivery">Entregas hoy en Cancún y Riviera Maya · Bloques: 9–12h · 12–16h · 16–19h</p>
         <p class="utility-bar__short" data-i18n="utilityShort">Cancún · Riviera Maya</p>
         <div class="utility-bar__controls">
           <div class="segmented" role="group" aria-label="Currency">
@@ -92,16 +92,19 @@
   <main id="main-content" class="product-page">
     <div class="container">
       <nav class="breadcrumb" aria-label="Ruta">
-        <a href="tienda.html" data-i18n="checkoutBackShop">� � Volver a la tienda</a>
+        <a href="tienda.html" data-i18n="checkoutBackShop">← Volver a la tienda</a>
         <span aria-hidden="true">/</span>
         <span id="pdBreadcrumbName">Arreglo</span>
       </nav>
 
       <div class="pdp-grid">
-        <!-- Product Photo -->
-        <div class="pdp-media">
-          <img id="pdImg" src="" alt="" class="pdp-img" />
-          <span class="floral-badge" id="pdBadge" hidden></span>
+        <!-- Product Photo + Interactive Thumbnails -->
+        <div class="pdp-media-col">
+          <div class="pdp-media">
+            <img id="pdImg" src="" alt="" class="pdp-img" />
+            <span class="floral-badge" id="pdBadge" hidden></span>
+          </div>
+          <div class="pdp-thumbs" id="pdThumbs" hidden></div>
         </div>
 
         <!-- Product Configuration & Actions -->
@@ -125,9 +128,9 @@
               <div class="field">
                 <label for="deliveryWindow" class="field__label" data-i18n="deliveryWindowLabel">Bloque horario</label>
                 <select id="deliveryWindow" class="input">
-                  <option value="9:00 � 12:00">9:00 � 12:00</option>
-                  <option value="12:00 � 16:00">12:00 � 16:00</option>
-                  <option value="16:00 � 19:00">16:00 � 19:00</option>
+                  <option value="9:00 – 12:00">9:00 – 12:00</option>
+                  <option value="12:00 – 16:00">12:00 – 16:00</option>
+                  <option value="16:00 – 19:00">16:00 – 19:00</option>
                 </select>
               </div>
               <div class="field">
@@ -143,7 +146,7 @@
             <p class="delivery-planner__note" id="deliveryZoneNote" style="margin: 0.5rem 0 0;"></p>
           </div>
 
-          <!-- Gift Card + Quantity + Buy Actions -->
+          <!-- Gift Card + Quantity + Buy Actions + Favorites -->
           <form id="pdpForm" class="pdp-form">
             <div class="field">
               <div class="field__label-row">
@@ -155,18 +158,53 @@
 
             <div class="pdp-buy-row" id="pdpInStockActions">
               <div class="pdp-qty" aria-label="Cantidad">
-                <button type="button" class="qty-btn" id="pdQtyMinus" aria-label="-">��</button>
+                <button type="button" class="qty-btn" id="pdQtyMinus" aria-label="-">−</button>
                 <span id="pdQtyVal">1</span>
                 <button type="button" class="qty-btn" id="pdQtyPlus" aria-label="+">+</button>
               </div>
               <button type="submit" class="btn btn--primary pdp-btn-main" data-i18n="pdpAddToCart">Agregar al carrito</button>
-              <button type="button" class="btn btn--outline pdp-btn-buy" id="pdBuyNowBtn" data-i18n="pdpBuyNow">Comprar ahora � </button>
+              <button type="button" class="icon-btn pdp-fav-btn" id="pdFavBtn" aria-label="Agregar a favoritos" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+              <button type="button" class="btn btn--outline pdp-btn-buy" id="pdBuyNowBtn" data-i18n="pdpBuyNow">Comprar ahora →</button>
             </div>
 
-            <div id="pdpSoldOutActions" hidden>
-              <a href="#" id="pdCustomWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" data-i18n="soldOutAction">Solicitar bajo pedido</a>
+            <div class="pdp-soldout-row" id="pdpSoldOutActions" hidden>
+              <a href="#" id="pdCustomWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="flex: 1;" data-i18n="soldOutAction">Solicitar bajo pedido</a>
+              <button type="button" class="icon-btn pdp-fav-btn" id="pdFavBtnSoldOut" aria-label="Agregar a favoritos" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
             </div>
           </form>
+
+          <!-- Collapsible Info Accordions (Delivery times + Floral care) -->
+          <div class="pdp-accordions">
+            <details class="faq-item" open>
+              <summary data-i18n="pdpAccDeliveryTitle">Tiempos de entrega</summary>
+              <p class="faq-item__body" id="pdDeliveryAccordionText"></p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="pdpAccCareTitle">Cuidados del arreglo</summary>
+              <p class="faq-item__body" data-i18n="pdpAccCareText">
+                Mantén tu arreglo en un espacio fresco, lejos del sol directo y corrientes fuertes de aire acondicionado. Si incluye espuma floral, añade medio vaso de agua fría al centro cada dos días sin retirar los tallos.
+              </p>
+            </details>
+          </div>
+
+          <!-- Share Links (WhatsApp, Pinterest, Facebook, X) -->
+          <div class="pdp-share">
+            <span class="pdp-share__label" data-i18n="pdpShareLabel">Compartir:</span>
+            <div class="pdp-share__links">
+              <a href="#" id="shareWa" target="_blank" rel="noopener noreferrer" class="pdp-share__link">WhatsApp</a>
+              <a href="#" id="sharePin" target="_blank" rel="noopener noreferrer" class="pdp-share__link">Pinterest</a>
+              <a href="#" id="shareFb" target="_blank" rel="noopener noreferrer" class="pdp-share__link">Facebook</a>
+              <a href="#" id="shareX" target="_blank" rel="noopener noreferrer" class="pdp-share__link">X</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -192,7 +230,7 @@
       <div class="footer-col">
         <h3 class="footer-heading" data-i18n="footerStudio">Estudio Cancún</h3>
         <address class="footer-address">Av. Kohunlich 266, SM 50<br />77533 Cancún, Q.R., México</address>
-        <p class="footer-hours" data-i18n="footerHours">Lun � Sáb: 8:00 � 20:00<br />Dom: 10:00 � 18:00</p>
+        <p class="footer-hours" data-i18n="footerHours">Lun – Sáb: 8:00 – 20:00<br />Dom: 10:00 – 18:00</p>
       </div>
       <div class="footer-col">
         <h3 class="footer-heading" data-i18n="footerContact">Contacto directo</h3>
@@ -257,7 +295,7 @@
         <span data-i18n="cartSubtotal">Subtotal</span>
         <strong id="cartSubtotal">$0 MXN</strong>
       </div>
-      <a href="checkout.html" id="cartCheckoutBtn" class="btn btn--primary btn--full" data-i18n="cartCheckout">Finalizar compra � </a>
+      <a href="checkout.html" id="cartCheckoutBtn" class="btn btn--primary btn--full" data-i18n="cartCheckout">Finalizar compra →</a>
       <a href="#" id="cartWaQuickLink" class="cart-wa-secondary" target="_blank" rel="noopener noreferrer" data-i18n="cartWaQuick" hidden>O pedir rápido por WhatsApp</a>
     </div>
   </aside>
